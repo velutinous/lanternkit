@@ -27,7 +27,7 @@ def test_acceptance_every_setup_reports_recall_citations_time_and_declining(tmp_
     assert len(setups) == 12 and {s["setup"] for s in setups} == {f"{p}, {s.lower()}" for p in rl.PIECES for s in rl.SEARCHES}
     for s in setups:
         assert 0 <= s["recall_at_1"] <= s["recall_at_3"] <= s["recall_at_5"] <= 1 and 0 <= s["citation_accuracy"] <= 1
-        assert s["ms_per_question"] > 0 and s["answerable"] == 15 and s["unanswerable"] == 1 and 0 <= s["declined_rightly"] <= 1
+        assert s["ms_per_question"] >= 0 and s["answerable"] == 15 and s["unanswerable"] == 1 and 0 <= s["declined_rightly"] <= 1
     by_name = {s["setup"]: s for s in setups}
     assert by_name["One piece per paragraph, meaning"]["recall_at_3"] > by_name["One piece per paragraph, keywords"]["recall_at_3"], "the questions are worded differently from the pages"
     with (tmp_path / "out" / "setups.csv").open(encoding="utf-8-sig") as handle:

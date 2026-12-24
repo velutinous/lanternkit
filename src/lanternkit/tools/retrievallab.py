@@ -209,7 +209,7 @@ def try_setups(questions: list[Asked], texts: dict[str, str], vectors: Vectors, 
                     finds[q.row].append(name)
             out.append({"setup": name, "pieces": len(index.pieces), **{f"recall_at_{k}": sum(0 < ranks[q.row] <= k for q in there) / max(1, len(there)) for k in (1, 3, 5)},
                         "citation_accuracy": sum(ranks[q.row] == 1 for q in answered) / max(1, len(answered)), "answered": len(answered), "answerable": len(there),
-                        "declined_rightly": sum(sure[q.row] < SURE[how] for q in absent), "unanswerable": len(absent), "ms_per_question": round(1000 * float(np.mean(took)), 1), "ms_to_index": round(1000 * build)})
+                        "declined_rightly": sum(sure[q.row] < SURE[how] for q in absent), "unanswerable": len(absent), "ms_per_question": round(1000 * float(np.mean(took)), 2), "ms_to_index": round(1000 * build)})
     return out, finds
 
 
