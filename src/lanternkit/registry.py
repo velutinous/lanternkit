@@ -38,6 +38,7 @@ _TOOLS = {
     "decisiontape": ("lanternkit.tools.decisiontape", "DecisionTape"),
     "folderlineage": ("lanternkit.tools.folderlineage", "FolderLineage"),
     "casecompass": ("lanternkit.tools.casecompass", "CaseCompass"),
+    "focustrail": ("lanternkit.tools.focustrail", "FocusTrail"),
 }
 
 

@@ -1,0 +1,12 @@
+{
+  "what": "Ten generated booking pages with random faults, recorded live in Chromium. The faults come from the same five kinds as the examples.",
+  "focustrail": {
+    "faults_found": "20 of 20",
+    "false_alarms": 0
+  },
+  "baseline": {
+    "method": "Reading the page's code for missing names, removed outlines and clickable plain boxes",
+    "faults_found": "10 of 20",
+    "false_alarms": 0
+  }
+}
