@@ -82,7 +82,7 @@ class Store:
     def save(self) -> None:
         state.save(self.folder / "index.json", self.record)
         texts = sorted(self.vectors.known)
-        np.savez_compressed(self.folder / "vectors.npz", texts=np.array(texts, dtype=object) if not texts else np.array(texts), vectors=np.array([self.vectors.known[t] for t in texts]))
+        np.savez_compressed(self.folder / "vectors.npz", texts=np.array(texts, dtype=str), vectors=np.array([self.vectors.known[t] for t in texts]))
 
     def search(self, question: str, most: int = 5) -> dict[str, Any]:
         entries = [(f["name"], key, p) for key, f in sorted(self.record["files"].items()) for p in f["pieces"]]

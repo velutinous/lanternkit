@@ -215,7 +215,7 @@ try {
   const [tools, plan] = await Promise.all([call('/api/tools'), call('/api/planned')]), slug = location.pathname.split('/')[2];
   const tool = tools.find(t => t.slug === slug), page = location.pathname.slice(1);
   for (const link of document.querySelectorAll('.top nav a')) if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
-  if (page === 'connections' || page === 'requests') await (await import(`/static/panels/${page}.js`)).show(main);
+  if (['connections', 'requests', 'workflows', 'evidence', 'compare'].includes(page)) await (await import(`/static/panels/${page}.js`)).show(main);
   else if (tool) await toolPage(tool);
   else if (plan.some(t => t.slug === slug)) main.replaceChildren(h('h1', {}, plan.find(t => t.slug === slug).name), h('p', {}, 'This tool is planned. There’s nothing to run yet.'), h('p', {}, h('a', { href: '/' }, 'See the tools that work')));
   else home(tools, plan);

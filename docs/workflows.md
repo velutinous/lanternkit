@@ -2,6 +2,12 @@
 
 These three commands build on the 20 tools. They run on this computer, need no account, and their samples use made-up files.
 
+Each one also has a screen in the web app. Run `lanternkit serve` and open:
+
+- `/workflows` runs a recipe, shows each step's files, and exports only after you press Approve on that page.
+- `/evidence` searches files you add, with a citation for each match. Removing a file takes it out of the results.
+- `/compare` scores recorded answers. It never calls a model. Asking models live stays in the terminal, where the limits are checked first.
+
 ## Workflows
 
 A workflow runs several tools in a row. It saves a checkpoint after every step, stops for you before anything is exported, and never sends anything anywhere.
@@ -34,7 +40,7 @@ What it guarantees, and the test that checks each one (`tests/test_flows.py`):
 - Resuming after a failure doesn't repeat finished steps.
 - An export happens once. If the program stops after the files are written and before the checkpoint is saved, the next run finds the same files and doesn't write them again.
 
-Limits: there are two built-in recipes and no screen for building your own yet. Recipes are Python data in `src/lanternkit/flows.py`.
+Limits: there are two built-in recipes. The screen runs them but can't build new ones yet. Recipes are Python data in `src/lanternkit/flows.py`.
 
 ## Evidence search
 
