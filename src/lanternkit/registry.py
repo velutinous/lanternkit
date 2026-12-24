@@ -36,6 +36,8 @@ _TOOLS = {
     "celltether": ("lanternkit.tools.celltether", "CellTether"),
     "manualdiff": ("lanternkit.tools.manualdiff", "ManualDiff"),
     "decisiontape": ("lanternkit.tools.decisiontape", "DecisionTape"),
+    "folderlineage": ("lanternkit.tools.folderlineage", "FolderLineage"),
+    "casecompass": ("lanternkit.tools.casecompass", "CaseCompass"),
 }
 
 

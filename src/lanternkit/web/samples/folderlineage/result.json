@@ -1,0 +1,34 @@
+{
+  "headline": "No single latest version. There are 2 separate edits to combine.",
+  "facts": [
+    [
+      "Files read",
+      "7"
+    ],
+    [
+      "Exact copies",
+      "1"
+    ],
+    [
+      "Groups of versions",
+      "1"
+    ],
+    [
+      "Files on their own",
+      "2"
+    ]
+  ],
+  "uncertain": [
+    "“report_old.txt” and “Copy of report.txt” were edited separately. Neither holds all the changes, so someone needs to combine them."
+  ],
+  "files": [
+    "versions.json",
+    "files.csv",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.4
+  },
+  "warning": ""
+}

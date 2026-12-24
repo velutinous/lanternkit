@@ -40,6 +40,13 @@ def page(browser):
     page.close()
 
 
+def settle(target):
+    """Chromium needs a moment after a scroll, or the click goes to the report frame that was there before."""
+    target.scroll_into_view_if_needed()
+    target.page.wait_for_timeout(250)
+    return target
+
+
 def fits(page):
     assert page.evaluate("document.documentElement.scrollWidth") <= 390
 
@@ -68,11 +75,8 @@ def test_demo_page(base, page, slug):
         demo.get_by_role("button", name="Make this change").click()
         assert tool.edit.replace in demo.locator("textarea").evaluate_all("(all) => all.map(a => a.value).join('\\n')")
     for case in (tool.cases[1], tool.cases[0] if tool.edit else tool.cases[-1]):
-        # Chromium needs a moment after a scroll, or the click goes to the report frame that was there before.
-        demo.get_by_label(case.title).scroll_into_view_if_needed()
-        page.wait_for_timeout(250)
-        demo.get_by_label(case.title).check()
-        demo.get_by_role("button", name="Run", exact=True).and_(page.locator(":enabled")).click()
+        settle(demo.get_by_label(case.title)).check()
+        settle(demo.get_by_role("button", name="Run", exact=True).and_(page.locator(":enabled"))).click()
         if case.stops:
             page.locator("[role=alert] .error").wait_for()
         else:
@@ -80,7 +84,7 @@ def test_demo_page(base, page, slug):
             assert page.locator("iframe[title^='Your result']").count() == 1
             page.wait_for_timeout(300)
         fits(page)
-    demo.get_by_role("button", name="Reset").click()
+    settle(demo.get_by_role("button", name="Reset")).click()
     page.get_by_role("region", name="Your result").wait_for(state="detached")
     demo.get_by_label(tool.cases[0].title).check()
     demo.locator(".files > *").first.wait_for()

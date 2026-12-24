@@ -1,0 +1,28 @@
+{
+  "headline": "Try the fix from T-104.",
+  "facts": [
+    [
+      "Tickets searched",
+      "14"
+    ],
+    [
+      "Suitable",
+      "1"
+    ],
+    [
+      "Similar but not suitable",
+      "2"
+    ]
+  ],
+  "uncertain": [],
+  "files": [
+    "suggested-fixes.md",
+    "matches.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.2
+  },
+  "warning": ""
+}

@@ -1,0 +1,11 @@
+{
+  "what": "Thirty generated file histories of 4 to 7 versions. Half end in two separate edits. File names were given out at random.",
+  "folderlineage": {
+    "right_latest_version_or_versions": "28 of 30",
+    "right_steps_between_versions": "104 of 106"
+  },
+  "baseline": {
+    "method": "The file whose name says final, new or the highest number. It can only name one file",
+    "right_latest_version_or_versions": "2 of 30"
+  }
+}

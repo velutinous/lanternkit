@@ -1,0 +1,14 @@
+{
+  "what": "48 made-up tickets: each problem appears for three systems, plus a version whose fix failed. 24 new wordings, and 8 questions about problems that aren't there. The closeness limit was set on an earlier set of questions, where the first try found 6 of 24.",
+  "casecompass": {
+    "right_fix_first": "24 of 24",
+    "wrong_fix_first": 0,
+    "rightly_found_nothing": "8 of 8"
+  },
+  "baseline": {
+    "method": "Keyword search (BM25), first result",
+    "right_fix_first": "6 of 24",
+    "wrong_fix_first": 18,
+    "rightly_found_nothing": "4 of 8"
+  }
+}
