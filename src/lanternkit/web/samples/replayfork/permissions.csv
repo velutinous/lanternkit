@@ -1,0 +1,8 @@
+﻿Tool,Can,How we know,Calls in first run,Calls in second run
+orders.lookup,Read only,Guessed from the name,1,1
+customers.get,Read only,Guessed from the name,1,0
+policy.search,Read only,Guessed from the name,1,1
+refunds.issue,Change things,Guessed from the name,1,2
+email.send,Change things,Guessed from the name,1,1
+tickets.close,Change things,Guessed from the name,1,1
+get_customer,Read only,Guessed from the name,0,1

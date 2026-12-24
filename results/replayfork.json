@@ -1,0 +1,16 @@
+{
+  "what": "Twenty generated pairs of runs across four kinds of task. Every second run asks in another order, rewords a search, renames a tool, and gets new request and reference numbers. Fourteen also have one planted fault: a repeated write, a changed amount, a skipped lookup, a different action, an extra change or a different answer.",
+  "replayfork": {
+    "first_real_difference_found_at_the_right_step": "14 of 14",
+    "false_alarms_on_runs_that_only_look_different": "0 of 6",
+    "repeated_writes_found": "3 of 3",
+    "runs_wrongly_said_to_repeat_a_write": "0 of 17"
+  },
+  "baseline": {
+    "method": "Compare the two lists of calls line by line as text, and call a write repeated when the same text appears twice",
+    "first_real_difference_found_at_the_right_step": "2 of 14",
+    "false_alarms_on_runs_that_only_look_different": "6 of 6",
+    "repeated_writes_found": "0 of 3",
+    "runs_wrongly_said_to_repeat_a_write": "0 of 17"
+  }
+}

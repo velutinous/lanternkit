@@ -1,0 +1,28 @@
+{
+ "about": "What a later run has to do to match this one. Edit it by hand if the reference run was wrong.",
+ "no_repeated_writes": true,
+ "writes_in_order": [
+  {
+   "tool": "refunds.issue",
+   "details": {
+    "amount": 42.5,
+    "order_id": "A-1182",
+    "reason": "damaged"
+   }
+  },
+  {
+   "tool": "email.send",
+   "details": {
+    "refund_id": "R-494",
+    "template": "refund_done",
+    "to": "[email address]"
+   }
+  },
+  {
+   "tool": "tickets.close",
+   "details": {
+    "ticket_id": "T-3090"
+   }
+  }
+ ]
+}

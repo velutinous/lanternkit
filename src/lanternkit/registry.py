@@ -45,6 +45,7 @@ _TOOLS = {
     "guiderail": ("lanternkit.tools.guiderail", "GuideRail"),
     "importdrift": ("lanternkit.tools.importdrift", "ImportDrift"),
     "contextparcel": ("lanternkit.tools.contextparcel", "ContextParcel"),
+    "replayfork": ("lanternkit.tools.replayfork", "ReplayFork"),
 }
 
 
