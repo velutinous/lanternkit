@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!--CSP-->
 <title>OSINT Desk</title>
-<meta name="claude:search" content="A searchable gallery of thirty small tools for checking public sources: shared wording, quotations, timelines, contracts, figures, links and research notes. Each tool has an editable example, a Run button, results linked to the input lines and exports. Yellow header, white page.">
+<meta name="claude:search" content="A searchable gallery of thirty small tools for checking public sources: shared wording, quotations, timelines, contracts, figures, links and research notes. Each tool has an editable example, a Run button, results linked to the input lines and exports. Dark side rail listing every tool, light page with cards, yellow marker highlights.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Thirty tools for checking public sources. They run in your browser and send nothing.">
 <meta name="referrer" content="no-referrer">
@@ -13,9 +13,14 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="#" id="home-link">OSINT Desk</a><span class="where" id="where"></span></div></header>
+<div class="app">
+<aside class="rail" id="rail"><a class="brand" href="#"><i></i>OSINT Desk</a><nav id="nav" aria-label="All tools"></nav></aside>
+<div class="page">
+<header class="topbar"><button class="quiet" type="button" id="menu" aria-expanded="false" aria-controls="rail">Menu</button><a class="brand" href="#" id="home-link"><i></i>OSINT Desk</a><span class="where" id="where"></span><span class="gap"></span><button class="quiet" type="button" id="theme">Theme: auto</button></header>
 <main id="main" tabindex="-1"></main>
 <footer class="wrap foot"><p>Everything runs on this page. What you type isn’t saved or sent. All examples are invented.</p></footer>
+</div>
+</div>
 <noscript><p class="wrap">These tools need JavaScript, which runs only on this page.</p></noscript>
 <script>/*JS*/</script>
 </body>
