@@ -13,6 +13,7 @@ import webbrowser
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
 from . import models, registry
@@ -71,6 +72,15 @@ class Job:
 
 def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
     token, root, jobs = secrets.token_urlsafe(24), Path(tempfile.mkdtemp(prefix="lanternkit-web-")), {}
+    runs: dict[str, Any] = {}
+    shelf: list[Any] = []
+
+    def the_shelf():
+        from .desk import Shelf
+
+        if not shelf:
+            shelf.append(Shelf(root))
+        return shelf[0]
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -152,7 +162,7 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
         def get(self):
             url = urlparse(self.path)
             path = unquote(url.path)
-            if path in ("/", "/connections", "/requests") or re.fullmatch(r"/t/[a-z]+", path):
+            if path in ("/", "/connections", "/requests", "/workflows", "/evidence", "/compare") or re.fullmatch(r"/t/[a-z]+", path):
                 page = (WEB / "app.html").read_text("utf-8")
                 return self.send(200, page.encode(), "text/html; charset=utf-8", {
                     "Content-Security-Policy": PAGE_CSP,
@@ -176,6 +186,18 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
                 from .service import Approvals, Runs, describe_all
 
                 return self.json(describe_all(Approvals(Runs())))
+            if path == "/api/workflows":
+                from .desk import recipes
+
+                return self.json(recipes())
+            if match := re.fullmatch(r"/api/workflows/([0-9a-f]{16})", path):
+                return self.json(self.run(match[1]).view())
+            if match := re.fullmatch(r"/flowfiles/([0-9a-f]{16})/(steps|export)/(.+)", path):
+                return self.serve_under(self.run(match[1]).folder / match[2], match[3], FILE_CSP, True)
+            if path == "/api/evidence":
+                return self.json(the_shelf().refresh())
+            if match := re.fullmatch(r"/compared/([0-9a-f]{16})/([a-z.]+)", path):
+                return self.serve_under(root / "compare" / match[1], match[2], FILE_CSP, "download" in parse_qs(url.query, True))
             if match := re.fullmatch(r"/api/job/([0-9a-f]{16})", path):
                 return self.json(self.job(match[1]).view())
             if match := re.fullmatch(r"/files/([0-9a-f]{16})/(.+)", path):
@@ -195,12 +217,56 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
                 raise UserError("That result has gone. Run the tool again.")
             return jobs[key]
 
+        def run(self, key: str):
+            if key not in runs:
+                raise UserError("That run has gone. Start it again.")
+            return runs[key]
+
+        def desk(self, url) -> bool:
+            """The workflow, evidence and comparison screens. True when the request was one of theirs."""
+            from . import desk
+
+            path, query = url.path, parse_qs(url.query)
+            if path == "/api/workflows/new":
+                made = desk.Run(root, str(json.loads(self.body(1000) or b"{}").get("recipe")))
+                runs[made.id] = made
+                self.json(made.view())
+            elif match := re.fullmatch(r"/api/workflows/([0-9a-f]{16})/(upload|start|approve|retry)", path):
+                made, verb = self.run(match[1]), match[2]
+                if verb == "upload":
+                    made.add(query["key"][0], query["name"][0], self.body(MAX_UPLOAD))
+                elif verb == "start":
+                    made.start(json.loads(self.body(1000) or b"{}").get("sample") is True)
+                else:
+                    self.body(1000)
+                    made.approve() if verb == "approve" else made.retry()
+                self.json(made.view())
+            elif path == "/api/evidence/sample":
+                self.body(1000)
+                self.json(the_shelf().sample())
+            elif path == "/api/evidence/add":
+                self.json(the_shelf().add(query["name"][0], self.body(20_000_000)))
+            elif path == "/api/evidence/remove":
+                self.json(the_shelf().remove(str(json.loads(self.body(2000)).get("name"))))
+            elif path == "/api/evidence/search":
+                self.json(the_shelf().search(str(json.loads(self.body(5000)).get("question", ""))))
+            elif path == "/api/compare/sample":
+                self.body(1000)
+                self.json(desk.compared(root, None))
+            elif path == "/api/compare/recorded":
+                self.json(desk.compared(root, self.body(20_000_000)))
+            else:
+                return False
+            return True
+
         def post(self):
             if self.headers.get("X-Lantern-Token") is None and self.headers.get("Sec-Fetch-Site") not in ("same-origin", None):
                 return self.json({"error": "Blocked a request from another site."}, 403)
             if not self.allowed():
                 return self.json({"error": "Open the app from the address shown in the terminal."}, 403)
             url = urlparse(self.path)
+            if self.desk(url):
+                return
             if match := re.fullmatch(r"/api/new/([a-z]+)", url.path):
                 self.body(1000)
                 registry.get(match[1])
