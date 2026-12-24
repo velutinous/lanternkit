@@ -1,0 +1,7 @@
+﻿Id,Requirement,About,Existing tests,Result,Why
+R1,Delivery is free for orders of 50 or more. Otherwise it costs 4.95.,"delivery_fee (pricing.py, line 7)",test_delivery,Fails,"delivery_fee(50) gave 4.95. The requirement says 0. The existing tests never try 49, 50, 51."
+R2,Orders of 10 items or more get a 15 percent discount.,"bulk_discount (pricing.py, line 14)",test_discount,Holds,All 3 cases around the limit pass. The existing tests never try 11.
+R3,A quantity above 99 is rejected.,"check_quantity (pricing.py, line 21)",test_quantity,Holds,"All 3 cases around the limit pass. The existing tests never try 98, 99, 100."
+R4,Customers earn 1 point for every 10 spent.,"loyalty_points (pricing.py, line 30)",test_points,Needs a person,"It seems to be about loyalty_points, but it doesn't state a limit this tool can turn into cases."
+R5,Checkout should feel quick and friendly.,,,Needs a person,"“quick” has no measure, and no function here matches it."
+R6,Gift cards can't be used to buy other gift cards.,,,No code found,No function in these files looks like it does this.

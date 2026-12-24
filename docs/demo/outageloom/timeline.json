@@ -1,0 +1,160 @@
+{
+ "clocks": [
+  {
+   "source": "gateway.log",
+   "offset": 0.0,
+   "pairs": 0,
+   "spread": 0,
+   "against": "",
+   "status": "reference"
+  },
+  {
+   "source": "orders-api.log",
+   "offset": 252.7,
+   "pairs": 260,
+   "spread": 0.28,
+   "against": "gateway.log",
+   "status": "corrected"
+  },
+  {
+   "source": "postgres.log",
+   "offset": 0.0,
+   "pairs": 87,
+   "spread": 0.0,
+   "against": "gateway.log",
+   "status": "agrees"
+  }
+ ],
+ "events": [
+  {
+   "time_utc": "2026-03-11T07:40:00+00:00",
+   "last_utc": "2026-03-11T07:40:00+00:00",
+   "count": 1,
+   "kind": "change",
+   "what": "CHG-2038; website; update footer text; deploy",
+   "citation": "changes.csv:2"
+  },
+  {
+   "time_utc": "2026-03-11T09:00:17+00:00",
+   "last_utc": "2026-03-11T11:29:47+00:00",
+   "count": 24,
+   "kind": "warn",
+   "what": "disk usage at 70% on backup-1",
+   "citation": "postgres.log:2"
+  },
+  {
+   "time_utc": "2026-03-11T10:26:00+00:00",
+   "last_utc": "2026-03-11T10:26:00+00:00",
+   "count": 1,
+   "kind": "change",
+   "what": "CHG-2041; orders-api; lower db pool size from 40 to 4; deploy",
+   "citation": "changes.csv:3"
+  },
+  {
+   "time_utc": "2026-03-11T10:30:15+00:00",
+   "last_utc": "2026-03-11T11:01:12+00:00",
+   "count": 43,
+   "kind": "error",
+   "what": "checkout failed: upstream orders-api timed out req=e0f8c110fb",
+   "citation": "gateway.log:151"
+  },
+  {
+   "time_utc": "2026-03-11T10:30:15+00:00",
+   "last_utc": "2026-03-11T11:01:12+00:00",
+   "count": 43,
+   "kind": "error",
+   "what": "could not get a connection from the db pool within 5000 ms req=e0f8c110fb",
+   "citation": "orders-api.log:151"
+  },
+  {
+   "time_utc": "2026-03-11T10:37:00+00:00",
+   "last_utc": "2026-03-11T10:37:00+00:00",
+   "count": 1,
+   "kind": "note",
+   "what": "Sam: two customers say checkout just spins",
+   "citation": "support-notes.md:4"
+  },
+  {
+   "time_utc": "2026-03-11T10:42:00+00:00",
+   "last_utc": "2026-03-11T10:42:00+00:00",
+   "count": 1,
+   "kind": "note",
+   "what": "Priya: gateway looks healthy, orders-api is slow",
+   "citation": "support-notes.md:5"
+  },
+  {
+   "time_utc": "2026-03-11T11:01:00+00:00",
+   "last_utc": "2026-03-11T11:01:00+00:00",
+   "count": 1,
+   "kind": "note",
+   "what": "Priya: rolled back CHG-2041, orders-api db pool size is 40 again",
+   "citation": "support-notes.md:6"
+  },
+  {
+   "time_utc": "2026-03-11T11:13:00+00:00",
+   "last_utc": "2026-03-11T11:13:00+00:00",
+   "count": 1,
+   "kind": "note",
+   "what": "No new errors for ten minutes, watching",
+   "citation": "support-notes.md:7"
+  }
+ ],
+ "explanations": [
+  {
+   "text": "CHG-2041; orders-api; lower db pool size from 40 to 4; deploy",
+   "cite": "changes.csv:3",
+   "score": 6.3,
+   "for": [
+    [
+     "It came 4 minutes before the first error",
+     "changes.csv:3"
+    ],
+    [
+     "It and the errors both mention orders-api, orders, pool",
+     "gateway.log:151"
+    ],
+    [
+     "Errors stopped within 12 seconds of it being undone",
+     "support-notes.md:6"
+    ]
+   ],
+   "against": [],
+   "linked": true
+  },
+  {
+   "text": "CHG-2038; website; update footer text; deploy",
+   "cite": "changes.csv:2",
+   "score": -0.72,
+   "for": [],
+   "against": [
+    [
+     "It came 2.8 hours before the first error, which is a long gap",
+     "changes.csv:2"
+    ],
+    [
+     "It doesn't mention anything the failing lines mention",
+     "gateway.log:151"
+    ]
+   ],
+   "linked": false
+  },
+  {
+   "text": "disk usage at 70% on backup-1",
+   "cite": "postgres.log:2",
+   "score": -3.25,
+   "for": [],
+   "against": [
+    [
+     "It was already happening 90 minutes before the errors, 4 times, without trouble",
+     "postgres.log:2"
+    ],
+    [
+     "It doesn't mention anything the failing lines mention",
+     "gateway.log:151"
+    ]
+   ],
+   "linked": false
+  }
+ ],
+ "cause_known": true
+}

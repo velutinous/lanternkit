@@ -1,0 +1,25 @@
+{
+  "headline": "Description ready. The picture matches the table.",
+  "facts": [
+    [
+      "Numbers used",
+      "11"
+    ],
+    [
+      "Numbers traced to cells",
+      "11"
+    ]
+  ],
+  "uncertain": [],
+  "files": [
+    "description.md",
+    "description.html",
+    "evidence.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 1.5
+  },
+  "warning": ""
+}

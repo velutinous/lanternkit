@@ -1,0 +1,46 @@
+{
+  "headline": "The runs part at step 4 of the second run: same call, different answer (refunds.issue). The second run made 1 write twice.",
+  "facts": [
+    [
+      "Calls in first run",
+      "6"
+    ],
+    [
+      "Calls in second run",
+      "7"
+    ],
+    [
+      "Matched",
+      "6"
+    ],
+    [
+      "Differences that matter",
+      "2"
+    ],
+    [
+      "Repeated writes",
+      "1"
+    ],
+    [
+      "Replay",
+      "4 of 7 answered"
+    ]
+  ],
+  "uncertain": [
+    "Same call, different answer: It failed in the second run ({\"error\": \"timeout after 30 s\"}) and worked in the other.",
+    "Step 5 of the second run repeats the write from step 4 (refunds.issue). The first attempt came back with an error, so nothing in the trace shows whether it went through."
+  ],
+  "files": [
+    "timeline.md",
+    "timeline.json",
+    "permissions.csv",
+    "expectations.json",
+    "test_replay.py",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.2
+  },
+  "warning": ""
+}

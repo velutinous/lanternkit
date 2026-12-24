@@ -1,0 +1,206 @@
+{
+ "tool": "GridStitch",
+ "originals": [
+  {
+   "file": "laptop-inventory.csv",
+   "sha256_of_cells": "3d4c79e179ebf8b91b0876cab29e613d3f61e24f906111c27f681cc050ddafd3"
+  },
+  {
+   "file": "warranty-export.xlsx",
+   "sha256_of_cells": "4bd84235644df4e25ba86de34adc46bdf3c1995d802a93ff0ef57e584d624ccc"
+  }
+ ],
+ "steps": [
+  {
+   "step": "start",
+   "left": {
+    "file": "laptop-inventory.csv",
+    "columns": 5,
+    "rows": 10
+   },
+   "right": {
+    "file": "warranty-export.xlsx",
+    "columns": 5,
+    "rows": 11
+   }
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 6,
+   "column": 3,
+   "before": "Jo Lindqvist ",
+   "after": "Jo Lindqvist"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 0,
+   "column": 4,
+   "before": "03/14/2025",
+   "after": "2025-03-14"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 1,
+   "column": 4,
+   "before": "03/14/2025",
+   "after": "2025-03-14"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 2,
+   "column": 4,
+   "before": "06/02/2025",
+   "after": "2025-06-02"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 3,
+   "column": 4,
+   "before": "06/02/2025",
+   "after": "2025-06-02"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 4,
+   "column": 4,
+   "before": "09/21/2025",
+   "after": "2025-09-21"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 5,
+   "column": 4,
+   "before": "09/21/2025",
+   "after": "2025-09-21"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 6,
+   "column": 4,
+   "before": "11/05/2025",
+   "after": "2025-11-05"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 7,
+   "column": 4,
+   "before": "03/14/2025",
+   "after": "2025-03-14"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 8,
+   "column": 4,
+   "before": "11/05/2025",
+   "after": "2025-11-05"
+  },
+  {
+   "step": "clean",
+   "side": "left",
+   "row": 9,
+   "column": 4,
+   "before": "12/01/2025",
+   "after": "2025-12-01"
+  },
+  {
+   "step": "place",
+   "output_row": 1,
+   "left": 0,
+   "right": 0
+  },
+  {
+   "step": "place",
+   "output_row": 2,
+   "left": 1,
+   "right": 1
+  },
+  {
+   "step": "place",
+   "output_row": 3,
+   "left": 2,
+   "right": 2
+  },
+  {
+   "step": "place",
+   "output_row": 4,
+   "left": 3,
+   "right": null
+  },
+  {
+   "step": "place",
+   "output_row": 5,
+   "left": 4,
+   "right": 4
+  },
+  {
+   "step": "place",
+   "output_row": 6,
+   "left": 5,
+   "right": 5
+  },
+  {
+   "step": "place",
+   "output_row": 7,
+   "left": 6,
+   "right": 6
+  },
+  {
+   "step": "place",
+   "output_row": 8,
+   "left": 7,
+   "right": null
+  },
+  {
+   "step": "place",
+   "output_row": 9,
+   "left": 8,
+   "right": null
+  },
+  {
+   "step": "place",
+   "output_row": 10,
+   "left": 9,
+   "right": null
+  },
+  {
+   "step": "place",
+   "output_row": 11,
+   "left": null,
+   "right": 3
+  },
+  {
+   "step": "place",
+   "output_row": 12,
+   "left": null,
+   "right": 7
+  },
+  {
+   "step": "place",
+   "output_row": 13,
+   "left": null,
+   "right": 8
+  },
+  {
+   "step": "place",
+   "output_row": 14,
+   "left": null,
+   "right": 9
+  },
+  {
+   "step": "place",
+   "output_row": 15,
+   "left": null,
+   "right": 10
+  }
+ ]
+}

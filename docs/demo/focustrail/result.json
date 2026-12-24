@@ -1,0 +1,33 @@
+{
+  "headline": "2 problems for keyboard users in this walk.",
+  "facts": [
+    [
+      "Key presses",
+      "13"
+    ],
+    [
+      "Keyboard trap",
+      "1"
+    ],
+    [
+      "Focus is lost",
+      "1"
+    ]
+  ],
+  "uncertain": [
+    "The walk didn't try Escape or Shift+Tab inside the trap. Record those too before you call it a complete trap."
+  ],
+  "files": [
+    "test_focus.py",
+    "findings.md",
+    "findings.json",
+    "report.html",
+    "finding-1.png",
+    "finding-2.png"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 1.6
+  },
+  "warning": ""
+}

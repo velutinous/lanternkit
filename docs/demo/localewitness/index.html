@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LocaleWitness: recorded result – LanternKit</title><meta name="description" content="Recorded results from LanternKit's 20 local-first AI tools.">
+<link rel="icon" href="data:,"><style>
+:root{--ink:#14213a;--sheet:#fff;--table:#e8eef2;--petrol:#0b5563;--mark:#ffd84a;--doubt:#a3341f;--rule:#b9c6cf;--soft:#46566b}
+*{box-sizing:border-box}body{margin:0;background:var(--table);color:var(--ink);font:1.05rem/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:var(--ink);color:#fff;padding:1rem clamp(1rem,4vw,3rem);display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;align-items:baseline}
+header a{color:#fff}header b{font-size:1.2rem}header nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+main{padding:1.5rem clamp(1rem,4vw,3rem) 4rem;max-width:74rem;margin:0 auto}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.5rem 0 .6rem}
+h2{font-size:1.25rem;margin:0 0 .3rem}h3{font-size:1rem;margin:1.2rem 0 .3rem}p,li{max-width:70ch}a{color:var(--petrol)}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:2px}header :focus-visible{outline-color:var(--mark)}
+.recorded{background:var(--mark);border-left:.5rem solid var(--ink);padding:.7rem 1rem;margin:1rem 0;max-width:none}
+.sheet{background:var(--sheet);border:1px solid var(--rule);padding:1.2rem clamp(1rem,3vw,1.6rem);margin:1rem 0}
+.tools{list-style:none;padding:0;margin:1rem 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
+.tools li{background:var(--sheet);border:1px solid var(--rule);padding:1.1rem 1.2rem;max-width:none;display:flex;flex-direction:column;gap:.4rem}
+.tools p{margin:0}.tools .go{margin-top:auto;padding-top:.5rem;font-weight:700}.soft{color:var(--soft)}
+input[type=search]{font:inherit;padding:.6rem .7rem;border:2px solid var(--ink);width:min(100%,28rem);min-height:2.75rem}label{font-weight:700;display:block;margin:.8rem 0 .3rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin:1rem 0}dt{color:var(--soft);font-size:.95rem}dd{margin:0;font-weight:700}
+.doubt{border-left:.35rem solid var(--doubt);padding-left:.9rem;margin:1rem 0}.doubt h3{color:var(--doubt);margin-top:0}
+iframe{width:100%;height:70vh;border:1px solid var(--rule);background:#fff}pre{background:var(--table);padding:.8rem;overflow-x:auto;white-space:pre-wrap}
+.files{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}.files a{display:inline-block;border:2px solid var(--petrol);padding:.45rem .8rem;text-decoration:none;font-weight:700;min-height:2.75rem}
+[hidden]{display:none!important}
+</style></head>
+<body><header><b><a href="../../">LanternKit</a></b><span>Recorded results gallery</span>
+<nav aria-label="Main"><a href="../../">All tools</a> <a href="https://github.com/velutinous/lanternkit">Code on GitHub</a></nav></header>
+<main>
+<h1>LocaleWitness</h1><p>Find what broke when a screen was translated.</p><p class="recorded">Recorded results. Each one was saved by running the tool once on made-up files. Nothing on this site runs a tool or sends your files anywhere.</p>
+<section class="sheet"><h2>The made-up example</h2><p>A settings screen in English, German and Arabic, with three mistakes</p></section>
+<section class="sheet"><h2>What the tool said</h2><p><b>3 problems in 2 languages.</b></p><dl><div><dt>Languages checked</dt><dd>2</dd></div><div><dt>Screens compared</dt><dd>2</dd></div><div><dt>Placeholder is wrong</dt><dd>1</dd></div><div><dt>Text is cut off</dt><dd>1</dd></div><div><dt>Control isn&#x27;t mirrored</dt><dd>1</dd></div></dl><div class="doubt"><h3>Needs a person to check</h3><ul><li>I can&#x27;t read ar on a screen, so look for cut-off text there yourself.</li></ul></div>
+<h3>Full report</h3><iframe src="report.html" title="LocaleWitness: recorded report"></iframe>
+<p><a href="report.html">Open the report on its own page</a></p>
+<h3>Files the tool made</h3><ul class="files"><li><a href="problems.md" download>problems.md</a></li><li><a href="problems.json" download>problems.json</a></li><li><a href="report.html" download>report.html</a></li><li><a href="screen-de.png" download>screen-de.png</a></li><li><a href="screen-ar.png" download>screen-ar.png</a></li></ul></section>
+<section class="sheet"><h2>Run it yourself</h2><p>The live demo runs on your own computer, where you can edit the inputs and try the failure case.</p>
+<pre>pip install -e . &amp;&amp; lanternkit demo</pre><p>Then open http://127.0.0.1:8760/t/localewitness. Or from a terminal: <code>lanternkit localewitness demo</code></p>
+<h3>Limits</h3><ul><li>It can&#x27;t judge whether a translation is good. Ask someone who speaks the language.</li><li>It can&#x27;t read Arabic, Hebrew or several other scripts, so cut-off text in those isn&#x27;t checked.</li><li>It works best on screenshots of the same size, taken in the same state.</li></ul></section>
+</main></body></html>

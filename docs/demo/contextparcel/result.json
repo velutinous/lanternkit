@@ -1,0 +1,31 @@
+{
+  "headline": "7 pieces from 6 files, about 365 of 700 tokens.",
+  "facts": [
+    [
+      "In the parcel",
+      "order_total, apply_code, basket_subtotal, reserve, to_pennies, test_to_pennies_whole_amounts, test_total_without_a_code"
+    ],
+    [
+      "All the files together",
+      "about 494 tokens"
+    ],
+    [
+      "Left out on purpose",
+      "discount_schema_pb2.py, local.env"
+    ]
+  ],
+  "uncertain": [
+    "settings.py couldn't be read as Python, so nothing was taken from it.",
+    "1 line that set a password, key or token had the value replaced with “[left out]”."
+  ],
+  "files": [
+    "context.md",
+    "manifest.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.3
+  },
+  "warning": ""
+}

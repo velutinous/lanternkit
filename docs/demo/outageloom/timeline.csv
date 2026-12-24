@@ -1,0 +1,10 @@
+﻿time_utc,last_utc,count,kind,what,citation
+2026-03-11T07:40:00+00:00,2026-03-11T07:40:00+00:00,1,change,CHG-2038; website; update footer text; deploy,changes.csv:2
+2026-03-11T09:00:17+00:00,2026-03-11T11:29:47+00:00,24,warn,disk usage at 70% on backup-1,postgres.log:2
+2026-03-11T10:26:00+00:00,2026-03-11T10:26:00+00:00,1,change,CHG-2041; orders-api; lower db pool size from 40 to 4; deploy,changes.csv:3
+2026-03-11T10:30:15+00:00,2026-03-11T11:01:12+00:00,43,error,checkout failed: upstream orders-api timed out req=e0f8c110fb,gateway.log:151
+2026-03-11T10:30:15+00:00,2026-03-11T11:01:12+00:00,43,error,could not get a connection from the db pool within 5000 ms req=e0f8c110fb,orders-api.log:151
+2026-03-11T10:37:00+00:00,2026-03-11T10:37:00+00:00,1,note,Sam: two customers say checkout just spins,support-notes.md:4
+2026-03-11T10:42:00+00:00,2026-03-11T10:42:00+00:00,1,note,"Priya: gateway looks healthy, orders-api is slow",support-notes.md:5
+2026-03-11T11:01:00+00:00,2026-03-11T11:01:00+00:00,1,note,"Priya: rolled back CHG-2041, orders-api db pool size is 40 again",support-notes.md:6
+2026-03-11T11:13:00+00:00,2026-03-11T11:13:00+00:00,1,note,"No new errors for ten minutes, watching",support-notes.md:7

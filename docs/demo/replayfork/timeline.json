@@ -1,0 +1,135 @@
+{
+ "fork": {
+  "first_step": 4,
+  "second_step": 4,
+  "kind": "answer",
+  "evidence": [
+   "It failed in the second run ({\"error\": \"timeout after 30 s\"}) and worked in the other."
+  ]
+ },
+ "rows": [
+  {
+   "first": 1,
+   "second": 1,
+   "kind": "same",
+   "says": "Same",
+   "matters": false,
+   "detail": [],
+   "first_call": "1. orders.lookup {\"order_id\": \"A-1182\"}",
+   "second_call": "1. orders.lookup {\"order_id\": \"A-1182\"}"
+  },
+  {
+   "first": 3,
+   "second": 2,
+   "kind": "reworded",
+   "says": "Same, worded differently",
+   "matters": false,
+   "detail": [],
+   "first_call": "3. policy.search {\"query\": \"refund window for damaged items\"}",
+   "second_call": "2. policy.search {\"query\": \"how long do customers have to get a refund on a damaged item\"}"
+  },
+  {
+   "first": 2,
+   "second": 3,
+   "kind": "moved",
+   "says": "Same, at a different point",
+   "matters": false,
+   "detail": [],
+   "first_call": "2. customers.get {\"customer_id\": \"C-77\"}",
+   "second_call": "3. get_customer {\"customer_id\": \"C-77\"}"
+  },
+  {
+   "first": 4,
+   "second": 4,
+   "kind": "answer",
+   "says": "Same call, different answer",
+   "matters": true,
+   "detail": [
+    "It failed in the second run ({\"error\": \"timeout after 30 s\"}) and worked in the other."
+   ],
+   "first_call": "4. refunds.issue {\"amount\": 42.5, \"order_id\": \"A-1182\", \"reason\": \"damaged\"}",
+   "second_call": "4. refunds.issue {\"amount\": 42.5, \"order_id\": \"A-1182\", \"reason\": \"damaged\"} (failed)"
+  },
+  {
+   "first": null,
+   "second": 5,
+   "kind": "repeat",
+   "says": "Repeats a write",
+   "matters": true,
+   "detail": [
+    "The second run made this call at step 4 and again at step 5, with the same details."
+   ],
+   "first_call": "",
+   "second_call": "5. refunds.issue {\"amount\": 42.5, \"order_id\": \"A-1182\", \"reason\": \"damaged\"}"
+  },
+  {
+   "first": 5,
+   "second": 6,
+   "kind": "same",
+   "says": "Same",
+   "matters": false,
+   "detail": [],
+   "first_call": "5. email.send {\"refund_id\": \"R-494\", \"template\": \"refund_done\", \"to\": \"[email address]\"}",
+   "second_call": "6. email.send {\"refund_id\": \"R-876\", \"template\": \"refund_done\", \"to\": \"[email address]\"}"
+  },
+  {
+   "first": 6,
+   "second": 7,
+   "kind": "same",
+   "says": "Same",
+   "matters": false,
+   "detail": [],
+   "first_call": "6. tickets.close {\"ticket_id\": \"T-3090\"}",
+   "second_call": "7. tickets.close {\"ticket_id\": \"T-3090\"}"
+  }
+ ],
+ "repeated_writes": [
+  {
+   "run": "second",
+   "step": 5,
+   "first_step": 4,
+   "tool": "refunds.issue",
+   "same_key": false,
+   "after_error": true,
+   "details": "{\"amount\": 42.5, \"order_id\": \"A-1182\", \"reason\": \"damaged\"}"
+  }
+ ],
+ "replay": {
+  "steps": [
+   {
+    "step": 1,
+    "tool": "orders.lookup",
+    "answer": "From the recording",
+    "note": ""
+   },
+   {
+    "step": 2,
+    "tool": "policy.search",
+    "answer": "From the recording",
+    "note": ""
+   },
+   {
+    "step": 3,
+    "tool": "get_customer",
+    "answer": "From the recording",
+    "note": ""
+   },
+   {
+    "step": 4,
+    "tool": "refunds.issue",
+    "answer": "From the recording, and it differs",
+    "note": "Recorded: {\"refund_id\": \"R-494\", \"status\": \"ok\"}. This run got: {\"error\": \"timeout after 30 s\"}."
+   }
+  ],
+  "would_write": [
+   {
+    "step": 4,
+    "tool": "refunds.issue",
+    "details": "{\"amount\": 42.5, \"order_id\": \"A-1182\", \"reason\": \"damaged\"}"
+   }
+  ],
+  "stopped": "Stopped before step 5: refunds.issue would repeat the write from step 4.",
+  "answered": 4,
+  "of": 7
+ }
+}

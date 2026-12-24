@@ -1,0 +1,40 @@
+{
+  "headline": "11 masks applied: 2 labelled value, 2 phone number, 2 name, 1 email address, 1 ip address, 1 access key, 1 payment card, 1 street address",
+  "facts": [
+    [
+      "Masks applied",
+      "11"
+    ],
+    [
+      "Frames checked",
+      "60 of 60"
+    ],
+    [
+      "Audio in the export",
+      "None"
+    ],
+    [
+      "Metadata in the export",
+      "None"
+    ],
+    [
+      "Masks solid in the export",
+      "Yes, on every frame"
+    ]
+  ],
+  "uncertain": [
+    "Phone number at 0.0s: brief, so 28 frames around it were masked by guesswork.",
+    "Name at 1.6s: The name model thinks this is a person.",
+    "Labelled value at 2.3s: brief, so 4 frames around it were masked by guesswork.",
+    "Name at 4.6s: The name model thinks this is a person; only visible for 1 frame."
+  ],
+  "files": [
+    "redacted.mp4",
+    "masks.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 47.4
+  }
+}

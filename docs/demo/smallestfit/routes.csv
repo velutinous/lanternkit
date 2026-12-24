@@ -1,0 +1,4 @@
+﻿Prompt,Sent to,Chance it meets the target
+Is this review positive or negative: 'Arrived quickly and works well.',mid-7b,93%
+Summarise this support ticket in two sentences: The lift alarm rings in the post room instead of at the front desk.,mid-7b,91%
+"Derive the monthly payment on a loan of 300 thousand at 6 percent over 25 years, then check it with a second method.",large-30b,92%

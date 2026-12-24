@@ -1,0 +1,45 @@
+{
+  "headline": "The router met the target on 51 of the 52 held-out prompts it sent to a model, using 57% of the largest model's size on average. It sent 28 nowhere, and 20 of those had no model that would have met it. Always using large-30b meets it on 59 of 80. All 3 new prompts have a model.",
+  "facts": [
+    [
+      "Models, smallest first",
+      "tiny-1b, mid-7b, large-30b"
+    ],
+    [
+      "Prompts",
+      "256"
+    ],
+    [
+      "Kept back for testing",
+      "80"
+    ],
+    [
+      "Router met the target",
+      "51 of 52 sent"
+    ],
+    [
+      "Always large-30b",
+      "59 of 80"
+    ],
+    [
+      "Perfect hindsight",
+      "60 of 80"
+    ]
+  ],
+  "uncertain": [
+    "The router sent “How many words are in this sentence: 'Exactly as pictured.'” to tiny-1b, which scored 0.21.",
+    "8 held-out prompts got no model although one would have met the target."
+  ],
+  "files": [
+    "tradeoff.csv",
+    "held-out.csv",
+    "routes.csv",
+    "router.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 6.9
+  },
+  "warning": ""
+}

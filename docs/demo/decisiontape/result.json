@@ -1,0 +1,35 @@
+{
+  "headline": "2 decisions and 3 follow-ups still stand. 1 cancelled.",
+  "facts": [
+    [
+      "Decisions",
+      "2"
+    ],
+    [
+      "Follow-ups",
+      "3"
+    ],
+    [
+      "Without an owner",
+      "1"
+    ],
+    [
+      "Cancelled",
+      "1"
+    ]
+  ],
+  "uncertain": [
+    "Nobody took on “Someone should check the fire exits.” (at 00:01:30)."
+  ],
+  "files": [
+    "minutes.md",
+    "follow-ups.csv",
+    "items.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.7
+  },
+  "warning": ""
+}

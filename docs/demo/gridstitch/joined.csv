@@ -1,0 +1,16 @@
+﻿Match,Asset Tag,S/N,Model,Assigned To,Bought,Contract,Device Serial Number,Product Description,Purchase Date,Cover Ends
+Matched,LT-0101,00417263,ThinkPad T14,Dana Whitfield,2025-03-14,W-88121,00417263,Lenovo ThinkPad T14 Gen 5,2025-03-14,2028-03-14
+Matched,LT-0102,00417288,ThinkPad T14,Marcus Oyelaran,2025-03-14,W-88122,00417288,Lenovo ThinkPad T14 Gen 5,2025-03-14,2028-03-14
+Matched,LT-0103,5CG0412XYZ,EliteBook 840,Priya Raman,2025-06-02,W-90417,5CG-0412-XYZ,HP EliteBook 840 G11,2025-06-02,2028-06-02
+Needs review,LT-0104,5CG0877KLM,EliteBook 840,Tom Becker,2025-06-02,,,,,
+Matched,LT-0105,C02XK1AAJG,MacBook Pro 14,Elena Petrova,2025-09-21,W-93300,C02XK1AAJG,Apple MacBook Pro 14,2025-09-21,2026-09-21
+Matched,LT-0106,C02XK1ABJG,MacBook Pro 14,Sam Okafor,2025-09-21,W-93301,C02XK1ABJG,Apple MacBook Pro 14,2025-09-21,2026-09-21
+Matched,LT-0107,7HQ2LM3,Latitude 7440,Jo Lindqvist,2025-11-05,W-95010,7HQ2LM3,Dell Latitude 7440,2025-11-05,2028-11-05
+Needs review,LT-0108,417301,ThinkPad T14,Ana Duarte,2025-03-14,,,,,
+Needs review,LT-0109,8KP4RT9,Latitude 7440,Wei Zhang,2025-11-05,,,,,
+Left only,LT-0110,9ZZ1QQ7,Latitude 5540,Nora Haddad,2025-12-01,,,,,
+Needs review,,,,,,W-90418,5CGO877KLM,HP EliteBook 840 G11,2025-06-02,2028-06-02
+Needs review,,,,,,W-88123,00417301,Lenovo ThinkPad T14 Gen 5,2025-03-14,2028-03-14
+Needs review,,,,,,W-95011,8KP4RT9,Dell Latitude 7440,2025-11-05,2028-11-05
+Needs review,,,,,,W-97755,8KP4RT9,"Dell Latitude 7440, extended",2025-11-05,2030-11-05
+Right only,,,,,,W-99102,2BB7TT1,Dell Latitude 5540,2025-12-19,2028-12-19
