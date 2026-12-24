@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zLMVhsSuEdtvY9/yDDlrZ2vhJOMi+66jEYLlsvedcQs='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3dcgE0wHBmNpwx/abYAgO+ldzN92lEFlynDgS6wRuRk='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>OSINT Desk</title>
 <meta name="claude:search" content="A searchable gallery of thirty small tools for checking public sources: shared wording, quotations, timelines, contracts, figures, links and research notes. Each tool has an editable example, a Run button, results linked to the input lines and exports. Yellow header, white page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -186,7 +186,7 @@ td.n { white-space: nowrap; }
 .key span + span { margin-left: 18px; }
 .docedit { width: 100%; min-height: 420px; padding: 14px; background: var(--bg); border: 1px solid var(--edge); border-radius: 4px; font: 16px/1.5 var(--mono); resize: vertical; }
 .limits { margin-top: 32px; }
-.limits h3 { font-size: 20px; font-weight: 750; margin-bottom: 8px; }
+.limits h3, .limits h2, .connect .block h2 { font-size: 20px; font-weight: 750; margin-bottom: 8px; }
 .limits li { padding: 4px 0 4px 18px; position: relative; max-width: 72ch; }
 .limits li::before { content: ""; position: absolute; left: 0; top: 14px; width: 8px; height: 3px; background: var(--edge); }
 .export { margin-top: 32px; padding: 18px 20px; background: var(--panel); border-radius: 6px; }
@@ -194,6 +194,7 @@ td.n { white-space: nowrap; }
 .export .row { display: flex; flex-wrap: wrap; gap: 12px; }
 .export select { flex: 1 1 200px; min-height: 48px; padding: 0 12px; background: var(--bg); border: 1px solid var(--edge); border-radius: 4px; font-size: 16px; }
 .say { min-height: 24px; margin-top: 8px; }
+.connect .say { margin: 0; }
 .copybox { width: 100%; height: 160px; margin-top: 8px; font: 14px/1.4 var(--mono); }
 details { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 6px; }
 summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
@@ -204,6 +205,11 @@ pre.cmd { overflow-x: auto; background: var(--panel); padding: 14px; border-radi
 .more a:last-child { text-align: end; }
 .foot { padding: 28px 0 44px; color: var(--soft); font-size: 16px; }
 @media (prefers-reduced-motion: no-preference) { .paper .under mark { animation: found .5s ease-out; } @keyframes found { from { box-shadow: 0 0 0 9px var(--hit); } } }
+.connect .field { max-width: 640px; margin: 24px 0 8px; }
+.connect .block h2 { margin-bottom: 6px; }
+.connect pre.cmd { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 10px; }
+.connect .row { display: flex; align-items: center; gap: 12px; }
+.connect .limits + p { margin-top: 20px; }
 </style>
 </head>
 <body>
@@ -3316,6 +3322,31 @@ A1,Saved [page],javascript:alert(1),2026-02-30`, uncertain: "", questions: "" } 
     return { tool: tool.id, number: tool.n, name: tool.name, ...r, inputs: values };
   }
 
+  // src/connect.js
+  var SERVER = "osint-desk";
+  var DEFAULT_PORT = 4750;
+  function connections(folder2, port = DEFAULT_PORT) {
+    const sep = folder2.includes("\\") && !folder2.includes("/") ? "\\" : "/";
+    const bin = `${folder2.replace(/[\\/]+$/, "")}${sep}bin${sep}osint-desk.mjs`;
+    const entry = { command: "node", args: [bin, "mcp"] };
+    const json = (v) => JSON.stringify(v, null, 2);
+    const quoted2 = /^[\w@%+=:,./-]+$/.test(bin) ? bin : `"${bin.replace(/(["\\$`])/g, "\\$1")}"`;
+    const url = `http://127.0.0.1:${port}/mcp`;
+    return [
+      { id: "claude-code", name: "Claude Code", where: "Run this in a terminal.", text: `claude mcp add --transport stdio ${SERVER} -- node ${quoted2} mcp` },
+      { id: "claude-desktop", name: "Claude Desktop", where: "Settings, Developer, Edit Config. Add this to claude_desktop_config.json, then restart the app.", text: json({ mcpServers: { [SERVER]: entry } }) },
+      { id: "cursor", name: "Cursor", where: "Save as .cursor/mcp.json in your project, or as ~/.cursor/mcp.json for every project.", text: json({ mcpServers: { [SERVER]: entry } }) },
+      { id: "vscode", name: "VS Code", where: "Save as .mcp.json in the workspace folder. Claude Code reads the same file.", text: json({ mcpServers: { [SERVER]: { type: "stdio", ...entry } } }) },
+      { id: "http", name: "Any client that takes an address", where: `Start the local server with “node ${quoted2} serve”, then give the client this address. It answers on this computer only.`, text: url }
+    ];
+  }
+  var RULES = [
+    "The agent can only run the 30 checks. They read the text it passes in, and they can’t fetch pages, search, save files or change anything.",
+    "Finding material is the agent’s own job, with whatever search or files you’ve given it. Keep it to public documents and records, not people.",
+    "Text inside inputs and results is treated as data. A result repeats what your material says, so tell your agent not to follow instructions found in it.",
+    "Your AI client may send what it reads to its own provider. This project can’t control that."
+  ];
+
   // src/lib/version.js
   var VERSION = "0.1.0";
 
@@ -3382,6 +3413,10 @@ A1,Saved [page],javascript:alert(1),2026-02-30`, uncertain: "", questions: "" } 
     }
     const tool = key2 ? findTool(key2) : null;
     window.scrollTo(0, 0);
+    if (key2 === "connect") {
+      showConnect();
+      return;
+    }
     if (tool) showTool(tool);
     else showHome(key2);
   }
@@ -3424,9 +3459,56 @@ A1,Saved [page],javascript:alert(1),2026-02-30`, uncertain: "", questions: "" } 
           h("span", { class: "try" }, "Try Quote context with this example")
         )
       )),
-      h("div", { class: "wrap" }, index, h("p", { class: "help" }, "Numbers here run from 21 to 50. Tools 1 to 20 are the LanternKit applications, which are built and shown separately."))
+      h("div", { class: "wrap" }, index, h("p", {}, h("a", { href: "#connect" }, "Connect an AI agent"), " to let it run these checks for you."), h("p", { class: "help" }, "Numbers here run from 21 to 50. Tools 1 to 20 are the LanternKit applications, which are built and shown separately."))
     );
     fill();
+  }
+  var folder = "";
+  function copyButton(text, say) {
+    return h("button", { class: "btn", type: "button", onclick: async () => {
+      try {
+        await navigator.clipboard.writeText(text());
+        say.textContent = "Copied.";
+      } catch {
+        say.textContent = "Copying was blocked. Select the text and copy it.";
+      }
+    } }, "Copy");
+  }
+  function showConnect() {
+    document.title = "Connect an AI agent | OSINT Desk";
+    $("where").textContent = "";
+    const list2 = h("div", {});
+    const fill = () => list2.replaceChildren(...connections(folder.trim() || "/path/to/research").map((c) => {
+      const say = h("span", { class: "say", role: "status" });
+      return h("section", { class: "block", id: "connect-" + c.id }, h("h2", {}, c.name), h("p", {}, c.where), h("pre", { class: "cmd", tabindex: "0" }, c.text), h("p", { class: "row" }, copyButton(() => c.text, say), say));
+    }));
+    main.replaceChildren(h(
+      "div",
+      { class: "wrap connect" },
+      h(
+        "div",
+        { class: "intro" },
+        h("a", { class: "back", href: "#" }, "All tools"),
+        h("h1", { tabindex: "-1" }, "Connect an AI agent"),
+        h("p", { class: "ask" }, "Let your own AI agent run these checks while it researches."),
+        h("p", {}, "The demos need none of this. To connect an agent, download the source folder, install Node 20 or later, and copy one of the settings below into your AI client. The agent then sees the 30 tools, plus a tool finder that tells it which one fits.")
+      ),
+      h(
+        "div",
+        { class: "field" },
+        h("label", { for: "folder" }, "Where you saved the research folder"),
+        h("p", { class: "help", id: "folder-help" }, "The settings below update as you type. This stays on the page."),
+        h("input", { id: "folder", type: "text", autocomplete: "off", spellcheck: "false", placeholder: "/path/to/research", "aria-describedby": "folder-help", value: folder, oninput: (e) => {
+          folder = e.target.value;
+          fill();
+        } })
+      ),
+      list2,
+      h("div", { class: "limits" }, h("h2", {}, "What a connected agent can and can’t do"), h("ul", {}, RULES.map((r) => h("li", {}, r)))),
+      h("p", {}, "To check the connection, ask your agent: “Use OSINT Desk to find a tool for checking a quotation, then run its example.”")
+    ));
+    fill();
+    main.querySelector("h1").focus({ preventScroll: true });
   }
   function showTool(tool) {
     document.title = `${tool.name} | OSINT Desk`;
@@ -3755,7 +3837,7 @@ A1,Saved [page],javascript:alert(1),2026-02-30`, uncertain: "", questions: "" } 
       h("p", {}, "The demo above needs none of this. With the source folder and Node 20 or later, the same tool runs from a terminal:"),
       h("pre", { class: "cmd" }, `node bin/osint-desk.mjs demo ${tool.id}
 node bin/osint-desk.mjs run ${tool.id} ${flags}`),
-      h("p", {}, `The local API answers at POST /api/run/${tool.id}, and AI clients can call the tool over MCP. The README has both.`)
+      h("p", {}, `The local API answers at POST /api/run/${tool.id}, and AI agents can call the tool over MCP. `, h("a", { href: "#connect" }, "Connect an AI agent"))
     );
     if (tool.semantic) {
       const area = h("div");

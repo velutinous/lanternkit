@@ -34,7 +34,7 @@ Checked on ${g.checkedOn} (gallery) and ${new Date().toISOString().slice(0, 10)}
 What the columns mean:
 
 - **Browser demo.** “Working” means the demo passed on both sizes: link, run, source references, export, edit and rerun, malformed input, reset, edge case and accessibility. Phone also checks the 320 px layout.
-- **Finished tool.** “Yes” means the tool also runs on your own files in the page, the command line, the local API and MCP, and its tests pass. The six capabilities around the tools (command line, API, MCP, batch, exports, local model) aren’t counted as tools.
+- **Finished tool.** “Yes” means the tool also runs on your own files in the page, the command line, the local API and MCP, and its tests pass. The capabilities around the tools (command line, API, MCP and agent connection, batch, exports, local model) aren’t counted as tools.
 - **Not verified.** Nobody has tried this yet. Every example and test uses invented material, so accuracy on real public data is unmeasured for all 30.
 - **Released link.** Nothing has been published or deployed. The demo links here open the file in this folder.
 

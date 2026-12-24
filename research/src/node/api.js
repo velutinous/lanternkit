@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { InputError } from '../lib/core.js';
 import { VERSION } from '../lib/version.js';
 import { describe, findTool, runTool, tools } from '../registry.js';
+import { handle, VERSIONS } from './mcp.js';
 import { compareMeaning, modelStatus } from './meaning.js';
 import { runBatch } from './run.js';
 
@@ -46,6 +47,15 @@ export function serve({ port = 4750 } = {}) {
       if (req.headers.origin && !local.some((l) => req.headers.origin === `http://${l}`)) throw new Refused(403, 'Requests from other websites are refused.');
       const url = new URL(req.url, 'http://127.0.0.1');
       if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) return send(200, 'text/html; charset=utf-8', await readFile(PAGE));
+      if (url.pathname === '/mcp') {
+        // MCP over HTTP: one JSON answer for each request, no sessions and no event stream.
+        if (req.method !== 'POST') { res.setHeader('allow', 'POST'); throw new Refused(405, 'Send MCP messages with POST.'); }
+        const v = req.headers['mcp-protocol-version'];
+        if (v !== undefined && !VERSIONS.includes(v)) throw new Refused(400, `This server speaks MCP ${VERSIONS.join(', ')}.`);
+        const out = await handle(await body(req));
+        if (!out) { res.writeHead(202, { 'cache-control': 'no-store' }); return res.end(); }
+        return json(200, out);
+      }
       if (!url.pathname.startsWith('/api/')) throw new Refused(404, 'Not found.');
       json(200, await answer(req, url));
     } catch (e) {

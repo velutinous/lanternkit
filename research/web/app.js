@@ -1,5 +1,6 @@
 import { findTool, groups, runTool, tools } from '../src/registry.js';
 import { InputError } from '../src/lib/core.js';
+import { connections, RULES } from '../src/connect.js';
 import { tableCsv, toJson, toMarkdown } from '../src/lib/export.js';
 
 // Text from inputs only ever reaches the page through textContent, attributes set by name, or .value.
@@ -27,6 +28,7 @@ function route() {
   if (key === 'main') { main.focus(); return; }
   const tool = key ? findTool(key) : null;
   window.scrollTo(0, 0);
+  if (key === 'connect') { showConnect(); return; }
   if (tool) showTool(tool); else showHome(key);
 }
 
@@ -53,8 +55,35 @@ function showHome(unknown) {
       h('span', { class: 'said' }, '“The new filter removes the contaminant completely”'),
       h('span', { class: 'full' }, 'We tested nine households over six weeks. The new filter removes the contaminant completely, ', h('mark', {}, 'but only when the cartridge is changed every ten days.'), ' We would ', h('mark', {}, 'not'), ' recommend it for wells.'),
       h('span', { class: 'try' }, 'Try Quote context with this example')))),
-    h('div', { class: 'wrap' }, index, h('p', { class: 'help' }, 'Numbers here run from 21 to 50. Tools 1 to 20 are the LanternKit applications, which are built and shown separately.')));
+    h('div', { class: 'wrap' }, index, h('p', {}, h('a', { href: '#connect' }, 'Connect an AI agent'), ' to let it run these checks for you.'), h('p', { class: 'help' }, 'Numbers here run from 21 to 50. Tools 1 to 20 are the LanternKit applications, which are built and shown separately.')));
   fill();
+}
+
+let folder = '';
+function copyButton(text, say) {
+  return h('button', { class: 'btn', type: 'button', onclick: async () => {
+    try { await navigator.clipboard.writeText(text()); say.textContent = 'Copied.'; } catch { say.textContent = 'Copying was blocked. Select the text and copy it.'; }
+  } }, 'Copy');
+}
+function showConnect() {
+  document.title = 'Connect an AI agent | OSINT Desk';
+  $('where').textContent = '';
+  const list = h('div', {});
+  const fill = () => list.replaceChildren(...connections(folder.trim() || '/path/to/research').map((c) => {
+    const say = h('span', { class: 'say', role: 'status' });
+    return h('section', { class: 'block', id: 'connect-' + c.id }, h('h2', {}, c.name), h('p', {}, c.where), h('pre', { class: 'cmd', tabindex: '0' }, c.text), h('p', { class: 'row' }, copyButton(() => c.text, say), say));
+  }));
+  main.replaceChildren(h('div', { class: 'wrap connect' },
+    h('div', { class: 'intro' }, h('a', { class: 'back', href: '#' }, 'All tools'), h('h1', { tabindex: '-1' }, 'Connect an AI agent'),
+      h('p', { class: 'ask' }, 'Let your own AI agent run these checks while it researches.'),
+      h('p', {}, 'The demos need none of this. To connect an agent, download the source folder, install Node 20 or later, and copy one of the settings below into your AI client. The agent then sees the 30 tools, plus a tool finder that tells it which one fits.')),
+    h('div', { class: 'field' }, h('label', { for: 'folder' }, 'Where you saved the research folder'), h('p', { class: 'help', id: 'folder-help' }, 'The settings below update as you type. This stays on the page.'),
+      h('input', { id: 'folder', type: 'text', autocomplete: 'off', spellcheck: 'false', placeholder: '/path/to/research', 'aria-describedby': 'folder-help', value: folder, oninput: (e) => { folder = e.target.value; fill(); } })),
+    list,
+    h('div', { class: 'limits' }, h('h2', {}, 'What a connected agent can and can’t do'), h('ul', {}, RULES.map((r) => h('li', {}, r)))),
+    h('p', {}, 'To check the connection, ask your agent: “Use OSINT Desk to find a tool for checking a quotation, then run its example.”')));
+  fill();
+  main.querySelector('h1').focus({ preventScroll: true });
 }
 
 function showTool(tool) {
@@ -264,7 +293,7 @@ function advanced(tool, st, fields) {
   const box = h('details', {}, h('summary', {}, 'Command line, API and local AI (optional)'),
     h('p', {}, 'The demo above needs none of this. With the source folder and Node 20 or later, the same tool runs from a terminal:'),
     h('pre', { class: 'cmd' }, `node bin/osint-desk.mjs demo ${tool.id}\nnode bin/osint-desk.mjs run ${tool.id} ${flags}`),
-    h('p', {}, `The local API answers at POST /api/run/${tool.id}, and AI clients can call the tool over MCP. The README has both.`));
+    h('p', {}, `The local API answers at POST /api/run/${tool.id}, and AI agents can call the tool over MCP. `, h('a', { href: '#connect' }, 'Connect an AI agent')));
   if (tool.semantic) {
     const area = h('div');
     box.append(h('p', {}, 'This tool compares wording. A small language model on your own computer can also compare meaning, which catches paraphrases. It is a separate download and never runs in this page.'), h('pre', { class: 'cmd' }, `node bin/osint-desk.mjs model fetch\nnode bin/osint-desk.mjs meaning --passages ${tool.semantic.input}.csv`), area);

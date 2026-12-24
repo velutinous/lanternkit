@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { connections } from '../src/connect.js';
 import { toJson } from '../src/lib/export.js';
 import { serve } from '../src/node/api.js';
 import { modelStatus } from '../src/node/meaning.js';
@@ -154,6 +155,20 @@ for (const size of Object.keys(SIZES)) {
     await page.locator('h1', { hasText: 'Reference coverage' }).waitFor();
   });
   await check(`${size}: back returns to the list, and tool numbers work as links`, async () => { await page.goBack(); await page.locator('#search').waitFor(); await page.goto(`${PAGE}#tool-50`); await page.locator('h1', { hasText: 'Research handover' }).waitFor(); });
+  await check(`${size}: the connect page gives settings that follow the folder typed, and they are valid`, async () => {
+    await page.goto(PAGE);
+    await page.locator('main a[href="#connect"]').first().click();
+    await page.locator('h1', { hasText: 'Connect an AI agent' }).waitFor();
+    await page.locator('#folder').fill('/home/sam/My "tools"/research/');
+    const want = connections('/home/sam/My "tools"/research/');
+    for (const c of want) assert.equal(await page.locator(`#connect-${c.id} pre`).textContent(), c.text);
+    assert.equal(JSON.parse(want[1].text).mcpServers['osint-desk'].args[0], '/home/sam/My "tools"/research/bin/osint-desk.mjs');
+    await page.locator('#connect-cursor button').click();
+    await page.locator('#connect-cursor .say', { hasText: /Copied|blocked/ }).waitFor();
+    await noOverflow(page, 'connect');
+    await axe(page, 'connect');
+    await page.setViewportSize({ width: 320, height: 640 }); await noOverflow(page, 'connect 320'); await page.setViewportSize(SIZES[size].viewport);
+  });
   await check(`${size}: an unknown link explains itself`, async () => { await page.goto(`${PAGE}#nothing-here`); await page.locator('[role=alert]', { hasText: 'nothing-here' }).waitFor(); });
   await page.context().close();
 }

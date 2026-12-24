@@ -2,13 +2,13 @@
 
 Checked on 2026-12-24 (gallery) and 2026-12-24 (engines).
 
-- Engine, API, command line and MCP tests: 179 passed, 0 failed, 0 skipped.
-- Gallery checks in Chromium 159.0.8154.112: 583 of 583 passed. Desktop is 1360 × 900, light. Phone is 390 × 844, touch, dark; also 320 px wide.
+- Engine, API, command line and MCP tests: 182 passed, 0 failed, 0 skipped.
+- Gallery checks in Chromium 159.0.8154.112: 585 of 585 passed. Desktop is 1360 × 900, light. Phone is 390 × 844, touch, dark; also 320 px wide.
 
 What the columns mean:
 
 - **Browser demo.** “Working” means the demo passed on both sizes: link, run, source references, export, edit and rerun, malformed input, reset, edge case and accessibility. Phone also checks the 320 px layout.
-- **Finished tool.** “Yes” means the tool also runs on your own files in the page, the command line, the local API and MCP, and its tests pass. The six capabilities around the tools (command line, API, MCP, batch, exports, local model) aren’t counted as tools.
+- **Finished tool.** “Yes” means the tool also runs on your own files in the page, the command line, the local API and MCP, and its tests pass. The capabilities around the tools (command line, API, MCP and agent connection, batch, exports, local model) aren’t counted as tools.
 - **Not verified.** Nobody has tried this yet. Every example and test uses invented material, so accuracy on real public data is unmeasured for all 30.
 - **Released link.** Nothing has been published or deployed. The demo links here open the file in this folder.
 

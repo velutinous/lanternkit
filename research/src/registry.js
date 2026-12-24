@@ -40,3 +40,12 @@ export const describe = (t) => ({
   inputs: t.inputs.map(({ key, label, kind, help, columns, extra, options, optional, min, max }) => ({ key, label, kind, help, columns, optionalColumns: extra, options, optional: !!optional, min, max })),
   examples: t.examples.map((e) => e.name),
 });
+
+/** Tools whose name, question or description holds every search word. If none does, those holding the most. */
+export function searchTools(query) {
+  const terms = String(query ?? '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (!terms.length) return tools;
+  const scored = tools.map((t) => { const all = `${t.n} ${t.id} ${t.name} ${t.question} ${t.explain} ${t.group}`.toLowerCase(); return { t, n: terms.filter((x) => all.includes(x)).length }; });
+  const best = Math.max(...scored.map((x) => x.n));
+  return best ? scored.filter((x) => x.n === best).map((x) => x.t) : [];
+}
