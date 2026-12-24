@@ -32,30 +32,65 @@ function route() {
   if (tool) showTool(tool); else showHome(key);
 }
 
+const runs = []; // results produced since the page opened, newest first
+const worst = (r) => ['flag', 'unsure', 'ok'].find((l) => r.findings.some((f) => f.level === l)) ?? 'info';
+const lastRun = (id) => runs.find((r) => r.id === id);
+let group = '';
+
+function drawRail(active) {
+  const link = (href, text, id) => { const run = id && lastRun(id); return h('a', { href, 'aria-current': active === (id ?? href) ? 'page' : null }, text, run ? h('span', { class: 'dot ' + run.level, title: 'Run this session' }) : null); };
+  $('nav').replaceChildren(h('ul', {}, h('li', {}, link('#', 'Overview')), h('li', {}, link('#connect', 'Connect an AI agent'))),
+    ...groups.map((g) => h('section', {}, h('h2', {}, g), h('ul', {}, tools.filter((t) => t.group === g).map((t) => h('li', {}, link('#' + t.id, t.name, t.id)))))));
+  $('rail').classList.remove('shown');
+  $('menu').setAttribute('aria-expanded', 'false');
+}
+
 function showHome(unknown) {
   document.title = 'OSINT Desk: tools for checking public sources';
   $('where').textContent = '';
+  drawRail('#');
   const box = h('input', { id: 'search', type: 'search', autocomplete: 'off', spellcheck: 'false', value: query, oninput: (e) => { query = e.target.value; fill(); } });
   const found = h('p', { class: 'found', role: 'status' });
   const index = h('div', {});
+  const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Show one group' });
   const fill = () => {
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = tools.filter((t) => { const all = `${t.n} ${t.name} ${t.question} ${t.explain} ${t.group}`.toLowerCase(); return terms.every((x) => all.includes(x)); });
-    found.textContent = terms.length ? `${hits.length} of ${tools.length} tools` : '';
+    const hits = tools.filter((t) => { const all = `${t.n} ${t.name} ${t.question} ${t.explain} ${t.group}`.toLowerCase(); return (!group || t.group === group) && terms.every((x) => all.includes(x)); });
+    chips.replaceChildren(...['', ...groups].map((g) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(group === g), onclick: () => { group = g; fill(); } }, g || 'All groups')));
+    found.textContent = terms.length || group ? `${hits.length} of ${tools.length} tools` : '';
     index.className = hits.length ? 'index' : 'none';
-    index.replaceChildren(...(hits.length ? groups.filter((g) => hits.some((t) => t.group === g)).map((g) => h('section', {}, h('h2', {}, g), h('ul', {}, hits.filter((t) => t.group === g).map((t) => h('li', {}, h('a', { href: '#' + t.id }, h('b', {}, t.name), h('span', {}, t.question))))))) : [h('p', {}, `No tool matches “${query}”. Try one word, such as date, licence or percent.`)]));
+    index.replaceChildren(...(hits.length ? groups.filter((g) => hits.some((t) => t.group === g)).map((g) => h('section', {}, h('h2', {}, g), h('ul', {}, hits.filter((t) => t.group === g).map((t) => {
+      const run = lastRun(t.id);
+      return h('li', {}, h('a', { href: '#' + t.id }, h('span', { class: 'no' }, `No. ${t.n}`), h('b', {}, t.name), h('span', { class: 'q' }, t.question), run ? h('span', { class: 'ran' }, h('span', { class: 'dot ' + run.level }), h('span', {}, run.headline)) : null));
+    })))) : [h('p', {}, `No tool matches “${query}”${group ? ' in this group' : ''}. Try one word, such as date, licence or percent.`)]));
   };
-  main.replaceChildren(
-    h('div', { class: 'hero' }, h('div', { class: 'wrap' }, h('div', {},
+  // The panel beside the heading is a real run of Quote context on its own example, not a picture of one.
+  const demo = runTool('quote-context', findTool('quote-context').examples[0].values);
+  const passage = demo.blocks.find((b) => b.type === 'passage');
+  const mark = (x) => (x.mark === 'warn' ? h('mark', {}, x.text) : x.mark === 'quote' ? h('span', { class: 'q' }, x.text) : x.text);
+  const tried = new Set(runs.map((r) => r.id)).size;
+  const toCheck = [...new Map(runs.map((r) => [r.id, r]).reverse()).values()].reduce((n, r) => n + r.flags, 0);
+  main.replaceChildren(h('div', { class: 'wrap' },
+    h('div', { class: 'lead' }, h('div', {},
       h('h1', { tabindex: '-1' }, 'Tools for checking public sources'),
-      h('p', {}, 'Thirty small tools for reporting, public records and research files. Each opens with an example you can edit and run. Results point back to the lines they came from.'),
-      h('div', { class: 'search' }, h('label', { for: 'search' }, 'Find a tool'), box, found),
-      unknown ? h('p', { role: 'alert' }, `There is no tool at “${unknown}”. All thirty are listed below.`) : null),
-    h('a', { class: 'sheet', href: '#quote-context' },
-      h('span', { class: 'said' }, '“The new filter removes the contaminant completely”'),
-      h('span', { class: 'full' }, 'We tested nine households over six weeks. The new filter removes the contaminant completely, ', h('mark', {}, 'but only when the cartridge is changed every ten days.'), ' We would ', h('mark', {}, 'not'), ' recommend it for wells.'),
-      h('span', { class: 'try' }, 'Try Quote context with this example')))),
-    h('div', { class: 'wrap' }, index, h('p', {}, h('a', { href: '#connect' }, 'Connect an AI agent'), ' to let it run these checks for you.'), h('p', { class: 'help' }, 'Numbers here run from 21 to 50. Tools 1 to 20 are the LanternKit applications, which are built and shown separately.')));
+      h('p', { class: 'sub' }, 'Thirty small tools for reporting, public records and research files. Each opens with an example you can edit and run. Results point back to the lines they came from.'),
+      unknown ? h('p', { role: 'alert', class: 'err' }, `There is no tool at “${unknown}”. All thirty are listed below.`) : null),
+    h('a', { class: 'card live', href: '#quote-context' },
+      h('span', { class: 'said' }, `“${demo.inputs.quote}”`),
+      h('span', { class: 'passage' }, passage.segments.map(mark)),
+      h('span', { class: 'verdict' }, h('span', { class: 'lv' }, LEVEL.flag), h('span', {}, demo.headline)),
+      h('span', { class: 'try' }, 'Open Quote context with this example'))),
+    h('div', { class: 'session' },
+      h('section', { class: 'card' }, h('h2', {}, 'This session'), h('dl', { class: 'figures' },
+        h('div', {}, h('dt', {}, 'Checks run'), h('dd', {}, String(runs.length))),
+        h('div', {}, h('dt', {}, 'Tools tried, of 30'), h('dd', {}, String(tried))),
+        h('div', {}, h('dt', {}, 'Findings to check'), h('dd', {}, String(toCheck))))),
+      h('section', { class: 'card' }, h('h2', {}, 'Latest results'), runs.length
+        ? h('ul', { class: 'recent' }, runs.slice(0, 4).map((r) => h('li', {}, h('a', { href: '#' + r.id }, h('span', { class: 'dot ' + r.level }), h('b', {}, r.name), h('span', {}, r.headline)))))
+        : h('p', { class: 'quietnote' }, 'Nothing run yet. Results appear here as you work, and are cleared when you close the page.'))),
+    h('div', { class: 'finder' }, h('label', { for: 'search' }, 'Find a tool'), h('div', { class: 'search' }, box), chips, found),
+    index,
+    h('p', { class: 'after' }, h('a', { href: '#connect' }, 'Connect an AI agent'), ' to let it run these checks for you.'), h('p', { class: 'help' }, 'Numbers here run from 21 to 50. Tools 1 to 20 are the LanternKit applications, which are built and shown separately.')));
   fill();
 }
 
@@ -68,6 +103,7 @@ function copyButton(text, say) {
 function showConnect() {
   document.title = 'Connect an AI agent | OSINT Desk';
   $('where').textContent = '';
+  drawRail('#connect');
   const list = h('div', {});
   const fill = () => list.replaceChildren(...connections(folder.trim() || '/path/to/research').map((c) => {
     const say = h('span', { class: 'say', role: 'status' });
@@ -89,6 +125,7 @@ function showConnect() {
 function showTool(tool) {
   document.title = `${tool.name} | OSINT Desk`;
   $('where').textContent = tool.group;
+  drawRail(tool.id);
   const st = kept.get(tool.id) ?? { ex: 0, values: { ...tool.examples[0].values }, result: null };
   kept.set(tool.id, st);
   const fields = {};
@@ -116,6 +153,9 @@ function showTool(tool) {
       if (f) { f.error(e.message); if (e.start !== null) f.mark(e.start, e.end); f.box.scrollIntoView({ block: 'center' }); f.input.focus({ preventScroll: true }); }
       return;
     }
+    const level = worst(st.result);
+    runs.unshift({ id: tool.id, name: tool.name, headline: st.result.headline, level, flags: st.result.findings.filter((f) => f.level === 'flag').length });
+    drawRail(tool.id);
     renderResult();
     const head = result.querySelector('h2');
     head.focus({ preventScroll: true });
@@ -129,10 +169,19 @@ function showTool(tool) {
     if (!st.result) { result.replaceChildren(h('div', { class: 'empty' }, h('p', {}, 'Press Run to see the result here. Change anything in the example first, or replace it with your own material.'))); return; }
     const r = st.result;
     const refs = (list, max = 4) => { if (!list?.length) return null; const box = h('span', { class: 'refs' }); const add = (xs) => xs.map((x) => (x.start === null ? h('span', {}, x.label + ' ') : h('button', { type: 'button', 'data-input': x.input, 'aria-label': `Show ${x.label} in ${tool.inputs.find((d) => d.key === x.input).label}`, onclick: () => goTo(x) }, x.label))); box.append(...add(list.slice(0, max))); if (list.length > max) box.append(h('button', { type: 'button', 'data-input': list[0].input, onclick: (e) => e.target.replaceWith(...add(list.slice(max))) }, `${list.length - max} more`)); return box; };
+    const finds = h('ul', { class: 'finds' }, paged(r.findings, 60, (f) => h('li', { class: f.level }, h('span', { class: 'lv' }, LEVEL[f.level]), h('div', {}, h('p', {}, f.text), refs(f.refs))), 'li'));
+    const levels = Object.keys(LEVEL).filter((l) => r.findings.some((f) => f.level === l));
+    const tally = levels.length > 1 ? h('div', { class: 'tally', role: 'group', 'aria-label': 'Show one kind of finding' }, levels.map((l) => h('button', { type: 'button', class: l, 'aria-pressed': 'false', onclick: (e) => {
+      const b = e.currentTarget;
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      for (const x of tally.children) x.setAttribute('aria-pressed', String(on && x === b));
+      if (on) finds.dataset.only = l; else delete finds.dataset.only;
+    } }, h('b', {}, String(r.findings.filter((f) => f.level === l).length)), h('span', {}, LEVEL[l])))) : null;
     result.replaceChildren(
       h('p', { class: 'stale', hidden: true, role: 'status' }, 'You’ve changed the input since this result. Run it again to update.'),
       h('h2', { class: 'head', tabindex: '-1' }, r.headline),
-      h('ul', { class: 'finds' }, paged(r.findings, 60, (f) => h('li', { class: f.level }, h('span', { class: 'lv' }, LEVEL[f.level]), h('div', {}, h('p', {}, f.text), refs(f.refs))), 'li')),
+      tally,
+      finds,
       ...r.blocks.map((b) => renderBlock(b, refs, st)),
       h('div', { class: 'limits' }, h('h3', {}, 'What this can’t tell you'), h('ul', {}, r.caveats.map((c) => h('li', {}, c)))),
       exportBox(tool, st));
@@ -317,6 +366,10 @@ function advanced(tool, st, fields) {
 }
 
 addEventListener('hashchange', route);
-$('home-link').addEventListener('click', () => { query = ''; if (!location.hash) route(); });
+$('home-link').addEventListener('click', () => { query = ''; group = ''; if (!location.hash) route(); });
+$('menu').addEventListener('click', () => { const open = $('rail').classList.toggle('shown'); $('menu').setAttribute('aria-expanded', String(open)); if (open) $('nav').querySelector('a').focus(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('rail').classList.contains('shown')) { $('rail').classList.remove('shown'); $('menu').setAttribute('aria-expanded', 'false'); $('menu').focus(); } });
+const THEMES = ['auto', 'light', 'dark'];
+$('theme').addEventListener('click', (e) => { const next = THEMES[(THEMES.indexOf(document.documentElement.dataset.theme ?? 'auto') + 1) % 3]; if (next === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next; e.currentTarget.textContent = `Theme: ${next}`; });
 route();
 if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) fetch('/api/status').then((r) => (r.ok ? r.json() : null)).then((s) => { if (s?.app === 'osint-desk') { live = s; if (findTool(location.hash.slice(1))?.semantic) route(); } }).catch(() => {});

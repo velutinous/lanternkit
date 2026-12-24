@@ -3,7 +3,7 @@
 Checked on 2026-12-24 (gallery) and 2026-12-24 (engines).
 
 - Engine, API, command line and MCP tests: 182 passed, 0 failed, 0 skipped.
-- Gallery checks in Chromium 159.0.8154.112: 585 of 585 passed. Desktop is 1360 × 900, light. Phone is 390 × 844, touch, dark; also 320 px wide.
+- Gallery checks in Chromium 159.0.8154.112: 591 of 591 passed. Desktop is 1360 × 900, light. Phone is 390 × 844, touch, dark; also 320 px wide.
 
 What the columns mean:
 

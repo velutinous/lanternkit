@@ -169,6 +169,54 @@ for (const size of Object.keys(SIZES)) {
     await axe(page, 'connect');
     await page.setViewportSize({ width: 320, height: 640 }); await noOverflow(page, 'connect 320'); await page.setViewportSize(SIZES[size].viewport);
   });
+  await check(`${size}: the overview counts what was run, and the side list marks and opens tools`, async () => {
+    await page.goto('about:blank'); await page.goto(PAGE);
+    const figures = async () => { await page.locator('.figures dd').first().waitFor(); return page.locator('.figures dd').allTextContents(); };
+    assert.deepEqual(await figures(), ['0', '0', '0']);
+    assert.equal(flat(await page.locator('.live .verdict').textContent()), flat('Check' + runTool(22, tools[1].examples[0].values).headline), 'the opening panel is a real run');
+    const menu = async () => { if (size === 'phone') { await page.locator('#menu').tap(); assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'true'); } };
+    await menu();
+    await page.locator('#nav a', { hasText: 'Total check' }).click();
+    await page.locator('h1', { hasText: 'Total check' }).waitFor();
+    if (size === 'phone') assert.equal(await page.locator('#rail').isVisible(), false, 'the menu closes after a choice');
+    await page.locator('#run').click();
+    const r = runTool('total-check', tools.find((t) => t.id === 'total-check').examples[0].values);
+    const counts = Object.fromEntries(['flag', 'unsure', 'ok', 'info'].map((l) => [l, r.findings.filter((f) => f.level === l).length]).filter(([, n]) => n));
+    if (Object.keys(counts).length > 1) {
+      const [level, n] = Object.entries(counts)[0];
+      await page.locator(`.tally .${level}`).click();
+      assert.equal(await page.locator('.finds li:visible').count(), n);
+      await page.locator(`.tally .${level}`).click();
+      assert.equal(await page.locator('.finds li:visible').count(), r.findings.length);
+    }
+    await page.locator('#run').click();
+    await menu();
+    assert.equal(await page.locator('#nav a[aria-current]').textContent(), 'Total check');
+    assert.equal(await page.locator('#nav a .dot').count(), 1);
+    await page.locator('#nav a', { hasText: 'Overview' }).click();
+    assert.deepEqual(await figures(), ['2', '1', String(counts.flag ?? 0)]);
+    assert.equal(flat(await page.locator('.recent a').first().textContent()), flat('Total check' + r.headline));
+    assert.ok((await page.locator('.index a[href="#total-check"] .ran').textContent()).includes(r.headline));
+  });
+  await check(`${size}: group buttons narrow the list, alone and with a search`, async () => {
+    await page.goto('about:blank'); await page.goto(PAGE);
+    await page.locator('.chip', { hasText: 'Data verification' }).click();
+    assert.deepEqual(await page.locator('.index b').allTextContents(), tools.filter((t) => t.group === 'Data verification').map((t) => t.name));
+    await page.locator('#search').fill('rounding');
+    assert.ok((await page.locator('.index a').count()) < 5);
+    await page.locator('.chip', { hasText: 'All groups' }).click();
+    await page.locator('#search').fill('');
+    assert.equal(await page.locator('.index a').count(), 30);
+  });
+  await check(`${size}: the theme button switches light and dark, and both pass accessibility checks`, async () => {
+    await page.goto(`${PAGE}#award-shares`); await page.locator('#run').click();
+    const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const seen = new Set([await bg()]);
+    for (const name of ['light', 'dark']) { await page.locator('#theme').click(); assert.equal(await page.locator('#theme').textContent(), `Theme: ${name}`); seen.add(await bg()); await axe(page, `theme ${name}`); }
+    assert.equal(seen.size, 2);
+    await page.locator('#theme').click();
+    if (size === 'phone') { await page.locator('#menu').tap(); await axe(page, 'menu open'); await noOverflow(page, 'menu open'); await page.keyboard.press('Escape'); assert.equal(await page.locator('#rail').isVisible(), false); }
+  });
   await check(`${size}: an unknown link explains itself`, async () => { await page.goto(`${PAGE}#nothing-here`); await page.locator('[role=alert]', { hasText: 'nothing-here' }).waitFor(); });
   await page.context().close();
 }
