@@ -1,28 +1,35 @@
 {
   "what": "Every sensitive box on every frame, against the generator's ground truth. A box counts as covered at 95% of its visible area.",
-  "held_out_clips": 2,
-  "frames": 80,
+  "held_out_clips": 3,
+  "frames": 120,
   "veilframe": {
-    "sensitive_boxes_checked": 508,
-    "fully_covered": 446,
-    "coverage_pct": 87.8,
-    "innocent_text_boxes_checked": 980,
-    "innocent_boxes_masked": 105
+    "sensitive_boxes_checked": 811,
+    "fully_covered": 811,
+    "coverage_pct": 100.0,
+    "innocent_text_boxes_checked": 1336,
+    "innocent_boxes_masked": 56
   },
   "baseline": {
     "method": "Regex on the first frame's text, fixed masks, no tracking",
-    "sensitive_boxes_checked": 508,
-    "fully_covered": 110,
-    "coverage_pct": 21.65,
-    "innocent_text_boxes_checked": 980,
-    "innocent_boxes_masked": 124
+    "sensitive_boxes_checked": 811,
+    "fully_covered": 174,
+    "coverage_pct": 21.45,
+    "innocent_text_boxes_checked": 1336,
+    "innocent_boxes_masked": 230
   },
-  "seconds_per_frame": 0.6,
+  "seconds_per_frame": 0.58,
+  "coverage_pct_first_time_on_unseen_clips": [
+    77.1,
+    95.7,
+    87.8,
+    98.9
+  ],
+  "read_this_first": "The clips measured here have since been used to fix a miss. The honest figure for new clips is the last first-time one.",
   "earlier_clips_used_for_fixes": {
-    "sensitive_boxes_checked": 980,
-    "fully_covered": 980,
+    "sensitive_boxes_checked": 1488,
+    "fully_covered": 1488,
     "coverage_pct": 100.0,
-    "innocent_text_boxes_checked": 2010,
-    "innocent_boxes_masked": 57
+    "innocent_text_boxes_checked": 2990,
+    "innocent_boxes_masked": 100
   }
 }

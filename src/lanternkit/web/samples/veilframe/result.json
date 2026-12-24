@@ -1,9 +1,9 @@
 {
-  "headline": "12 masks applied: 3 name, 2 labelled value, 2 phone number, 1 email address, 1 ip address, 1 access key, 1 payment card, 1 street address",
+  "headline": "11 masks applied: 2 labelled value, 2 phone number, 2 name, 1 email address, 1 ip address, 1 access key, 1 payment card, 1 street address",
   "facts": [
     [
       "Masks applied",
-      "12"
+      "11"
     ],
     [
       "Frames checked",
@@ -23,7 +23,6 @@
     ]
   ],
   "uncertain": [
-    "Name at 0.0s: The name model thinks this is a person.",
     "Phone number at 0.0s: brief, so 28 frames around it were masked by guesswork.",
     "Name at 1.6s: The name model thinks this is a person.",
     "Labelled value at 2.3s: brief, so 4 frames around it were masked by guesswork.",
@@ -36,6 +35,6 @@
   ],
   "view": "report.html",
   "data": {
-    "seconds": 101.3
+    "seconds": 47.4
   }
 }

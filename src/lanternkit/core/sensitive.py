@@ -23,9 +23,10 @@ PATTERNS: list[tuple[str, str]] = [
     ("Phone number", r"(?:\+\d{1,3}\s?)?\(\d{2,4}\)\s?\d{3,4}[\s.-]?\d{3,4}(?!\w)|(?<![\w.])(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)|\d{2,4})[\s.-]\d{3,4}[\s.-]?\d{3,4}(?![\w])|\+\d{8,14}\b"),
     ("Street address", r"\b\d{1,5}\s+(?:[A-Z][\w'-]+\s+){1,3}(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Row|Drive|Dr|Court|Ct|Way|Close|Place|Pl|Square|Boulevard|Blvd)\b\.?"),
 ]
+LONG_NUMBER = re.compile(r"\+?\(?\d(?:[\s().:/-]{0,2}\d){6,}")
 CARD = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
 LABEL = re.compile(
-    r"\b(?P<label>pass(?:word|code|phrase)|pin|one[- ]time code|verification code|security code|otp|secret|api key|token|"
+    r"\b(?P<label>pass(?:word|code|phrase)|pin|(?<!error )(?<!status )(?<!exit )(?:one[- ]time |verification |security |login |access |your )?code|otp|secret|api key|token|"
     r"account (?:no|number)|date of birth|dob|customer|contact|requester|reported by|full name|address|passport(?: no)?|"
     r"recovery code)\b\s*(?:is|:|=|#)\s*(?P<value>\S.*)$",
     re.IGNORECASE,
@@ -34,7 +35,8 @@ BARE_LABEL = re.compile(
     r"^\W*(password|passcode|pin|one[- ]time code|verification code|security code|api key|token|account (?:no|number)|"
     r"date of birth|dob|customer|contact|requester|reported by|full name|address|recovery code)\W*$", re.IGNORECASE)
 PERSON_LABEL = re.compile(r"\b(customer|contact|requester|reported by|full name)\b", re.I)
-NOT_NAMES = {"support", "customer", "ticket", "reply", "status", "open", "closed", "priority", "agent", "inbox", "team"}
+NOT_NAMES = {"support", "customer", "ticket", "reply", "status", "open", "closed", "priority", "agent", "inbox", "team",
+             "tel", "phone", "mobile", "email", "mail", "api", "key", "token", "iban", "password", "address"}
 
 
 def luhn(digits: str) -> bool:
@@ -47,6 +49,15 @@ def luhn(digits: str) -> bool:
     return total % 10 == 0
 
 
+def _add(hits: list[Hit], new: Hit) -> None:
+    """Overlapping finds are merged into one that covers both, so a narrow match can't leave part of a number showing."""
+    for index, old in enumerate(hits):
+        if new.start < old.end and old.start < new.end:
+            hits[index] = Hit(old.kind, min(old.start, new.start), max(old.end, new.end), old.sure, old.why)
+            return
+    hits.append(new)
+
+
 def by_rule(text: str) -> list[Hit]:
     hits: list[Hit] = []
     for match in CARD.finditer(text):
@@ -57,11 +68,15 @@ def by_rule(text: str) -> list[Hit]:
                             "Card number with a valid check digit" if ok else "Card-shaped number, check digit doesn't match"))
     for kind, pattern in PATTERNS:
         for match in re.finditer(pattern, text):
-            if any(match.start() < h.end and h.start < match.end() for h in hits):
-                continue
             if kind == "IP address" and any(int(p) > 255 for p in match.group().split(".")):
                 continue
-            hits.append(Hit(kind, match.start(), match.end(), True, f"Matches the {kind.lower()} pattern"))
+            _add(hits, Hit(kind, match.start(), match.end(), True, f"Matches the {kind.lower()} pattern"))
+    for match in LONG_NUMBER.finditer(text):
+        digits = len(re.sub(r"\D", "", match.group()))
+        if re.fullmatch(r"\d+(?:\.\d+){3}", match.group()):
+            continue  # an impossible IP address or a build number
+        if digits >= 7 and not re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}(?::\d{2})*)?", match.group().strip()):
+            _add(hits, Hit("Long number", match.start(), match.end(), False, "Long enough to be a phone, account or ID number"))
     labelled = LABEL.search(text)
     if labelled and not any(h.start < labelled.end("value") and labelled.start("value") < h.end for h in hits):
         hits.append(Hit("Labelled value", labelled.start("value"), labelled.end("value"), True,
@@ -75,7 +90,8 @@ def by_model(text: str) -> list[Hit]:
     hits = []
     for entity in nlp(text).ents:
         words = {w.lower() for w in re.findall(r"\w+", entity.text)}
-        if entity.label_ == "PERSON" and not words & NOT_NAMES and re.search(r"[A-Za-z]{3}", entity.text):
+        capitals = all(w[0].isupper() for w in re.findall(r"[A-Za-z]{4,}", entity.text))
+        if entity.label_ == "PERSON" and capitals and not words & NOT_NAMES and re.search(r"[A-Za-z]{3}", entity.text):
             hits.append(Hit("Name", entity.start_char, entity.end_char, False, "The name model thinks this is a person"))
     return hits
 

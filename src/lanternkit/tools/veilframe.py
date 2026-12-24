@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import difflib
 import json
+import random
 import re
 import shutil
 import time
@@ -417,7 +418,9 @@ class VeilFrame(Tool):
 
     # measurement -------------------------------------------------------------
     def bench(self, work: Path, ctx: Ctx) -> dict[str, Any]:
-        return {**self._measure(work / "new", HELD_OUT, ctx), "earlier_clips_used_for_fixes": self._measure(work / "seen", SEEN, ctx)["veilframe"]}
+        return {**self._measure(work / "new", HELD_OUT, ctx),
+                "coverage_pct_first_time_on_unseen_clips": FIRST_LOOKS,
+                "read_this_first": "The clips measured here have since been used to fix a miss. The honest figure for new clips is the last first-time one.", "earlier_clips_used_for_fixes": self._measure(work / "seen", SEEN, ctx)["veilframe"]}
 
     def _measure(self, work: Path, clips: list[dict[str, Any]], ctx: Ctx) -> dict[str, Any]:
         rows, seconds = {"veilframe": [0, 0, 0, 0], "baseline": [0, 0, 0, 0]}, 0.0
@@ -552,9 +555,6 @@ SEEN = [  # earlier held-out clips; their misses led to fixes, so they now only 
         [("Storage team moved two old folders.", 0)], [("Writing works again for most people.", 0)],
         [("One folder is still locked.", 0)], [("Waiting for a restart tonight.", 0)]],
      "popup": [("Message from ", 0), ("Joaquim Teles", 1)], "count": 40, "speed": 4, "dark": True, "popup_at": (25, 29), "size": 20},
-]
-
-HELD_OUT = [  # written after those fixes and not used to change anything
     {"rows": [
         [("Customer: ", 0), ("Birgit Solberg", 1)], [("Please use ", 0), ("birgit@solberg-keramikk.example", 1)],
         [("Tel ", 0), ("+47 22 55 01 99", 1)], [("The scanner saves every page upside down.", 0)],
@@ -574,6 +574,39 @@ HELD_OUT = [  # written after those fixes and not used to change anything
         [("Trying a clean profile next.", 0)], [("Result expected this afternoon.", 0)]],
      "popup": [("Reply from ", 0), ("t.bakare@office.example.net", 1)], "count": 40, "speed": 6, "dark": False, "popup_at": (28, 31), "size": 19},
 ]
+
+
+def random_ticket(seed: int) -> dict[str, Any]:
+    """A held-out clip put together by chance: formats from several countries, in random order, size, colour and speed."""
+    rng = random.Random(seed)
+    d = lambda pattern: re.sub("#", lambda _: str(rng.randrange(10)), pattern)
+    first = rng.choice(["Oluwaseun", "Mireille", "Kenji", "Anneliese", "Rafael", "Zanele", "Callum", "Ines"])
+    last = rng.choice(["Achterberg", "Nakamura", "Dlamini", "Ferreira", "O'Connell", "Lefebvre", "Haugen", "Castellanos"])
+    key = "".join(rng.choice("ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789") for _ in range(18))
+    hot = [
+        [(rng.choice(["Customer: ", "Contact: ", "Requester: "]), 0), (f"{first} {last}", 1)],
+        [(rng.choice(["Reply to ", "Login is ", "Copy to "]), 0), (f"{first.lower()}.{rng.randrange(10, 99)}@{rng.choice(['mail', 'post', 'work'])}.example.{rng.choice(['com', 'org', 'net'])}", 1)],
+        [(rng.choice(["Call ", "Desk phone ", "Reach them on "]), 0), (d(rng.choice(["+49 30 ########", "+33 1 ## ## ## ##", "+81 3-####-####", "0## #### ####", "(5##) 555-01##", "+351 9## ### ###"])), 1)],
+        [(rng.choice(["Connected from ", "Host ", "Gateway is "]), 0), (d(rng.choice(["192.0.2.1#", "198.51.100.2#", "203.0.113.1#"])), 1)],
+        [(rng.choice(["Password: ", "Token: ", "API key: "]), 0), (key, 1)],
+        [(rng.choice(["Charged to ", "Card "]), 0), (rng.choice(["4111 1111 1111 1111", "5105 1051 0510 5100", "3714 496353 98431"]), 1)],
+        [(rng.choice(["Send it to ", "Office at "]), 0), (f"{rng.randrange(2, 400)} {rng.choice(['Lindenhof', 'Station', 'Orchard', 'Chapel'])} {rng.choice(['Road', 'Lane', 'Avenue', 'Street'])}", 1)],
+        [(first, 1), (rng.choice([" will test it again tomorrow.", " says it still happens.", " asked for a call back."]), 0)],
+    ]
+    cold = [[(t, 0)] for t in rng.sample([
+        "The keyboard types two letters at once.", "Battery drains in under an hour.", "Screen flickers when the lid moves.", "The badge reader needs two tries.",
+        "Update finished without errors.", "Someone unplugged the switch.", "Sound cuts out on long calls.", "The spare unit works fine.",
+        "Folder sync stopped on Monday.", "Two people see the same message."], 6)]
+    rows = [hot[0], *rng.sample(hot[1:] + cold, len(hot) + len(cold) - 1)]
+    start = rng.randrange(8, 32)
+    return {"rows": rows, "popup": [("Your code is: ", 0), (d("### ###"), 1)] if rng.random() < 0.5 else [("Sent to ", 0), hot[1][1]], "count": 40,
+            "speed": rng.randrange(3, 10), "dark": rng.random() < 0.5, "popup_at": (start, start + 3), "size": rng.randrange(18, 23)}
+
+
+# Coverage the first time each batch of unseen clips was run, oldest first. Each batch's misses were then fixed.
+FIRST_LOOKS = [77.1, 95.7, 87.8, 98.9]
+HELD_OUT = [random_ticket(9001), random_ticket(9002), random_ticket(9003)]
+
 
 
 def scrolling_ticket(rows=None, popup=None, count: int = 60, speed: int = 6, dark: bool = False,

@@ -1,0 +1,512 @@
+{
+ "snapshots": [
+  {
+   "time": 0.0,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Join the newsletter",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Work email",
+     "value": "",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "I agree to the terms",
+     "value": "false",
+     "box": [
+      40,
+      175,
+      680,
+      202
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Subscribe",
+     "value": "",
+     "box": [
+      40,
+      234,
+      160,
+      281
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Read terms",
+     "value": "",
+     "box": [
+      170,
+      234,
+      303,
+      281
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      299,
+      680,
+      299
+     ]
+    }
+   ]
+  },
+  {
+   "time": 1.4,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Join the newsletter",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Work email",
+     "value": "",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "I agree to the terms",
+     "value": "false",
+     "box": [
+      40,
+      175,
+      680,
+      202
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Subscribe",
+     "value": "",
+     "box": [
+      40,
+      234,
+      160,
+      281
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Read terms",
+     "value": "",
+     "box": [
+      170,
+      234,
+      303,
+      281
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      299,
+      680,
+      299
+     ]
+    }
+   ]
+  },
+  {
+   "time": 2.9,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Join the newsletter",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Work email",
+     "value": "sam@example.com",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "I agree to the terms",
+     "value": "false",
+     "box": [
+      40,
+      175,
+      680,
+      202
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Subscribe",
+     "value": "",
+     "box": [
+      40,
+      234,
+      160,
+      281
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Read terms",
+     "value": "",
+     "box": [
+      170,
+      234,
+      303,
+      281
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      299,
+      680,
+      299
+     ]
+    }
+   ]
+  },
+  {
+   "time": 4.3,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Join the newsletter",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Work email",
+     "value": "sam@example.com",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "I agree to the terms",
+     "value": "false",
+     "box": [
+      40,
+      175,
+      680,
+      202
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Subscribe",
+     "value": "",
+     "box": [
+      40,
+      234,
+      160,
+      281
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Read terms",
+     "value": "",
+     "box": [
+      170,
+      234,
+      303,
+      281
+     ]
+    },
+    {
+     "role": "text",
+     "name": "You can leave at any time.",
+     "value": "",
+     "box": [
+      40,
+      293,
+      680,
+      340
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      358,
+      680,
+      358
+     ]
+    }
+   ]
+  },
+  {
+   "time": 5.7,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Join the newsletter",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Work email",
+     "value": "sam@example.com",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "I agree to the terms",
+     "value": "false",
+     "box": [
+      40,
+      175,
+      680,
+      202
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Subscribe",
+     "value": "",
+     "box": [
+      40,
+      234,
+      160,
+      281
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Read terms",
+     "value": "",
+     "box": [
+      170,
+      234,
+      303,
+      281
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      299,
+      680,
+      299
+     ]
+    }
+   ]
+  },
+  {
+   "time": 7.1,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Join the newsletter",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Work email",
+     "value": "sam@example.com",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "I agree to the terms",
+     "value": "true",
+     "box": [
+      40,
+      175,
+      680,
+      202
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Subscribe",
+     "value": "",
+     "box": [
+      40,
+      234,
+      160,
+      281
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Read terms",
+     "value": "",
+     "box": [
+      170,
+      234,
+      303,
+      281
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      299,
+      680,
+      299
+     ]
+    }
+   ]
+  },
+  {
+   "time": 8.5,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Join the newsletter",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Work email",
+     "value": "sam@example.com",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "I agree to the terms",
+     "value": "true",
+     "box": [
+      40,
+      175,
+      680,
+      202
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Subscribe",
+     "value": "",
+     "box": [
+      40,
+      234,
+      160,
+      281
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Read terms",
+     "value": "",
+     "box": [
+      170,
+      234,
+      303,
+      281
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Please enter an email",
+     "value": "",
+     "box": [
+      40,
+      299,
+      680,
+      326
+     ]
+    }
+   ]
+  }
+ ]
+}

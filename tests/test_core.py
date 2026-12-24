@@ -93,3 +93,8 @@ def test_sensitive_rules():
     assert kinds("version 7.2.1 has 24 seats") == []
     assert kinds("999.300.1.2") == []
     assert kinds("One-time code: 739 204") == ["Labelled value"]
+    assert kinds("Your code is: 104 220") == ["Labelled value"] and kinds("Error code: 504") == []
+    text = "IBAN GB29 NWBK 6016 1331 9268 19"
+    assert [text[x.start:x.end] for x in by_rule(text)] == [text[5:]]  # merged, so no part is left showing
+    assert kinds("Tel +47 22 55 01 99") == ["Long number"]
+    assert kinds("at 2026-03-11 10:22") == []

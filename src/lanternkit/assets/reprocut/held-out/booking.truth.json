@@ -1,0 +1,30 @@
+{
+ "steps": [
+  [
+   "click",
+   "Show map"
+  ],
+  [
+   "click",
+   "Show map"
+  ],
+  [
+   "fill",
+   "Team name",
+   "Harbour"
+  ],
+  [
+   "fill",
+   "Seats needed",
+   "12"
+  ],
+  [
+   "check",
+   "Needs a screen"
+  ],
+  [
+   "click",
+   "Book room"
+  ]
+ ]
+}

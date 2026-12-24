@@ -1,0 +1,753 @@
+{
+ "snapshots": [
+  {
+   "time": 0.0,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Room booking",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Team name",
+     "value": "",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Seats needed",
+     "value": "",
+     "box": [
+      40,
+      200,
+      324,
+      247
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Needs a screen",
+     "value": "false",
+     "box": [
+      40,
+      265,
+      680,
+      292
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Book room",
+     "value": "",
+     "box": [
+      40,
+      324,
+      167,
+      371
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Show map",
+     "value": "",
+     "box": [
+      177,
+      324,
+      302,
+      371
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      389,
+      680,
+      389
+     ]
+    }
+   ]
+  },
+  {
+   "time": 1.4,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Room booking",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Team name",
+     "value": "",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Seats needed",
+     "value": "",
+     "box": [
+      40,
+      200,
+      324,
+      247
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Needs a screen",
+     "value": "false",
+     "box": [
+      40,
+      265,
+      680,
+      292
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Book room",
+     "value": "",
+     "box": [
+      40,
+      324,
+      167,
+      371
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Show map",
+     "value": "",
+     "box": [
+      177,
+      324,
+      302,
+      371
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Rooms are on floor two.",
+     "value": "",
+     "box": [
+      40,
+      383,
+      680,
+      430
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      448,
+      680,
+      448
+     ]
+    }
+   ]
+  },
+  {
+   "time": 2.8,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Room booking",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Team name",
+     "value": "",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Seats needed",
+     "value": "",
+     "box": [
+      40,
+      200,
+      324,
+      247
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Needs a screen",
+     "value": "false",
+     "box": [
+      40,
+      265,
+      680,
+      292
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Book room",
+     "value": "",
+     "box": [
+      40,
+      324,
+      167,
+      371
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Show map",
+     "value": "",
+     "box": [
+      177,
+      324,
+      302,
+      371
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      389,
+      680,
+      389
+     ]
+    }
+   ]
+  },
+  {
+   "time": 4.2,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Room booking",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Team name",
+     "value": "",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Seats needed",
+     "value": "",
+     "box": [
+      40,
+      200,
+      324,
+      247
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Needs a screen",
+     "value": "false",
+     "box": [
+      40,
+      265,
+      680,
+      292
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Book room",
+     "value": "",
+     "box": [
+      40,
+      324,
+      167,
+      371
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Show map",
+     "value": "",
+     "box": [
+      177,
+      324,
+      302,
+      371
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      389,
+      680,
+      389
+     ]
+    }
+   ]
+  },
+  {
+   "time": 4.9,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Room booking",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Team name",
+     "value": "Harbour",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Seats needed",
+     "value": "",
+     "box": [
+      40,
+      200,
+      324,
+      247
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Needs a screen",
+     "value": "false",
+     "box": [
+      40,
+      265,
+      680,
+      292
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Book room",
+     "value": "",
+     "box": [
+      40,
+      324,
+      167,
+      371
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Show map",
+     "value": "",
+     "box": [
+      177,
+      324,
+      302,
+      371
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      389,
+      680,
+      389
+     ]
+    }
+   ]
+  },
+  {
+   "time": 6.3,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Room booking",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Team name",
+     "value": "Harbour",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Seats needed",
+     "value": "",
+     "box": [
+      40,
+      200,
+      324,
+      247
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Needs a screen",
+     "value": "false",
+     "box": [
+      40,
+      265,
+      680,
+      292
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Book room",
+     "value": "",
+     "box": [
+      40,
+      324,
+      167,
+      371
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Show map",
+     "value": "",
+     "box": [
+      177,
+      324,
+      302,
+      371
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      389,
+      680,
+      389
+     ]
+    }
+   ]
+  },
+  {
+   "time": 6.5,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Room booking",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Team name",
+     "value": "Harbour",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Seats needed",
+     "value": "12",
+     "box": [
+      40,
+      200,
+      324,
+      247
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Needs a screen",
+     "value": "false",
+     "box": [
+      40,
+      265,
+      680,
+      292
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Book room",
+     "value": "",
+     "box": [
+      40,
+      324,
+      167,
+      371
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Show map",
+     "value": "",
+     "box": [
+      177,
+      324,
+      302,
+      371
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      389,
+      680,
+      389
+     ]
+    }
+   ]
+  },
+  {
+   "time": 7.9,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Room booking",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Team name",
+     "value": "Harbour",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Seats needed",
+     "value": "12",
+     "box": [
+      40,
+      200,
+      324,
+      247
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Needs a screen",
+     "value": "true",
+     "box": [
+      40,
+      265,
+      680,
+      292
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Book room",
+     "value": "",
+     "box": [
+      40,
+      324,
+      167,
+      371
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Show map",
+     "value": "",
+     "box": [
+      177,
+      324,
+      302,
+      371
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      389,
+      680,
+      389
+     ]
+    }
+   ]
+  },
+  {
+   "time": 9.3,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Room booking",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Team name",
+     "value": "Harbour",
+     "box": [
+      40,
+      110,
+      324,
+      157
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Seats needed",
+     "value": "12",
+     "box": [
+      40,
+      200,
+      324,
+      247
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Needs a screen",
+     "value": "true",
+     "box": [
+      40,
+      265,
+      680,
+      292
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Book room",
+     "value": "",
+     "box": [
+      40,
+      324,
+      167,
+      371
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Show map",
+     "value": "",
+     "box": [
+      177,
+      324,
+      302,
+      371
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Booked for 1 person",
+     "value": "",
+     "box": [
+      40,
+      389,
+      680,
+      416
+     ]
+    }
+   ]
+  }
+ ]
+}

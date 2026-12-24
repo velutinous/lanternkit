@@ -1,0 +1,512 @@
+{
+ "snapshots": [
+  {
+   "time": 0.0,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Seed shop order",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Delivery help",
+     "value": "",
+     "box": [
+      40,
+      93,
+      184,
+      140
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Number of kits",
+     "value": "",
+     "box": [
+      40,
+      183,
+      324,
+      230
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Express delivery",
+     "value": "false",
+     "box": [
+      40,
+      248,
+      680,
+      275
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Add to basket",
+     "value": "",
+     "box": [
+      40,
+      307,
+      190,
+      354
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      372,
+      680,
+      372
+     ]
+    }
+   ]
+  },
+  {
+   "time": 1.4,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Seed shop order",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Delivery help",
+     "value": "",
+     "box": [
+      40,
+      93,
+      184,
+      140
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Orders leave the same day.",
+     "value": "",
+     "box": [
+      40,
+      152,
+      680,
+      199
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Number of kits",
+     "value": "",
+     "box": [
+      40,
+      242,
+      324,
+      289
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Express delivery",
+     "value": "false",
+     "box": [
+      40,
+      307,
+      680,
+      334
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Add to basket",
+     "value": "",
+     "box": [
+      40,
+      366,
+      190,
+      413
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      431,
+      680,
+      431
+     ]
+    }
+   ]
+  },
+  {
+   "time": 2.8,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Seed shop order",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Delivery help",
+     "value": "",
+     "box": [
+      40,
+      93,
+      184,
+      140
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Number of kits",
+     "value": "",
+     "box": [
+      40,
+      183,
+      324,
+      230
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Express delivery",
+     "value": "false",
+     "box": [
+      40,
+      248,
+      680,
+      275
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Add to basket",
+     "value": "",
+     "box": [
+      40,
+      307,
+      190,
+      354
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      372,
+      680,
+      372
+     ]
+    }
+   ]
+  },
+  {
+   "time": 4.2,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Seed shop order",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Delivery help",
+     "value": "",
+     "box": [
+      40,
+      93,
+      184,
+      140
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Number of kits",
+     "value": "",
+     "box": [
+      40,
+      183,
+      324,
+      230
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Express delivery",
+     "value": "false",
+     "box": [
+      40,
+      248,
+      680,
+      275
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Add to basket",
+     "value": "",
+     "box": [
+      40,
+      307,
+      190,
+      354
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      372,
+      680,
+      372
+     ]
+    }
+   ]
+  },
+  {
+   "time": 4.3,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Seed shop order",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Delivery help",
+     "value": "",
+     "box": [
+      40,
+      93,
+      184,
+      140
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Number of kits",
+     "value": "3",
+     "box": [
+      40,
+      183,
+      324,
+      230
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Express delivery",
+     "value": "false",
+     "box": [
+      40,
+      248,
+      680,
+      275
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Add to basket",
+     "value": "",
+     "box": [
+      40,
+      307,
+      190,
+      354
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      372,
+      680,
+      372
+     ]
+    }
+   ]
+  },
+  {
+   "time": 5.7,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Seed shop order",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Delivery help",
+     "value": "",
+     "box": [
+      40,
+      93,
+      184,
+      140
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Number of kits",
+     "value": "3",
+     "box": [
+      40,
+      183,
+      324,
+      230
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Express delivery",
+     "value": "true",
+     "box": [
+      40,
+      248,
+      680,
+      275
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Add to basket",
+     "value": "",
+     "box": [
+      40,
+      307,
+      190,
+      354
+     ]
+    },
+    {
+     "role": "text",
+     "name": "",
+     "value": "",
+     "box": [
+      40,
+      372,
+      680,
+      372
+     ]
+    }
+   ]
+  },
+  {
+   "time": 7.1,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Seed shop order",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Delivery help",
+     "value": "",
+     "box": [
+      40,
+      93,
+      184,
+      140
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Number of kits",
+     "value": "3",
+     "box": [
+      40,
+      183,
+      324,
+      230
+     ]
+    },
+    {
+     "role": "checkbox",
+     "name": "Express delivery",
+     "value": "true",
+     "box": [
+      40,
+      248,
+      680,
+      275
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Add to basket",
+     "value": "",
+     "box": [
+      40,
+      307,
+      190,
+      354
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Total: 14.00",
+     "value": "",
+     "box": [
+      40,
+      372,
+      680,
+      399
+     ]
+    }
+   ]
+  }
+ ]
+}
