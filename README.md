@@ -56,3 +56,7 @@ Apache-2.0 is proposed for the code and is waiting for the owner's review. Model
 ## Workflows, evidence search and model comparison
 
 `lanternkit workflow`, `lanternkit evidence` and `lanternkit compare` chain the tools, search your own files with citations, and compare models within hard limits. Each has a screen in the web app at `/workflows`, `/evidence` and `/compare`. See [docs/workflows.md](docs/workflows.md).
+
+## Recorded results gallery
+
+`docs/index.html` is a static gallery of recorded results for all 20 tools, built by `python scripts/site.py` for GitHub Pages. It is labelled as recorded on every page and runs no tool. The live demos are the ones on your own computer.

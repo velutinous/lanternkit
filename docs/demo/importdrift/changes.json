@@ -1,0 +1,12 @@
+{
+ "changes": [
+  {
+   "column": "Weight",
+   "where": "Region = South",
+   "what": "Unit change in one group",
+   "detail": "Typical “Weight” where Region is South went from 3.29 to 2,921. Elsewhere it's unchanged. That's about 1000 times, which is what you get by sending grams for kilograms, or metres for kilometres.",
+   "rows": 155
+  }
+ ],
+ "normal": []
+}

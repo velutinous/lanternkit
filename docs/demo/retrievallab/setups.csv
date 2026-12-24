@@ -1,0 +1,13 @@
+﻿Setup,Pieces,Recall@1,Recall@3,Recall@5,Citation accuracy,Rightly declined,Time per question
+"One piece per paragraph, meaning",30,80%,100%,100%,86% of 14 answered,0 of 1,25.6 ms
+"Overlapping pieces of 50 words, both, then reread the top ten",26,87%,93%,93%,100% of 12 answered,0 of 1,26.0 ms
+"Fixed pieces of 50 words, both, then reread the top ten",16,80%,93%,93%,92% of 12 answered,0 of 1,25.7 ms
+"One piece per paragraph, both, then reread the top ten",30,73%,93%,93%,92% of 12 answered,1 of 1,25.7 ms
+"Fixed pieces of 50 words, meaning",16,73%,93%,93%,77% of 13 answered,0 of 1,25.6 ms
+"One piece per paragraph, both",30,80%,87%,87%,83% of 12 answered,0 of 1,25.9 ms
+"Overlapping pieces of 50 words, meaning",26,67%,87%,93%,64% of 14 answered,0 of 1,25.6 ms
+"Fixed pieces of 50 words, both",16,67%,80%,87%,89% of 9 answered,0 of 1,25.7 ms
+"Overlapping pieces of 50 words, both",26,67%,80%,80%,80% of 10 answered,0 of 1,25.9 ms
+"Fixed pieces of 50 words, keywords",16,47%,80%,80%,50% of 6 answered,1 of 1,0.1 ms
+"One piece per paragraph, keywords",30,60%,73%,73%,80% of 5 answered,1 of 1,0.3 ms
+"Overlapping pieces of 50 words, keywords",26,60%,73%,80%,43% of 7 answered,1 of 1,0.4 ms

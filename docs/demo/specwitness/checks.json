@@ -1,0 +1,77 @@
+{
+ "about": "Acceptance checks made from the requirements. Change the arguments or what to expect, then give this file back to SpecWitness to run them again. “an error” and “no error” are allowed as expectations.",
+ "checks": [
+  {
+   "requirement": "R1",
+   "function": "delivery_fee",
+   "arguments": [
+    49
+   ],
+   "expect": 4.95
+  },
+  {
+   "requirement": "R1",
+   "function": "delivery_fee",
+   "arguments": [
+    50
+   ],
+   "expect": 0
+  },
+  {
+   "requirement": "R1",
+   "function": "delivery_fee",
+   "arguments": [
+    51
+   ],
+   "expect": 0
+  },
+  {
+   "requirement": "R2",
+   "function": "bulk_discount",
+   "arguments": [
+    9
+   ],
+   "expect": "not 15"
+  },
+  {
+   "requirement": "R2",
+   "function": "bulk_discount",
+   "arguments": [
+    10
+   ],
+   "expect": 15.0
+  },
+  {
+   "requirement": "R2",
+   "function": "bulk_discount",
+   "arguments": [
+    11
+   ],
+   "expect": 15.0
+  },
+  {
+   "requirement": "R3",
+   "function": "check_quantity",
+   "arguments": [
+    98
+   ],
+   "expect": "not an error"
+  },
+  {
+   "requirement": "R3",
+   "function": "check_quantity",
+   "arguments": [
+    99
+   ],
+   "expect": "not an error"
+  },
+  {
+   "requirement": "R3",
+   "function": "check_quantity",
+   "arguments": [
+    100
+   ],
+   "expect": "an error"
+  }
+ ]
+}

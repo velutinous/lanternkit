@@ -1,0 +1,348 @@
+{
+ "questions": [
+  {
+   "row": 2,
+   "question": "How much annual leave does a full-time employee have?",
+   "kind": "Fine",
+   "why": "Supported by leave.md, line 5.",
+   "source": "leave.md",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "row": 3,
+   "question": "How many holiday days can I roll over?",
+   "kind": "Fine",
+   "why": "Supported by leave.md, line 9.",
+   "source": "leave.md",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "row": 4,
+   "question": "When does a long break need sign-off from my manager?",
+   "kind": "Fine",
+   "why": "Supported by leave.md, line 13.",
+   "source": "leave.md",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "row": 5,
+   "question": "What is the deadline for submitting an expense claim?",
+   "kind": "Fine",
+   "why": "Supported by expenses.md, line 5.",
+   "source": "expenses.md",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "row": 6,
+   "question": "What is the daily food allowance on a work trip?",
+   "kind": "Poor retrieval",
+   "why": "The answer matches what it cites (leave.md, line 5), but that's the wrong passage. The right one is in expenses.md, line 9. 6 of 12 setups tried here find it in their top three, for example: one piece per paragraph, both, then reread the top ten.",
+   "source": "expenses.md",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "row": 7,
+   "question": "From what amount do I need permission before spending?",
+   "kind": "Fine",
+   "why": "Supported by expenses.md, line 13.",
+   "source": "expenses.md",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "row": 8,
+   "question": "How often do I get a new laptop?",
+   "kind": "Fine",
+   "why": "Supported by equipment.md, line 5.",
+   "source": "equipment.md",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "row": 9,
+   "question": "How quickly must I report a missing phone?",
+   "kind": "Fine",
+   "why": "Supported by equipment.md, line 9.",
+   "source": "equipment.md",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "row": 10,
+   "question": "What is the budget for home office furniture?",
+   "kind": "Fine",
+   "why": "Supported by equipment.md, line 13.",
+   "source": "equipment.md",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "row": 11,
+   "question": "What is the minimum password length?",
+   "kind": "Unsupported answer",
+   "why": "The answer says 14. The closest passage (security.md, line 5) says 12.",
+   "source": "security.md",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "row": 12,
+   "question": "After how long does my computer lock when idle?",
+   "kind": "Fine",
+   "why": "Supported by security.md, line 9.",
+   "source": "security.md",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "row": 13,
+   "question": "How long is a guest pass good for?",
+   "kind": "Fine",
+   "why": "Supported by security.md, line 13.",
+   "source": "security.md",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "row": 14,
+   "question": "How many office days are expected weekly?",
+   "kind": "Fine",
+   "why": "Supported by remote.md, line 5.",
+   "source": "remote.md",
+   "lines": [
+    5,
+    5
+   ]
+  },
+  {
+   "row": 15,
+   "question": "Until what time do core hours last?",
+   "kind": "Fine",
+   "why": "Supported by remote.md, line 9.",
+   "source": "remote.md",
+   "lines": [
+    9,
+    9
+   ]
+  },
+  {
+   "row": 16,
+   "question": "For how long can I work abroad?",
+   "kind": "Fine",
+   "why": "Supported by remote.md, line 13.",
+   "source": "remote.md",
+   "lines": [
+    13,
+    13
+   ]
+  },
+  {
+   "row": 17,
+   "question": "How many weeks of fully paid parental leave are there?",
+   "kind": "Missing source",
+   "why": "“parental.md” isn't among these documents, so no way of searching could find it.",
+   "source": "",
+   "lines": null
+  }
+ ],
+ "setups": [
+  {
+   "setup": "Fixed pieces of 50 words, keywords",
+   "pieces": 16,
+   "recall_at_1": 0.4666666666666667,
+   "recall_at_3": 0.8,
+   "recall_at_5": 0.8,
+   "citation_accuracy": 0.5,
+   "answered": 6,
+   "answerable": 15,
+   "declined_rightly": 1,
+   "unanswerable": 1,
+   "ms_per_question": 0.1,
+   "ms_to_index": 1051
+  },
+  {
+   "setup": "Fixed pieces of 50 words, meaning",
+   "pieces": 16,
+   "recall_at_1": 0.7333333333333333,
+   "recall_at_3": 0.9333333333333333,
+   "recall_at_5": 0.9333333333333333,
+   "citation_accuracy": 0.7692307692307693,
+   "answered": 13,
+   "answerable": 15,
+   "declined_rightly": 0,
+   "unanswerable": 1,
+   "ms_per_question": 25.6,
+   "ms_to_index": 1051
+  },
+  {
+   "setup": "Fixed pieces of 50 words, both",
+   "pieces": 16,
+   "recall_at_1": 0.6666666666666666,
+   "recall_at_3": 0.8,
+   "recall_at_5": 0.8666666666666667,
+   "citation_accuracy": 0.8888888888888888,
+   "answered": 9,
+   "answerable": 15,
+   "declined_rightly": 0,
+   "unanswerable": 1,
+   "ms_per_question": 25.7,
+   "ms_to_index": 1051
+  },
+  {
+   "setup": "Fixed pieces of 50 words, both, then reread the top ten",
+   "pieces": 16,
+   "recall_at_1": 0.8,
+   "recall_at_3": 0.9333333333333333,
+   "recall_at_5": 0.9333333333333333,
+   "citation_accuracy": 0.9166666666666666,
+   "answered": 12,
+   "answerable": 15,
+   "declined_rightly": 0,
+   "unanswerable": 1,
+   "ms_per_question": 25.7,
+   "ms_to_index": 1051
+  },
+  {
+   "setup": "Overlapping pieces of 50 words, keywords",
+   "pieces": 26,
+   "recall_at_1": 0.6,
+   "recall_at_3": 0.7333333333333333,
+   "recall_at_5": 0.8,
+   "citation_accuracy": 0.42857142857142855,
+   "answered": 7,
+   "answerable": 15,
+   "declined_rightly": 1,
+   "unanswerable": 1,
+   "ms_per_question": 0.4,
+   "ms_to_index": 549
+  },
+  {
+   "setup": "Overlapping pieces of 50 words, meaning",
+   "pieces": 26,
+   "recall_at_1": 0.6666666666666666,
+   "recall_at_3": 0.8666666666666667,
+   "recall_at_5": 0.9333333333333333,
+   "citation_accuracy": 0.6428571428571429,
+   "answered": 14,
+   "answerable": 15,
+   "declined_rightly": 0,
+   "unanswerable": 1,
+   "ms_per_question": 25.6,
+   "ms_to_index": 549
+  },
+  {
+   "setup": "Overlapping pieces of 50 words, both",
+   "pieces": 26,
+   "recall_at_1": 0.6666666666666666,
+   "recall_at_3": 0.8,
+   "recall_at_5": 0.8,
+   "citation_accuracy": 0.8,
+   "answered": 10,
+   "answerable": 15,
+   "declined_rightly": 0,
+   "unanswerable": 1,
+   "ms_per_question": 25.9,
+   "ms_to_index": 549
+  },
+  {
+   "setup": "Overlapping pieces of 50 words, both, then reread the top ten",
+   "pieces": 26,
+   "recall_at_1": 0.8666666666666667,
+   "recall_at_3": 0.9333333333333333,
+   "recall_at_5": 0.9333333333333333,
+   "citation_accuracy": 1.0,
+   "answered": 12,
+   "answerable": 15,
+   "declined_rightly": 0,
+   "unanswerable": 1,
+   "ms_per_question": 26.0,
+   "ms_to_index": 549
+  },
+  {
+   "setup": "One piece per paragraph, keywords",
+   "pieces": 30,
+   "recall_at_1": 0.6,
+   "recall_at_3": 0.7333333333333333,
+   "recall_at_5": 0.7333333333333333,
+   "citation_accuracy": 0.8,
+   "answered": 5,
+   "answerable": 15,
+   "declined_rightly": 1,
+   "unanswerable": 1,
+   "ms_per_question": 0.3,
+   "ms_to_index": 2
+  },
+  {
+   "setup": "One piece per paragraph, meaning",
+   "pieces": 30,
+   "recall_at_1": 0.8,
+   "recall_at_3": 1.0,
+   "recall_at_5": 1.0,
+   "citation_accuracy": 0.8571428571428571,
+   "answered": 14,
+   "answerable": 15,
+   "declined_rightly": 0,
+   "unanswerable": 1,
+   "ms_per_question": 25.6,
+   "ms_to_index": 2
+  },
+  {
+   "setup": "One piece per paragraph, both",
+   "pieces": 30,
+   "recall_at_1": 0.8,
+   "recall_at_3": 0.8666666666666667,
+   "recall_at_5": 0.8666666666666667,
+   "citation_accuracy": 0.8333333333333334,
+   "answered": 12,
+   "answerable": 15,
+   "declined_rightly": 0,
+   "unanswerable": 1,
+   "ms_per_question": 25.9,
+   "ms_to_index": 2
+  },
+  {
+   "setup": "One piece per paragraph, both, then reread the top ten",
+   "pieces": 30,
+   "recall_at_1": 0.7333333333333333,
+   "recall_at_3": 0.9333333333333333,
+   "recall_at_5": 0.9333333333333333,
+   "citation_accuracy": 0.9166666666666666,
+   "answered": 12,
+   "answerable": 15,
+   "declined_rightly": 1,
+   "unanswerable": 1,
+   "ms_per_question": 25.7,
+   "ms_to_index": 2
+  }
+ ],
+ "best": "One piece per paragraph, meaning"
+}

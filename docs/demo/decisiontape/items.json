@@ -1,0 +1,131 @@
+[
+ {
+  "id": "D1",
+  "kind": "decision",
+  "text": "We've decided to launch on the 14th of May.",
+  "owner": "",
+  "due": "the 14th of May",
+  "status": "active",
+  "history": [
+   {
+    "time": "00:00:05",
+    "line": 1,
+    "who": "Sam",
+    "said": "We've decided to launch on the 14th of May.",
+    "what": "first said"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "id": "F1",
+  "kind": "follow-up",
+  "text": "Sam, can you book the hall by Friday?",
+  "owner": "Sam",
+  "due": "Thursday",
+  "status": "active",
+  "history": [
+   {
+    "time": "00:00:21",
+    "line": 2,
+    "who": "Priya",
+    "said": "Sam, can you book the hall by Friday?",
+    "what": "first said"
+   },
+   {
+    "time": "00:00:27",
+    "line": 3,
+    "who": "Sam",
+    "said": "Yes, I'll do that.",
+    "what": "Sam agreed"
+   },
+   {
+    "time": "00:02:10",
+    "line": 9,
+    "who": "Sam",
+    "said": "Actually, make the hall booking Thursday instead, they close early on Friday.",
+    "what": "due Friday → Thursday"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "id": "F2",
+  "kind": "follow-up",
+  "text": "Marcus will write the press release by Wednesday.",
+  "owner": "Marcus",
+  "due": "Wednesday",
+  "status": "cancelled",
+  "history": [
+   {
+    "time": "00:00:40",
+    "line": 4,
+    "who": "Priya",
+    "said": "Marcus will write the press release by Wednesday.",
+    "what": "first said"
+   },
+   {
+    "time": "00:02:35",
+    "line": 10,
+    "who": "Priya",
+    "said": "Actually, forget the press release.",
+    "what": "cancelled"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "id": "F3",
+  "kind": "follow-up",
+  "text": "Someone should check the fire exits.",
+  "owner": "",
+  "due": "",
+  "status": "active",
+  "history": [
+   {
+    "time": "00:01:30",
+    "line": 7,
+    "who": "Dana",
+    "said": "Someone should check the fire exits.",
+    "what": "first said"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "id": "F4",
+  "kind": "follow-up",
+  "text": "I'll send the invitations tomorrow.",
+  "owner": "Dana",
+  "due": "",
+  "status": "active",
+  "history": [
+   {
+    "time": "00:01:44",
+    "line": 8,
+    "who": "Dana",
+    "said": "I'll send the invitations tomorrow.",
+    "what": "first said"
+   }
+  ],
+  "doubt": ""
+ },
+ {
+  "id": "D2",
+  "kind": "decision",
+  "text": "Let's go with the blue logo for the badges.",
+  "owner": "",
+  "due": "",
+  "status": "active",
+  "history": [
+   {
+    "time": "00:03:05",
+    "line": 12,
+    "who": "Priya",
+    "said": "Let's go with the blue logo for the badges.",
+    "what": "first said"
+   }
+  ],
+  "doubt": ""
+ }
+]

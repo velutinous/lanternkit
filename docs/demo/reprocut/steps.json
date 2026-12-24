@@ -1,0 +1,120 @@
+{
+  "steps": [
+    {
+      "time": 1.4,
+      "role": "button",
+      "name": "Delivery help",
+      "box": [
+        40,
+        93,
+        184,
+        140
+      ],
+      "source": "accessibility snapshot",
+      "pointer": [
+        101,
+        118
+      ],
+      "before": 13,
+      "value": "",
+      "keep": false,
+      "note": "The screen ended up exactly as it was before this",
+      "action": "click",
+      "after": 15
+    },
+    {
+      "time": 2.8,
+      "role": "button",
+      "name": "Delivery help",
+      "box": [
+        40,
+        93,
+        184,
+        140
+      ],
+      "source": "accessibility snapshot",
+      "pointer": [
+        101,
+        118
+      ],
+      "before": 27,
+      "value": "",
+      "keep": false,
+      "note": "The screen ended up exactly as it was before this",
+      "action": "click",
+      "after": 29
+    },
+    {
+      "time": 4.2,
+      "role": "textbox",
+      "name": "Number of kits",
+      "box": [
+        40,
+        183,
+        324,
+        230
+      ],
+      "source": "accessibility snapshot",
+      "pointer": [
+        101,
+        208
+      ],
+      "before": 41,
+      "value": "3",
+      "keep": true,
+      "note": "",
+      "action": "fill",
+      "after": 47
+    },
+    {
+      "time": 5.7,
+      "role": "checkbox",
+      "name": "Express delivery",
+      "box": [
+        40,
+        248,
+        680,
+        275
+      ],
+      "source": "accessibility snapshot",
+      "pointer": [
+        55,
+        263
+      ],
+      "before": 56,
+      "value": "",
+      "keep": true,
+      "note": "",
+      "action": "check",
+      "after": 58
+    },
+    {
+      "time": 7.1,
+      "role": "button",
+      "name": "Add to basket",
+      "box": [
+        40,
+        307,
+        190,
+        354
+      ],
+      "source": "accessibility snapshot",
+      "pointer": [
+        101,
+        332
+      ],
+      "before": 70,
+      "value": "",
+      "keep": true,
+      "note": "",
+      "action": "click",
+      "after": 72
+    }
+  ],
+  "seen": "Total: 14.00",
+  "doubts": [
+    "Some steps were cut because the screen went back to how it was. The app may still remember them."
+  ],
+  "expected": "Total: 32.00",
+  "recording": "order-form.mp4"
+}

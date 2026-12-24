@@ -1,0 +1,45 @@
+{
+  "headline": "3 of 16 answers have a problem: 1 missing source, 1 poor retrieval and 1 unsupported answer. Best setup here: one piece per paragraph, meaning, which finds 100% of the passages in its top three.",
+  "facts": [
+    [
+      "Documents",
+      "5"
+    ],
+    [
+      "Questions",
+      "16"
+    ],
+    [
+      "Answers found in the documents",
+      "15"
+    ],
+    [
+      "Setups compared",
+      "12"
+    ],
+    [
+      "Fastest",
+      "0.1 ms a question"
+    ],
+    [
+      "Slowest",
+      "26.0 ms a question"
+    ]
+  ],
+  "uncertain": [
+    "Row 6, poor retrieval: The answer matches what it cites (leave.md, line 5), but that's the wrong passage. The right one is in expenses.md, line 9. 6 of 12 setups tried here find it in their top three, for example: one piece per paragraph, both, then reread the top ten.",
+    "Row 11, unsupported answer: The answer says 14. The closest passage (security.md, line 5) says 12.",
+    "Row 17, missing source: “parental.md” isn't among these documents, so no way of searching could find it."
+  ],
+  "files": [
+    "diagnosis.csv",
+    "setups.csv",
+    "results.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 3.8
+  },
+  "warning": ""
+}

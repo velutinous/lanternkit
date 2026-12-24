@@ -1,0 +1,2 @@
+﻿Order,Change,Column,Where,Details
+1,Unit change in one group,Weight,Region = South,"Typical “Weight” where Region is South went from 3.29 to 2,921. Elsewhere it's unchanged. That's about 1000 times, which is what you get by sending grams for kilograms, or metres for kilometres."

@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ContextParcel result</title><style>
+:root{--ink:#14213a;--sheet:#fff;--table:#e8eef2;--petrol:#0b5563;--mark:#ffd84a;--doubt:#a3341f;--rule:#b9c6cf}
+*{box-sizing:border-box}body{margin:0;padding:1.25rem clamp(1rem,4vw,2.5rem) 3rem;background:var(--sheet);color:var(--ink);
+font:1rem/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}h1{font-size:1.6rem;line-height:1.2;margin:.2rem 0 .6rem;max-width:32ch}
+h2{font-size:1.2rem;margin:2rem 0 .5rem}h3{font-size:1rem;margin:1.2rem 0 .3rem}p,li{max-width:72ch}
+table{border-collapse:collapse;width:100%;font-size:.94rem}.scroll{overflow-x:auto;margin:.6rem 0}
+th,td{text-align:left;vertical-align:top;padding:.45rem .7rem .45rem 0;border-bottom:1px solid var(--rule)}
+th{font-weight:700}mark{background:var(--mark);color:inherit;padding:0 .15em}
+.doubt{border-left:.35rem solid var(--doubt);padding:.1rem 0 .1rem .8rem;margin:.8rem 0}.doubt b{color:var(--doubt)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}pre{background:var(--table);padding:.8rem;overflow-x:auto}
+img,video,svg{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-size:.92rem}
+a{color:var(--petrol)}:focus-visible{outline:3px solid var(--petrol);outline-offset:2px}summary{cursor:pointer;padding:.3rem 0}
+.muted{color:#46566b}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+</style></head><body><main><h1>7 pieces from 6 files, about 365 of 700 tokens.</h1><section><h2>Needs a person to check</h2><div class="doubt"><ul><li>settings.py couldn&#x27;t be read as Python, so nothing was taken from it.</li><li>1 line that set a password, key or token had the value replaced with “[left out]”.</li></ul></div></section><div class="scroll" tabindex="0" role="region" aria-label="In the parcel"><table><caption>In the parcel</caption><thead><tr><th scope="col">File</th><th scope="col">Lines</th><th scope="col">Piece</th><th scope="col">Why it&#x27;s in</th><th scope="col">Tokens</th></tr></thead><tbody><tr><td>checkout.py</td><td>10–16</td><td>order_total</td><td>The task is about this</td><td>59</td></tr><tr><td>discounts.py</td><td>6–9</td><td>apply_code</td><td>The task is about this</td><td>44</td></tr><tr><td>checkout.py</td><td>6–7</td><td>basket_subtotal</td><td>Called by order_total</td><td>24</td></tr><tr><td>stock.py</td><td>4–6</td><td>reserve</td><td>Called by order_total</td><td>32</td></tr><tr><td>money.py</td><td>1–3</td><td>to_pennies</td><td>Called by apply_code</td><td>31</td></tr><tr><td>test_money.py</td><td>4–5</td><td>test_to_pennies_whole_amounts</td><td>Tests to_pennies</td><td>18</td></tr><tr><td>test_checkout.py</td><td>4–5</td><td>test_total_without_a_code</td><td>Tests order_total</td><td>24</td></tr></tbody></table></div><div class="scroll" tabindex="0" role="region" aria-label="Left out on purpose"><table><caption>Left out on purpose</caption><thead><tr><th scope="col">File</th><th scope="col">Why</th></tr></thead><tbody><tr><td>discount_schema_pb2.py</td><td>Generated, not written by hand</td></tr><tr><td>local.env</td><td>Looks like a file of secrets</td></tr></tbody></table></div><h2>The parcel</h2><pre># Task
+
+The total at checkout is a penny off when a discount code is used.
+
+# Code
+
+## checkout.py lines 6–7
+
+Called by order_total.
+
+```python
+def basket_subtotal(basket):
+    return sum(item[&quot;price&quot;] * item[&quot;count&quot;] for item in basket)
+```
+
+## checkout.py lines 10–16
+
+The task is about this.
+
+```python
+def order_total(basket, code=None):
+    &quot;&quot;&quot;What the customer pays at checkout, after any discount code.&quot;&quot;&quot;
+    amount = basket_subtotal(basket)
+    if code:
+        amount = apply_code(amount, code)
+    reserve(basket)
+    return amount
+```
+
+## discounts.py lines 6–9
+
+The task is about this.
+
+```python
+def apply_code(amount, code):
+    &quot;&quot;&quot;Take a percentage off for a known discount code.&quot;&quot;&quot;
+    rate = CODES.get(code.upper(), 0)
+    return to_pennies(amount * (1 - rate)) / 100
+```
+
+## money.py lines 1–3
+
+Called by apply_code.
+
+```python
+def to_pennies(amount):
+    # int() cuts the fraction off, so 26.991 and 26.999 both give 2699
+    return int(amount * 100)
+```
+
+## stock.py lines 4–6
+
+Called by order_total.
+
+```python
+def reserve(basket):
+    for item in basket:
+        LEVELS[item.get(&quot;name&quot;)] = LEVELS.get(item.get(&quot;name&quot;), 0) - item[&quot;count&quot;]
+```
+
+## test_checkout.py lines 4–5
+
+Tests order_total.
+
+```python
+def test_total_without_a_code():
+    assert order_total([{&quot;price&quot;: 5.0, &quot;count&quot;: 2}]) == 10.0
+```
+
+## test_money.py lines 4–5
+
+Tests to_pennies.
+
+```python
+def test_to_pennies_whole_amounts():
+    assert to_pennies(12.0) == 1200
+```
+</pre></main></body></html>

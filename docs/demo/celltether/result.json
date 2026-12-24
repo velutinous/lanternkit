@@ -1,0 +1,34 @@
+{
+  "headline": "21 rows from 2 pages. 1 thing to check.",
+  "facts": [
+    [
+      "Rows",
+      "21"
+    ],
+    [
+      "Cells read",
+      "101"
+    ],
+    [
+      "Repeated headers dropped",
+      "1"
+    ],
+    [
+      "Totals that add up",
+      "0 of 1"
+    ]
+  ],
+  "uncertain": [
+    "The Amount total can't be read, so it's left blank. The rows above add up to 1,272.10."
+  ],
+  "files": [
+    "table.csv",
+    "cells.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 3.4
+  },
+  "warning": ""
+}

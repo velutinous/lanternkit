@@ -1,0 +1,95 @@
+{
+ "task": "The total at checkout is a penny off when a discount code is used.",
+ "budget": 700,
+ "tokens_estimated": 365,
+ "included": [
+  {
+   "file": "checkout.py",
+   "name": "order_total",
+   "lines": [
+    10,
+    16
+   ],
+   "full": true,
+   "why": "The task is about this",
+   "tokens": 59
+  },
+  {
+   "file": "discounts.py",
+   "name": "apply_code",
+   "lines": [
+    6,
+    9
+   ],
+   "full": true,
+   "why": "The task is about this",
+   "tokens": 44
+  },
+  {
+   "file": "checkout.py",
+   "name": "basket_subtotal",
+   "lines": [
+    6,
+    7
+   ],
+   "full": true,
+   "why": "Called by order_total",
+   "tokens": 24
+  },
+  {
+   "file": "stock.py",
+   "name": "reserve",
+   "lines": [
+    4,
+    6
+   ],
+   "full": true,
+   "why": "Called by order_total",
+   "tokens": 32
+  },
+  {
+   "file": "money.py",
+   "name": "to_pennies",
+   "lines": [
+    1,
+    3
+   ],
+   "full": true,
+   "why": "Called by apply_code",
+   "tokens": 31
+  },
+  {
+   "file": "test_money.py",
+   "name": "test_to_pennies_whole_amounts",
+   "lines": [
+    4,
+    5
+   ],
+   "full": true,
+   "why": "Tests to_pennies",
+   "tokens": 18
+  },
+  {
+   "file": "test_checkout.py",
+   "name": "test_total_without_a_code",
+   "lines": [
+    4,
+    5
+   ],
+   "full": true,
+   "why": "Tests order_total",
+   "tokens": 24
+  }
+ ],
+ "did_not_fit": [],
+ "left_out_on_purpose": [
+  {
+   "file": "discount_schema_pb2.py",
+   "why": "Generated, not written by hand"
+  },
+  {
+   "file": "local.env",
+   "why": "Looks like a file of secrets"
+  }
+ ]
+}

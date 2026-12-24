@@ -1,0 +1,52 @@
+{
+ "page": "Book a workshop",
+ "note": "This covers one recorded walk. It isn't an accessibility certificate, and a clean result doesn't mean the page is accessible.",
+ "findings": [
+  {
+   "kind": "trap",
+   "title": "Keyboard trap",
+   "rule": "2.1.2 No Keyboard Trap",
+   "step": 13,
+   "keys": [
+    "Tab",
+    "Tab",
+    "Tab",
+    "Tab",
+    "Enter",
+    "Tab",
+    "Tab",
+    "Tab",
+    "Tab",
+    "Tab",
+    "Tab",
+    "Tab",
+    "Tab"
+   ],
+   "controls": [
+    "button “Mon 4”",
+    "button “Tue 5”",
+    "button “Wed 6”"
+   ],
+   "what": "Tab goes round 3 controls and never leaves. 5 others can't be reached this way: button “Upload photo”, button “Send booking”, link “Home”, link “Help”.",
+   "picture": "finding-1.png"
+  },
+  {
+   "kind": "lost",
+   "title": "Focus is lost",
+   "rule": "2.4.3 Focus Order",
+   "step": 5,
+   "keys": [
+    "Tab",
+    "Tab",
+    "Tab",
+    "Tab",
+    "Enter"
+   ],
+   "controls": [
+    "button “Add guest”"
+   ],
+   "what": "Pressing Enter on the button “Add guest” removed it, and nothing else got the focus. A screen reader user is sent back to the top of the page.",
+   "picture": "finding-2.png"
+  }
+ ]
+}

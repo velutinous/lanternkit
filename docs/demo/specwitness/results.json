@@ -1,0 +1,175 @@
+{
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "Delivery is free for orders of 50 or more. Otherwise it costs 4.95.",
+   "line": 3,
+   "function": "delivery_fee",
+   "match": 0.69,
+   "tests": [
+    "test_pricing.py::test_delivery"
+   ],
+   "status": "Fails",
+   "why": "delivery_fee(50) gave 4.95. The requirement says 0. The existing tests never try 49, 50, 51.",
+   "checks": [
+    {
+     "requirement": "R1",
+     "function": "delivery_fee",
+     "arguments": [
+      49
+     ],
+     "expect": 4.95,
+     "got": "4.95",
+     "passes": true
+    },
+    {
+     "requirement": "R1",
+     "function": "delivery_fee",
+     "arguments": [
+      50
+     ],
+     "expect": 0,
+     "got": "4.95",
+     "passes": false
+    },
+    {
+     "requirement": "R1",
+     "function": "delivery_fee",
+     "arguments": [
+      51
+     ],
+     "expect": 0,
+     "got": "0",
+     "passes": true
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "text": "Orders of 10 items or more get a 15 percent discount.",
+   "line": 4,
+   "function": "bulk_discount",
+   "match": 0.75,
+   "tests": [
+    "test_pricing.py::test_discount"
+   ],
+   "status": "Holds",
+   "why": "All 3 cases around the limit pass. The existing tests never try 11.",
+   "checks": [
+    {
+     "requirement": "R2",
+     "function": "bulk_discount",
+     "arguments": [
+      9
+     ],
+     "expect": "not 15",
+     "got": "0",
+     "passes": true
+    },
+    {
+     "requirement": "R2",
+     "function": "bulk_discount",
+     "arguments": [
+      10
+     ],
+     "expect": 15.0,
+     "got": "15",
+     "passes": true
+    },
+    {
+     "requirement": "R2",
+     "function": "bulk_discount",
+     "arguments": [
+      11
+     ],
+     "expect": 15.0,
+     "got": "15",
+     "passes": true
+    }
+   ]
+  },
+  {
+   "id": "R3",
+   "text": "A quantity above 99 is rejected.",
+   "line": 5,
+   "function": "check_quantity",
+   "match": 0.46,
+   "tests": [
+    "test_pricing.py::test_quantity"
+   ],
+   "status": "Holds",
+   "why": "All 3 cases around the limit pass. The existing tests never try 98, 99, 100.",
+   "checks": [
+    {
+     "requirement": "R3",
+     "function": "check_quantity",
+     "arguments": [
+      98
+     ],
+     "expect": "not an error",
+     "got": "98",
+     "passes": true
+    },
+    {
+     "requirement": "R3",
+     "function": "check_quantity",
+     "arguments": [
+      99
+     ],
+     "expect": "not an error",
+     "got": "99",
+     "passes": true
+    },
+    {
+     "requirement": "R3",
+     "function": "check_quantity",
+     "arguments": [
+      100
+     ],
+     "expect": "an error",
+     "got": "raised ValueError",
+     "passes": true
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "text": "Customers earn 1 point for every 10 spent.",
+   "line": 6,
+   "function": "loyalty_points",
+   "match": 0.76,
+   "tests": [
+    "test_pricing.py::test_points"
+   ],
+   "status": "Needs a person",
+   "why": "It seems to be about loyalty_points, but it doesn't state a limit this tool can turn into cases.",
+   "checks": []
+  },
+  {
+   "id": "R5",
+   "text": "Checkout should feel quick and friendly.",
+   "line": 7,
+   "function": "",
+   "match": 0.0,
+   "tests": [],
+   "status": "Needs a person",
+   "why": "“quick” has no measure, and no function here matches it.",
+   "checks": []
+  },
+  {
+   "id": "R6",
+   "text": "Gift cards can't be used to buy other gift cards.",
+   "line": 8,
+   "function": "",
+   "match": 0.0,
+   "tests": [],
+   "status": "No code found",
+   "why": "No function in these files looks like it does this.",
+   "checks": []
+  }
+ ],
+ "existing_tests": {
+  "comparisons": 6,
+  "passing": 6
+ }
+}

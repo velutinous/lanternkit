@@ -1,0 +1,31 @@
+{
+  "headline": "Total: 14.00 after choosing “Add to basket”",
+  "facts": [
+    [
+      "Actions seen",
+      "5"
+    ],
+    [
+      "Kept",
+      "3"
+    ],
+    [
+      "Ends with",
+      "Total: 14.00"
+    ]
+  ],
+  "uncertain": [
+    "Some steps were cut because the screen went back to how it was. The app may still remember them."
+  ],
+  "files": [
+    "bug-report.md",
+    "test_repro.py",
+    "steps.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.4
+  },
+  "warning": ""
+}

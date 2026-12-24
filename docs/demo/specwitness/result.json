@@ -1,0 +1,46 @@
+{
+  "headline": "1 of 6 requirements fails at its limit. R1: delivery_fee(50) gave 4.95. The requirement says 0. The existing tests never try 49, 50, 51. 2 hold and 3 are left for a person.",
+  "facts": [
+    [
+      "Requirements",
+      "6"
+    ],
+    [
+      "Fail at the limit",
+      "1"
+    ],
+    [
+      "Hold at the limit",
+      "2"
+    ],
+    [
+      "Left for a person",
+      "3"
+    ],
+    [
+      "Cases tried",
+      "9"
+    ],
+    [
+      "Existing tests",
+      "6 of 6 comparisons pass"
+    ]
+  ],
+  "uncertain": [
+    "R1 “Delivery is free for orders of 50 or more. Otherwise it costs 4.95.”: delivery_fee(50) gave 4.95. The requirement says 0. The existing tests never try 49, 50, 51.",
+    "R4 “Customers earn 1 point for every 10 spent.”: It seems to be about loyalty_points, but it doesn't state a limit this tool can turn into cases.",
+    "R5 “Checkout should feel quick and friendly.”: “quick” has no measure, and no function here matches it.",
+    "R6 “Gift cards can't be used to buy other gift cards.”: No function in these files looks like it does this."
+  ],
+  "files": [
+    "checks.json",
+    "trace.csv",
+    "results.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.2
+  },
+  "warning": ""
+}
