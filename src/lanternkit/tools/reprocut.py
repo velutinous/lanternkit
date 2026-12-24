@@ -14,8 +14,8 @@ import numpy as np
 
 from .. import models
 from ..core import report as r
-from ..core.tool import Action, Ctx, Files, Input, Option, Result, Tool, UserError
-from .veilframe import Media
+from ..core.tool import Action, Case, Ctx, Files, Input, Option, Result, Tool, UserError
+from .veilframe import Media, write_video
 
 ASSETS = Path(__file__).parent.parent / "assets" / "reprocut"
 CHANGED = 36  # grey levels; compression noise in recordings stays below this
@@ -359,6 +359,20 @@ class ReproCut(Tool):
         "It never opens your app or replays anything. The test refuses addresses that aren't on your computer.",
         "The report has pictures from the recording. Use VeilFrame first if they show private details.",
     ]
+
+    cases = [
+        Case("sample", "A shop form with a wrong total", "Five actions were recorded and three matter. The two help clicks lead back to the same screen, so they're left out.", r"Total: 14\.00"),
+        Case("tricky", "A recording with no pointer", "The page changes, but nothing shows what was clicked. ReproCut should stop and say what's missing.", r"pointer", stops=True),
+        Case("other", "A sign-up form, without accessibility data", "Names and typed text come from the picture alone, so each one is marked for checking.", r"read from the picture", options={"expected": ""}),
+    ]
+
+    def case(self, folder: Path, key: str) -> Files:
+        if key == "other":
+            shutil.copyfile(ASSETS / "held-out" / "signup.mp4", folder / "signup.mp4")
+            return {"recording": [folder / "signup.mp4"]}
+        frames = [np.full((240, 360, 3), 246 if n < 10 else 205, "uint8") for n in range(20)]
+        write_video(folder / "no-pointer.mp4", ((n / 10, f) for n, f in enumerate(frames)), 10)
+        return {"recording": [folder / "no-pointer.mp4"]}
 
     def fixture(self, folder: Path) -> Files:
         folder.mkdir(parents=True, exist_ok=True)

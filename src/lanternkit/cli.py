@@ -47,6 +47,9 @@ def parser() -> argparse.ArgumentParser:
     serve = sub.add_parser("serve", help="open the web app on this computer only")
     serve.add_argument("--port", type=int, default=8760)
     serve.add_argument("--no-open", action="store_true", help="don't open a browser")
+    demo = sub.add_parser("demo", help="download the small local models if they're missing, then open the demo gallery")
+    demo.add_argument("--port", type=int, default=8760)
+    demo.add_argument("--no-open", action="store_true", help="don't open a browser")
     fetch = sub.add_parser("models", help="show or download the local models")
     fetch.add_argument("action", choices=["list", "fetch"], nargs="?", default="list")
     fetch.add_argument("names", nargs="*", help="which models to download (default: all)")
@@ -263,7 +266,9 @@ def main(argv: list[str] | None = None) -> int:
                 m = models.CATALOGUE[key]
                 state = "ready" if models.installed(key) else f"not downloaded, {m.download_mb:.0f} MB"
                 print(f"{key:8} {state:28} {m.licence:12} {m.name}")
-        elif args.command == "serve":
+        elif args.command in ("serve", "demo"):
+            for key in models.CATALOGUE if args.command == "demo" else ():
+                models.fetch(key, Ctx(progress))
             from .server import serve
 
             serve(args.port, not args.no_open)

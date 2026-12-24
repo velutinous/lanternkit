@@ -18,7 +18,7 @@ from typing import Any
 from .. import models
 from ..core import grounding
 from ..core import report as r
-from ..core.tool import Action, Ctx, Files, Input, Option, Result, Tool, UserError
+from ..core.tool import Action, Case, Ctx, Edit, Files, Input, Option, Result, Tool, UserError
 
 UTC = dt.UTC
 STAMP = re.compile(
@@ -379,6 +379,16 @@ class OutageLoom(Tool):
         "It can't suggest a cause that nobody logged or wrote down.",
         "Times without a zone are read as UTC, and the report says so.",
     ]
+
+    cases = [
+        Case("sample", "Checkout outage after a settings change", "One server's clock is about four minutes fast and a disk warning is a distraction.", r"CHG-2041"),
+        Case("tricky", "An outage nobody can explain", "Nothing in these files is clearly linked to the errors, so the right answer is that the cause is unknown.", r"[Uu]nknown"),
+    ]
+    edit = Edit("files", "CHG-2041; orders-api; lower db pool size from 40 to 4; deploy", "CHG-2041; staff canteen; update lunch menu; content",
+                "Turn the change that caused the outage into something harmless. The cause should become unknown.", r"[Uu]nknown", 3)
+
+    def case(self, folder: Path, key: str) -> Files:
+        return {"files": scenario(folder, 11, **HELD_OUT["nothing recorded"])[0]}
 
     def fixture(self, folder: Path) -> Files:
         paths, truth = scenario(folder, 7, **DEMO)

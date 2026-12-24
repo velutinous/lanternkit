@@ -5,7 +5,29 @@ from importlib import import_module
 
 from .core.tool import Tool, UserError
 
-PLANNED = 20
+PLAN = {  # the full suite, in build order. A tool that isn't in _TOOLS below is planned, not built.
+    "VeilFrame": "Hide private details in screenshots and recordings",
+    "GridStitch": "Join two messy spreadsheets, with undo",
+    "OutageLoom": "Turn logs and notes into an incident timeline",
+    "ReproCut": "Turn a screen recording into a bug report and a test",
+    "CellTether": "Get tables out of scanned pages, with every cell linked to its place",
+    "ManualDiff": "Find what really changed between two editions of a manual",
+    "DecisionTape": "List decisions, owners and follow-ups from a transcript",
+    "FolderLineage": "Work out which copy of a file is the latest",
+    "CaseCompass": "Find a solved ticket whose fix fits this one",
+    "FocusTrail": "Find keyboard traps and lost focus in a web page",
+    "ChartNarrator": "Describe a chart in words, with checked numbers",
+    "LocaleWitness": "Spot translation and layout faults across languages",
+    "CaptionMend": "Repair subtitle timing and terms",
+    "GuideRail": "Turn a recording into an illustrated how-to",
+    "ImportDrift": "Explain what changed in the latest data import",
+    "ContextParcel": "Pick the smallest useful set of code for a task",
+    "ReplayFork": "Find where two AI agent runs went different ways",
+    "RetrievalLab": "Work out why document search gave a bad answer",
+    "SmallestFit": "Choose the smallest model that meets your target",
+    "SpecWitness": "Turn written requirements into checks",
+}
+PLANNED = len(PLAN)
 _TOOLS = {
     "veilframe": ("lanternkit.tools.veilframe", "VeilFrame"),
     "gridstitch": ("lanternkit.tools.gridstitch", "GridStitch"),

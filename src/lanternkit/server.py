@@ -22,7 +22,7 @@ from .gallery import bundled
 WEB = Path(__file__).parent / "web"
 MAX_UPLOAD = 500 * 1024 * 1024
 PAGE_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; " \
-           "connect-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+           "connect-src 'self'; media-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
 FILE_CSP = "sandbox; default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'self'"
 
 
@@ -163,6 +163,13 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
                 return self.json({"error": "Open the app from the address shown in the terminal."}, 403)
             if path == "/api/tools":
                 return self.json([describe(t) for t in registry.every()])
+            if path == "/api/planned":
+                return self.json([{"slug": n.lower(), "name": n, "tagline": text, "built": n.lower() in registry.slugs()} for n, text in registry.PLAN.items()])
+            if match := re.fullmatch(r"/inputs/([0-9a-f]{16})/([a-z_]+)/(\d{1,3})", path):
+                files = self.job(match[1]).files.get(match[2], [])
+                if int(match[3]) >= len(files):
+                    return self.json({"error": "Not found."}, 404)
+                return self.file(files[int(match[3])], FILE_CSP)
             if path == "/api/connections":
                 return self.json(connections("status", {}))
             if path == "/api/requests":
@@ -206,7 +213,7 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
                 from .service import Approvals, Runs
 
                 return self.json(Approvals(Runs()).answer(match[1], json.loads(self.body(1000))["yes"] is True))
-            match = re.fullmatch(r"/api/job/([0-9a-f]{16})/(upload|start|sample|cancel|act)", url.path)
+            match = re.fullmatch(r"/api/job/([0-9a-f]{16})/(upload|start|sample|cancel|act|case|text)", url.path)
             if not match:
                 return self.json({"error": "Not found."}, 404)
             job, verb = self.job(match[1]), match[2]
@@ -222,6 +229,15 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
                 job.files.setdefault(key, []).append(target)
                 return self.json({"ok": True})
             data = json.loads(self.body(50_000_000) or b"{}")
+            if verb == "case":
+                job.files = tool.load_case(job.folder / "in" / "case", str(data.get("case")))
+                return self.json({"files": [show_input(p, key, n) for key, paths in job.files.items() for n, p in enumerate(paths)]})
+            if verb == "text":
+                paths = job.files.get(str(data.get("key")), [])
+                if not (isinstance(data.get("number"), int) and 0 <= data["number"] < len(paths)) or paths[data["number"]].suffix.lower() not in EDITABLE:
+                    raise UserError("That file can't be edited here.")
+                paths[data["number"]].write_text(str(data.get("text", "")), "utf-8", newline="")
+                return self.json({"ok": True})
             if verb == "cancel":
                 job.ctx.cancel()
             elif verb == "start":
@@ -235,6 +251,16 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     server.daemon_threads = True
     return server, token, root
+
+
+EDITABLE = {".csv", ".tsv", ".txt", ".md", ".log", ".json", ".jsonl", ".srt", ".vtt", ".py", ".html", ".xml", ".po", ".properties"}
+
+
+def show_input(path: Path, key: str, number: int) -> dict:
+    """One example file, with its text when it can be edited in the page."""
+    text = path.read_text("utf-8") if path.suffix.lower() in EDITABLE and path.stat().st_size < 300_000 else None
+    kind = (mimetypes.guess_type(path.name)[0] or "").split("/")[0]
+    return {"key": key, "number": number, "name": path.name, "text": text, "kind": kind if kind in ("image", "video", "audio") else "file"}
 
 
 def connections(action: str, given: dict) -> dict:
@@ -273,7 +299,8 @@ def describe(tool) -> dict:
     from dataclasses import asdict
 
     sample = bundled() / tool.slug
-    return {"slug": tool.slug, "name": tool.name, "tagline": tool.tagline, "sample": tool.sample, "limits": tool.limits,
+    return {"cases": [asdict(c) for c in tool.cases], "edit": asdict(tool.edit) if tool.edit else None, "sample_options": tool.sample_options,
+            "slug": tool.slug, "name": tool.name, "tagline": tool.tagline, "sample": tool.sample, "limits": tool.limits,
             "inputs": [asdict(i) for i in tool.inputs], "options": [asdict(o) for o in tool.options],
             "panel": (WEB / "panels" / f"{tool.slug}.js").exists(),
             "models": [{"name": m.name, "licence": m.licence, "ready": models.installed(k), "key": k, "mb": m.download_mb}

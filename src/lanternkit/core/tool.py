@@ -90,6 +90,28 @@ class Action:
 Files = dict[str, list[Path]]
 
 
+@dataclass
+class Case:
+    """One made-up example on a tool's demo page. Every tool has at least a normal one and a tricky one."""
+    key: str
+    title: str
+    about: str  # what to look for
+    expect: str  # a pattern the headline, facts, doubts or error must match; the demo checks use it
+    stops: bool = False  # the right answer is a clear refusal
+    options: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
+class Edit:
+    """A change worth trying in the first example. Shown on the demo page and run by the demo checks."""
+    input: str
+    find: str
+    replace: str
+    about: str
+    expect: str
+    number: int = 0  # which file of that input
+
+
 class Tool:
     slug = ""
     name = ""
@@ -103,10 +125,22 @@ class Tool:
     actions: list[Action] = []
     limits: list[str] = []
     sample_options: dict[str, Any] = {}
+    cases: list[Case] = []
+    edit: Edit | None = None  # tools that read pictures have none, so they need a third example instead
 
     def fixture(self, folder: Path) -> Files:
         """Write the synthetic sample files and return them as inputs."""
         raise NotImplementedError
+
+    def case(self, folder: Path, key: str) -> Files:
+        """Write the files of one example. The first is the sample; tools add the rest."""
+        raise UserError(f"{self.name} has no example called “{key}”.")
+
+    def load_case(self, folder: Path, key: str) -> Files:
+        if key not in {c.key for c in self.cases}:
+            raise UserError(f"{self.name} has no example called “{key[:40]}”.")
+        folder.mkdir(parents=True, exist_ok=True)
+        return self.fixture(folder) if key == self.cases[0].key else self.case(folder, key)
 
     def run(self, files: Files, out: Path, opts: dict[str, Any], ctx: Ctx) -> Result:
         raise NotImplementedError

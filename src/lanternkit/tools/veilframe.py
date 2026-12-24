@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from .. import models
 from ..core import report as r
 from ..core.sensitive import BARE_LABEL, PERSON_LABEL, Hit, by_rule, find
-from ..core.tool import Ctx, Files, Input, Option, Result, Tool, UserError
+from ..core.tool import Case, Ctx, Files, Input, Option, Result, Tool, UserError
 
 IMAGES = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 FILL = (17, 24, 39)
@@ -119,6 +119,25 @@ def _span_box(line: models.Line, start: int, end: int) -> tuple[float, float, fl
         return line.box
     return min(b[0] for b in boxes), min(line.box[1], *(b[1] for b in boxes)), max(b[2] for b in boxes), max(
         line.box[3], *(b[3] for b in boxes))
+
+
+def unread(grey: np.ndarray, lines: list[models.Line]) -> list[list[int]]:
+    """Rows that look like a line of writing but that the reader returned nothing for, such as blurred text."""
+    detail = cv2.morphologyEx(grey, cv2.MORPH_GRADIENT, np.ones((5, 5)))
+    joined = cv2.morphologyEx((detail > 45).astype("uint8"), cv2.MORPH_CLOSE, np.ones((3, 25)))
+    found = []
+    for x, y, w, h, _ in cv2.connectedComponentsWithStats(joined)[2][1:]:
+        if not (12 <= h <= 90 and w >= 4 * h):
+            continue
+        area = detail[y : y + h, x : x + w] > 45
+        # Writing has many separate strokes along its length. Boxes, rules and photos don't.
+        strokes = int((np.diff((grey[y + h // 2 - 2 : y + h // 2 + 3, x : x + w].mean(axis=0) < np.median(grey[max(0, y - 3) : y + h + 3, x : x + w]) - 18).astype(int)) == 1).sum())
+        if not 0.25 < area.mean() < 0.98 or strokes < max(4, w / (3 * h)):
+            continue
+        covered = sum(max(0, min(q.box[2], x + w) - max(q.box[0], x)) for q in lines if min(q.box[3], y + h) - max(q.box[1], y) > 0.3 * h)
+        if covered < 0.3 * w:
+            found.append([int(x), int(y), int(x + w), int(y + h)])
+    return found
 
 
 def _same_row(a: models.Line, b: models.Line) -> bool:
@@ -306,7 +325,27 @@ class VeilFrame(Tool):
         "Hiding text doesn't hide context. Layout, timing or a job title can still identify someone.",
     ]
 
+    cases = [
+        Case("sample", "A support ticket recording", "The page scrolls and a sign-in code pops up for a third of a second. Check that the code is covered.", r"masks applied"),
+        Case("tricky", "A blurred screenshot", "The account number is too blurred to read, so VeilFrame can't tell that it's private. It should ask you to look, not stay silent.", r"hard to read|couldn't read|look closer"),
+        Case("other", "A staff list screenshot", "Different names and numbers, in a still picture.", r"masks applied"),
+    ]
+
     # sample ------------------------------------------------------------------
+    def case(self, folder: Path, key: str) -> Files:
+        path = folder / f"{key}.png"
+        page = Image.new("RGB", (900, 420), "white")
+        pen = ImageDraw.Draw(page)
+        rows = (["Account changes", "Customer: Priya Raman", "Account number: 5520 1187 3304", "Status: waiting for a reply"] if key == "tricky" else
+                ["Service desk rota", "Marcus Oyelaran   marcus.oyelaran@example.com", "Elena Petrova   +44 20 7946 0991", "Desk phone is in the cupboard"])
+        for n, text in enumerate(rows):
+            pen.text((40, 40 + 90 * n), text, fill="black", font=ImageFont.load_default(30))
+        if key == "tricky":
+            small = page.crop((0, 205, 900, 275)).resize((130, 10)).resize((900, 70))
+            page.paste(small, (0, 205))
+        page.save(path)
+        return {"media": [path]}
+
     def fixture(self, folder: Path) -> Files:
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / "support-ticket.mp4"
@@ -352,8 +391,13 @@ class VeilFrame(Tool):
             return cv2.imread(str(private / "frames" / f"{index:05d}.jpg"), cv2.IMREAD_GRAYSCALE)
 
         masks = track(per_frame, media.width, media.height, look)
+        blurred = []
+        for index in sorted({0, media.count // 2, media.count - 1}):
+            for box in unread(look(index), lines[index]):
+                if not any(abs(box[1] - b["box"][1]) < 12 and abs(box[0] - b["box"][0]) < 40 for b in blurred):
+                    blurred.append({"frame": index, "box": box})
         state = {"source": f"source{source.suffix.lower()}", "still": media.still, "frames": media.count, "fps": media.fps,
-                 "width": media.width, "height": media.height, "frames_read": read, "masks": masks, "edited": False}
+                 "width": media.width, "height": media.height, "frames_read": read, "masks": masks, "blurred": blurred, "edited": False}
         return self._export(out, state, ctx)
 
     def act(self, out: Path, action: str, payload: dict[str, Any], ctx: Ctx) -> Result:
@@ -407,7 +451,8 @@ class VeilFrame(Tool):
             {"id": m["id"], "kind": m["kind"], "on": m["on"], "sure": m["sure"], "why": m["why"], "boxes": m["boxes"]} for m in masks]}
         (out / "masks.json").write_text(json.dumps(record, indent=1, ensure_ascii=False), "utf-8")
         live = [m for m in masks if m["on"]]
-        doubtful = []
+        doubtful = [f"There may be text at {b['box'][0]}, {b['box'][1]} (pixels from the top left)" + ("" if media.still else f" on frame {b['frame'] + 1}") + " that couldn't be read. Look closer, and draw a mask if it matters."
+                    for b in state.get("blurred", [])]
         for m in live:
             first = int(min(m["boxes"], key=int)) if m["boxes"] else 0
             where = "" if media.still else f" at {first / media.fps:.1f}s"

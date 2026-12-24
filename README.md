@@ -10,9 +10,10 @@ You need Python 3.11 to 3.13 and about 1 GB of disk space.
 
 ```
 pip install -e .
-lanternkit models fetch     # 96 MB, once. Shows each model's licence.
-lanternkit serve            # opens the web app on this computer only
+lanternkit demo
 ```
+
+The last command downloads the local models once (96 MB), then opens the demo gallery on this computer only. Each tool has its own page, such as `http://127.0.0.1:8760/t/gridstitch`, with made-up examples you can run, change, reset and export. No account, key or payment is needed. After the first time you can use `lanternkit serve`.
 
 ## Try a demo
 
@@ -24,7 +25,7 @@ lanternkit gridstitch demo
 lanternkit gridstitch run --left inventory.csv --right warranty.xlsx --out joined/
 ```
 
-Finished demo results are in [src/lanternkit/web/samples](src/lanternkit/web/samples/index.html). They were recorded by running the demo commands; open `index.html` in a browser.
+Recorded previews, which aren't live, are in [src/lanternkit/web/samples](src/lanternkit/web/samples/index.html). They were saved by running the demo commands. Open `index.html` in a browser.
 
 ## Connect AI, if you want to
 

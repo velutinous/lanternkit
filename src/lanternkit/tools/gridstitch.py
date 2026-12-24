@@ -18,7 +18,7 @@ from scipy.optimize import linear_sum_assignment
 from .. import models
 from ..core import report as r
 from ..core import tables as t
-from ..core.tool import Action, Ctx, Files, Input, Option, Result, Tool, UserError
+from ..core.tool import Action, Case, Ctx, Edit, Files, Input, Option, Result, Tool, UserError
 
 SHORT = {"s/n": "serial number", "sn": "serial number", "serial no": "serial number", "serial #": "serial number", "no": "number",
          "qty": "quantity", "dob": "date of birth", "tel": "telephone", "ph": "phone", "addr": "address", "desc": "description",
@@ -321,6 +321,17 @@ class GridStitch(Tool):
         "Only the largest sheet of a workbook is read, and formulas are read as their last saved value.",
         "Undo restores every cell's text and every header. It doesn't recreate fonts, colours or formulas; your original files are never changed.",
     ]
+
+    cases = [
+        Case("sample", "Laptop inventory and warranty export", "The headers differ, some serials lost their leading zeros and one laptop has two contracts. Doubtful rows wait for you.", r"rows joined.*need a decision"),
+        Case("tricky", "Two lists with nothing in common", "No row should be joined. GridStitch says so instead of forcing a match.", r"^0 rows joined|No rows"),
+    ]
+    edit = Edit("left", "LT-0110,9ZZ1QQ7", "LT-0110,2BB7TT1", "Give laptop LT-0110 the serial 2BB7TT1, which has a warranty.", r"^7 rows joined")
+
+    def case(self, folder: Path, key: str) -> Files:
+        (folder / "rooms.csv").write_text("Room,Seats,Floor\nAlder,8,1\nBirch,12,2\nCedar,4,2\n", "utf-8")
+        (folder / "plants.csv").write_text("Species,Watering,Shade\nMonstera,weekly,partial\nAloe,monthly,none\nFern,daily,full\n", "utf-8")
+        return {"left": [folder / "rooms.csv"], "right": [folder / "plants.csv"]}
 
     def fixture(self, folder: Path) -> Files:
         import openpyxl
