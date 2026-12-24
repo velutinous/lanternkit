@@ -56,6 +56,19 @@ def parser() -> argparse.ArgumentParser:
     mcp = sub.add_parser("mcp", help="let an AI client on this computer use these tools (MCP over stdio)")
     mcp.add_argument("--workspace", type=Path, action="append", default=[], metavar="FOLDER",
                      help="a folder the AI client may read from. Repeat for more. Without it, only the made-up samples can run")
+    api = sub.add_parser("api", help="let programs on this computer use these tools over HTTP")
+    api.add_argument("--port", type=int, default=8770)
+    api.add_argument("--workspace", type=Path, action="append", default=[], metavar="FOLDER", help="a folder programs may read from. Repeat for more")
+    api.add_argument("--openapi", action="store_true", help="print the OpenAPI description and exit")
+    token = sub.add_parser("token", help="make or revoke an access token for the local API. This isn't an AI provider key")
+    does = token.add_subparsers(dest="action", required=True, metavar="create|list|revoke")
+    one = does.add_parser("create")
+    one.add_argument("label", help="what will use it, such as “nightly script”")
+    one.add_argument("--allow", nargs="+", choices=["read", "run", "ask"], default=["read", "run"])
+    one.add_argument("--tool", nargs="+", choices=registry.slugs(), default=[], help="limit it to these tools")
+    one.add_argument("--days", type=float, default=7)
+    does.add_parser("list")
+    does.add_parser("revoke").add_argument("id")
     asked = sub.add_parser("approvals", help="review what an AI client asked to save or change")
     asked.add_argument("--list", action="store_true", help="show the requests without answering")
     link = sub.add_parser("connections", help="connect a language model, or check a key. Optional: the tools work without one")
@@ -155,7 +168,7 @@ def connections(args) -> int:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     elif args.action is None:
         saved = report["saved"]
-        print(f"Connected model: {saved['model']} on {check.NAMES[saved['provider']]}, {saved['place']}, {saved['level']}" if saved else "No model is connected. Every tool works without one.")
+        print(f"Connected model: {saved['model']} on {check.NAMES[saved['provider']]}, {saved['place']}, {saved['level']}{quality(saved)}" if saved else "No model is connected. Every tool works without one.")
         print("\nOn this computer: ollama, lmstudio. Check one with: lanternkit connections check ollama\nHosted, uses your own account and may cost money:")
         for name, key in report["keys"].items():
             print(f"  {check.NAMES[name]:15} key {'not set' if key['found'] == 'not set' else 'found in the ' + key['found'] + ', not checked'}")
@@ -168,6 +181,11 @@ def connections(args) -> int:
             elif name != "keys":
                 print(f"{name}: {', '.join(map(str, value)) or 'none' if isinstance(value, list) else value}")
     return code
+
+
+def quality(saved: dict) -> str:
+    tried = saved.get("inference")
+    return f" ({tried['passed']} of {tried['total']} test questions right)" if tried else ""
 
 
 REVOKE = {"openai": "https://platform.openai.com/api-keys", "anthropic": "https://platform.claude.com/settings/keys", "gemini": "https://aistudio.google.com/apikey"}
@@ -188,6 +206,22 @@ def explain(args) -> None:
     for claim in kept["claims"]:
         print(f"- {claim['text']} [{', '.join(claim['event_ids'])}] {' '.join(claim['flags'])}")
     print(f"\nAdded to {out / 'incident.md'} and report.html")
+
+
+def manage_tokens(args) -> None:
+    from .core import tokens
+
+    if args.action == "create":
+        token, record = tokens.create(args.label, args.allow, args.tool, args.days)
+        print(f"{token}", flush=True)
+        print(f"\nThis is shown once and isn't stored. It can: {'; '.join(tokens.SCOPES[s] for s in record['scopes'])}.\n"
+              f"Tools: {', '.join(record['tools']) or 'all'}. Expires {record['expires']}. Revoke it with: lanternkit token revoke {record['id']}", file=sys.stderr)
+    elif args.action == "revoke":
+        tokens.revoke(args.id)
+        print("Revoked. It stopped working at once.")
+    else:
+        for t in tokens.every():
+            print(f"{t['id']}  {t['state']:8} {t['label']:30} {'/'.join(t['scopes']):14} {', '.join(t['tools']) or 'all tools'}  until {t['expires']}")
 
 
 def answer_requests(only_list: bool) -> None:
@@ -236,6 +270,17 @@ def main(argv: list[str] | None = None) -> int:
             from .mcp_server import serve as serve_mcp
 
             serve_mcp(args.workspace)
+        elif args.command == "api":
+            from . import api
+
+            if args.openapi:
+                from .service import Service
+
+                print(json.dumps(api.openapi(Service()), indent=2, ensure_ascii=False))
+            else:
+                api.serve(args.port, args.workspace)
+        elif args.command == "token":
+            manage_tokens(args)
         elif args.command == "approvals":
             answer_requests(args.list)
         elif args.command == "connections":
