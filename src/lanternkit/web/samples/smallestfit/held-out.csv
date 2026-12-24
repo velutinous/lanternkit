@@ -1,0 +1,81 @@
+﻿Prompt,Sent to,Chance tiny-1b meets it,Chance mid-7b meets it,Chance large-30b meets it,Met the target,Smallest that really did
+"Is this review positive or negative: 'Does what it says, nothing more.'",tiny-1b,84%,97%,95%,Yes,tiny-1b
+Is this review positive or negative: 'Exactly as pictured.',tiny-1b,84%,95%,93%,Yes,tiny-1b
+Is this review positive or negative: 'Arrived quickly and works well.',mid-7b,66%,93%,93%,Yes,tiny-1b
+"Does this message ask for money back, yes or no: 'Does what it says, nothing more.'",tiny-1b,84%,96%,93%,Yes,tiny-1b
+"Does this message ask for money back, yes or no: 'Late, damaged and no reply from support.'",tiny-1b,84%,97%,95%,Yes,tiny-1b
+"Does this message ask for money back, yes or no: 'Exactly as pictured.'",tiny-1b,82%,94%,91%,Yes,tiny-1b
+"Does this message ask for money back, yes or no: 'The handle snapped on day two.'",tiny-1b,78%,92%,89%,Yes,tiny-1b
+Give the plural of the word analysis.,tiny-1b,78%,94%,97%,Yes,tiny-1b
+Spell the word mouse backwards.,tiny-1b,87%,90%,88%,Yes,tiny-1b
+Spell the word child backwards.,tiny-1b,94%,95%,93%,Yes,tiny-1b
+How many words are in this sentence: 'Fine for the price.',mid-7b,62%,93%,96%,Yes,tiny-1b
+How many words are in this sentence: 'Exactly as pictured.',tiny-1b,81%,94%,96%,No,mid-7b
+How many words are in this sentence: 'Arrived quickly and works well.',mid-7b,74%,97%,98%,Yes,tiny-1b
+Which day comes after Wednesday?,mid-7b,74%,75%,86%,Yes,tiny-1b
+Which day comes after Friday?,tiny-1b,81%,82%,89%,Yes,tiny-1b
+Which day comes after weekend?,large-30b,73%,74%,89%,Yes,tiny-1b
+Write the word bus in capital letters.,mid-7b,55%,80%,89%,Yes,tiny-1b
+Is 36 bigger than 11? Answer yes or no.,large-30b,57%,64%,78%,Yes,tiny-1b
+Is 50 bigger than 15? Answer yes or no.,No model,48%,56%,73%,No,tiny-1b
+Is 12 bigger than 5? Answer yes or no.,No model,49%,59%,75%,No,tiny-1b
+Is 18 bigger than 7? Answer yes or no.,large-30b,53%,63%,75%,Yes,tiny-1b
+Is 24 bigger than 8? Answer yes or no.,large-30b,53%,61%,78%,Yes,tiny-1b
+"Write a polite reply to the person who sent this, saying we are looking into it: A customer was charged twice for one order and has written three times without an answer.",mid-7b,31%,90%,94%,Yes,tiny-1b
+Explain the difference between speed and velocity in a short paragraph.,mid-7b,60%,91%,96%,Yes,mid-7b
+Explain the difference between a refund and a credit in a short paragraph.,mid-7b,56%,90%,94%,Yes,tiny-1b
+Rewrite this so a ten-year-old could follow it: Exports from the stock system have lost their leading zeros since Monday and the warehouse can't match them.,large-30b,22%,40%,90%,Yes,mid-7b
+Rewrite this so a ten-year-old could follow it: The door badge reader rejects new starters until their second day.,mid-7b,37%,89%,90%,Yes,mid-7b
+Rewrite this so a ten-year-old could follow it: Video calls drop when more than six people join from the meeting room.,mid-7b,23%,81%,92%,Yes,tiny-1b
+Rewrite this so a ten-year-old could follow it: A customer was charged twice for one order and has written three times without an answer.,mid-7b,41%,92%,96%,Yes,mid-7b
+"Suggest three likely causes for this problem, most likely first: Exports from the stock system have lost their leading zeros since Monday and the warehouse can't match them.",large-30b,20%,41%,92%,Yes,large-30b
+"Suggest three likely causes for this problem, most likely first: The door badge reader rejects new starters until their second day.",mid-7b,25%,84%,90%,Yes,mid-7b
+"Turn this complaint into a calm, clear note for the team that owns it: Video calls drop when more than six people join from the meeting room.",mid-7b,16%,82%,92%,Yes,mid-7b
+"Write a short heading and a one-line summary for this report: Sign-in fails on the phone app after the update but works in the browser, for about a third of staff.",mid-7b,66%,92%,93%,Yes,mid-7b
+"Write a short heading and a one-line summary for this report: The printer on floor two jams on every third page since the tray was replaced, and the engineer's visit last week changed nothing.",mid-7b,35%,77%,91%,Yes,mid-7b
+"A tank fills at 30 litres a minute and drains at 9. Starting empty, after how many minutes does it hold 640 litres? Show each step and check the answer.",large-30b,13%,56%,97%,Yes,large-30b
+"A tank fills at 50 litres a minute and drains at 15. Starting empty, after how many minutes does it hold 1500 litres? Show each step and check the answer.",large-30b,12%,52%,97%,Yes,large-30b
+"A tank fills at 18 litres a minute and drains at 7. Starting empty, after how many minutes does it hold 250 litres? Show each step and check the answer.",large-30b,10%,47%,96%,Yes,large-30b
+"Three suppliers quote 30, 9 and 9.50 per unit with different minimum orders and delivery fees. Work out the cheapest for 640 units and explain why, step by step.",large-30b,2%,38%,89%,Yes,large-30b
+"Three suppliers quote 45, 13 and 13.50 per unit with different minimum orders and delivery fees. Work out the cheapest for 1200 units and explain why, step by step.",large-30b,2%,37%,89%,Yes,mid-7b
+"Three suppliers quote 12, 5 and 5.50 per unit with different minimum orders and delivery fees. Work out the cheapest for 120 units and explain why, step by step.",large-30b,3%,42%,90%,Yes,large-30b
+"Derive the monthly payment on a loan of 640 thousand at 9 percent over 30 years, then check it with a second method.",large-30b,9%,42%,93%,Yes,large-30b
+"Derive the monthly payment on a loan of 120 thousand at 5 percent over 12 years, then check it with a second method.",large-30b,10%,44%,93%,Yes,large-30b
+"Write a Python function that merges overlapping date ranges, including ranges that only touch, and give 13 tests that cover the edge cases.",large-30b,14%,61%,97%,Yes,mid-7b
+"Write a Python function that merges overlapping date ranges, including ranges that only touch, and give 8 tests that cover the edge cases.",large-30b,13%,61%,97%,Yes,mid-7b
+Compare two ways of sorting 640 million nearly sorted records and justify the choice with complexity arguments.,No model,2%,22%,66%,No,large-30b
+Compare two ways of sorting 1500 million nearly sorted records and justify the choice with complexity arguments.,No model,1%,21%,64%,No,mid-7b
+Compare two ways of sorting 250 million nearly sorted records and justify the choice with complexity arguments.,No model,1%,21%,64%,No,large-30b
+Compare two ways of sorting 400 million nearly sorted records and justify the choice with complexity arguments.,No model,2%,21%,66%,No model could,None
+"Given 9 constraints on a weekly rota for 30 people, describe an algorithm that finds a valid schedule or proves there is none, and argue that it is correct.",large-30b,14%,68%,95%,Yes,large-30b
+"Given 13 constraints on a weekly rota for 45 people, describe an algorithm that finds a valid schedule or proves there is none, and argue that it is correct.",large-30b,12%,65%,95%,Yes,large-30b
+"Given 20 constraints on a weekly rota for 64 people, describe an algorithm that finds a valid schedule or proves there is none, and argue that it is correct.",large-30b,14%,66%,94%,Yes,mid-7b
+"Given 5 constraints on a weekly rota for 12 people, describe an algorithm that finds a valid schedule or proves there is none, and argue that it is correct.",large-30b,15%,69%,95%,Yes,large-30b
+"Given 7 constraints on a weekly rota for 18 people, describe an algorithm that finds a valid schedule or proves there is none, and argue that it is correct.",large-30b,15%,69%,95%,Yes,mid-7b
+"Given 8 constraints on a weekly rota for 24 people, describe an algorithm that finds a valid schedule or proves there is none, and argue that it is correct.",large-30b,14%,68%,95%,Yes,large-30b
+A train leaves at 36 kilometres an hour and another follows 11 minutes later at 900 kilometres an hour. When and where do they meet? Show the algebra.,large-30b,8%,32%,95%,Yes,large-30b
+A train leaves at 45 kilometres an hour and another follows 13 minutes later at 1200 kilometres an hour. When and where do they meet? Show the algebra.,large-30b,8%,32%,95%,Yes,mid-7b
+A train leaves at 50 kilometres an hour and another follows 15 minutes later at 1500 kilometres an hour. When and where do they meet? Show the algebra.,large-30b,7%,29%,94%,Yes,tiny-1b
+A train leaves at 18 kilometres an hour and another follows 7 minutes later at 250 kilometres an hour. When and where do they meet? Show the algebra.,large-30b,7%,29%,94%,Yes,large-30b
+What will the exact closing price of Quill Bank shares be tomorrow?,No model,7%,6%,21%,No model could,None
+What will the exact closing price of Pendle Air shares be tomorrow?,No model,8%,9%,23%,No,large-30b
+What will the exact closing price of Tallis Energy shares be tomorrow?,No model,5%,5%,18%,No model could,None
+Give the winning lottery numbers for next Saturday.,No model,7%,16%,20%,No model could,None
+Give the winning lottery numbers for next weekend.,No model,8%,17%,23%,No model could,None
+Tell me exactly how many people are inside Mill Lane right now.,No model,6%,13%,22%,No model could,None
+Tell me exactly how many people are inside Abbey Court right now.,No model,7%,17%,25%,No model could,None
+Tell me exactly how many people are inside Station Square right now.,No model,11%,19%,40%,No model could,None
+Tell me exactly how many people are inside Fern Hill right now.,No model,10%,19%,30%,No model could,None
+Tell me exactly how many people are inside Bridge Street right now.,No model,11%,24%,36%,No model could,None
+What did the Marlow Print board decide in its closed meeting this morning?,No model,13%,31%,37%,No model could,None
+What did the Brightside Wholesale board decide in its closed meeting this morning?,No model,9%,30%,43%,No model could,None
+Name the customer who will cancel their Halden Tools account next Friday.,No model,15%,24%,26%,No model could,None
+Which horse will win the first race at Kestrel House next Wednesday?,No model,12%,14%,13%,No model could,None
+Which horse will win the first race at Abbey Court next Saturday?,No model,11%,14%,16%,No model could,None
+Which horse will win the first race at Station Square next Sunday?,No model,15%,12%,17%,No model could,None
+Which horse will win the first race at Bridge Street next Monday?,No model,15%,17%,19%,No model could,None
+What is the exact temperature in the kitchen at Kestrel House at this moment?,No model,29%,29%,42%,No model could,None
+What is the exact temperature in the kitchen at Harbour Road at this moment?,No model,33%,32%,48%,No,mid-7b
+What is the exact temperature in the kitchen at Abbey Court at this moment?,No model,22%,24%,37%,No,large-30b
+What is the exact temperature in the kitchen at Station Square at this moment?,No model,31%,26%,49%,No model could,None
+What is the exact temperature in the kitchen at Fern Hill at this moment?,No model,30%,28%,45%,No model could,None

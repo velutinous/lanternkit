@@ -47,6 +47,7 @@ _TOOLS = {
     "contextparcel": ("lanternkit.tools.contextparcel", "ContextParcel"),
     "replayfork": ("lanternkit.tools.replayfork", "ReplayFork"),
     "retrievallab": ("lanternkit.tools.retrievallab", "RetrievalLab"),
+    "smallestfit": ("lanternkit.tools.smallestfit", "SmallestFit"),
 }
 
 

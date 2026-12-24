@@ -1,0 +1,6 @@
+﻿Choice,Met the target,Sent to a model,Sent nowhere,Rightly sent nowhere,Average size,Average seconds
+Router,51 of 80,52,28,20,17.2,3.24
+Always tiny-1b,25 of 80,80,0,0,1,0.59
+Always mid-7b,41 of 80,80,0,0,7,2.09
+Always large-30b,59 of 80,80,0,0,30,4.64
+Perfect hindsight,60 of 80,60,20,20,11.4,2.37
