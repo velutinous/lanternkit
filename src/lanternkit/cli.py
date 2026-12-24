@@ -128,7 +128,7 @@ def run_tool(tool: Tool, args: argparse.Namespace) -> None:
         return
     if args.action == "demo":
         out = args.out or Path(tempfile.mkdtemp(prefix=f"lanternkit-{tool.slug}-"))
-        result = tool.execute(tool.fixture(out / "sample-input"), out, {}, ctx)
+        result = tool.execute(tool.fixture(out / "sample-input"), out, tool.sample_options, ctx)
     else:
         out = args.out
         if out.exists() and any(out.iterdir()):

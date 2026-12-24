@@ -227,7 +227,7 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
             elif verb == "start":
                 job.start(lambda ctx: tool.execute(job.files, job.out, data.get("options"), ctx))
             elif verb == "sample":
-                job.start(lambda ctx: tool.execute(tool.fixture(job.folder / "in"), job.out, {}, ctx))
+                job.start(lambda ctx: tool.execute(tool.fixture(job.folder / "in"), job.out, tool.sample_options, ctx))
             else:
                 job.start(lambda ctx: tool.act(job.out, str(data.get("action")), data.get("payload") or {}, ctx).save(job.out))
             self.json(job.view())

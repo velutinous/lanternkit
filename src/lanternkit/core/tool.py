@@ -102,6 +102,7 @@ class Tool:
     options: list[Option] = []
     actions: list[Action] = []
     limits: list[str] = []
+    sample_options: dict[str, Any] = {}
 
     def fixture(self, folder: Path) -> Files:
         """Write the synthetic sample files and return them as inputs."""

@@ -19,7 +19,8 @@ jobs:
         with:
           path: ~/.cache/lanternkit
           key: models-${{ hashFiles('src/lanternkit/models/__init__.py') }}
-      - run: pip install -e '.[cloud]' pytest ruff
+      - run: pip install -e '.[cloud]' pytest ruff playwright
+      - run: playwright install --with-deps chromium-headless-shell
       - run: ruff check .
       - run: lanternkit models fetch
       - run: pytest -q

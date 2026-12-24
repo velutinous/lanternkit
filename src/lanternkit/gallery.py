@@ -24,7 +24,7 @@ def build(out: Path, only: list[str] | None, on_step) -> None:
         with tempfile.TemporaryDirectory(prefix="lanternkit-") as temp:
             work = Path(temp)
             started = time.perf_counter()
-            result = tool.execute(tool.fixture(work / "sample-input"), work, {}, Ctx(on_step))
+            result = tool.execute(tool.fixture(work / "sample-input"), work, tool.sample_options, Ctx(on_step))
             seconds = time.perf_counter() - started
             target = out / tool.slug
             shutil.rmtree(target, ignore_errors=True)

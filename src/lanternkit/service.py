@@ -333,7 +333,7 @@ class Service:
         limits = " Limits: " + " ".join(tool.limits[:2])
         out = [
             Operation(f"{tool.slug}_sample", f"{tool.name}: try the sample", f"Run {tool.name} on made-up data. {tool.sample}", {"wait_seconds": WAIT}, [],
-                      lambda a, c: self._start(tool, tool.fixture, {}, "made-up sample", a, c), "result", tool.slug),
+                      lambda a, c: self._start(tool, tool.fixture, tool.sample_options, "made-up sample", a, c), "result", tool.slug),
             Operation(f"{tool.slug}_run", f"{tool.name}: run on shared files", f"{tool.tagline} Reads copies, never changes the originals.{limits}",
                       {**inputs, **options, "wait_seconds": WAIT}, [i.key for i in tool.inputs if i.required], lambda a, c: self._run(tool, a, c), "result", tool.slug),
         ]

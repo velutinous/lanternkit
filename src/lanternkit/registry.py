@@ -10,6 +10,7 @@ _TOOLS = {
     "veilframe": ("lanternkit.tools.veilframe", "VeilFrame"),
     "gridstitch": ("lanternkit.tools.gridstitch", "GridStitch"),
     "outageloom": ("lanternkit.tools.outageloom", "OutageLoom"),
+    "reprocut": ("lanternkit.tools.reprocut", "ReproCut"),
 }
 
 
