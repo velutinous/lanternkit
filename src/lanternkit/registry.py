@@ -44,6 +44,7 @@ _TOOLS = {
     "captionmend": ("lanternkit.tools.captionmend", "CaptionMend"),
     "guiderail": ("lanternkit.tools.guiderail", "GuideRail"),
     "importdrift": ("lanternkit.tools.importdrift", "ImportDrift"),
+    "contextparcel": ("lanternkit.tools.contextparcel", "ContextParcel"),
 }
 
 

@@ -1,0 +1,16 @@
+{
+  "what": "8 generated codebases. In each, the task names a function that calls a second, which calls a helper with an unrelated name. The helper and its test are needed too. Each also has look-alike functions, a generated file and a secret. The first run found 28 of 32, so code marked as old now counts for less and up to three starting points are kept.",
+  "contextparcel": {
+    "needed_pieces_included": "32 of 32",
+    "parcels_with_a_secret": 0,
+    "parcels_with_generated_code": 0,
+    "average_tokens": 210
+  },
+  "baseline": {
+    "method": "Whole files with the most words in common with the task, until the budget is spent",
+    "needed_pieces_included": "8 of 32",
+    "parcels_with_a_secret": 8,
+    "parcels_with_generated_code": 8,
+    "average_tokens": 310
+  }
+}
