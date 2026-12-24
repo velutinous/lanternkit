@@ -1,0 +1,19 @@
+1
+00:00:01,154 --> 00:00:03,296
+This is the evening news from the harbor.
+
+2
+00:00:04,283 --> 00:00:06,755
+The new ferry leaves at seven in the morning.
+
+3
+00:00:07,635 --> 00:00:10,559
+Engineers fixed the giant scope during the night.
+
+4
+00:00:11,396 --> 00:00:13,921
+Passengers can bring one bicycle each.
+
+5
+00:00:15,262 --> 00:00:17,296
+The weather will be cold and dry.

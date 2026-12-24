@@ -1,0 +1,19 @@
+1
+00:00:01,036 --> 00:00:03,367
+The library opens a new reading room.
+
+2
+00:00:04,120 --> 00:00:06,661
+Children can borrow three books at a time.
+
+3
+00:00:07,945 --> 00:00:11,053
+The catalog runs on post grass queue well now.
+
+4
+00:00:11,952 --> 00:00:14,312
+Ask at the desk if you need help.
+
+5
+00:00:15,396 --> 00:00:17,029
+We are closed on Sunday.

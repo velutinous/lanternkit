@@ -12,10 +12,12 @@ Downloads are checked against a SHA-256 written in `src/lanternkit/models/__init
 
 ## Libraries
 
-NumPy, SciPy (BSD-3-Clause), Pillow (MIT-CMU), OpenCV (Apache-2.0), ONNX Runtime (MIT), RapidOCR (Apache-2.0), pypdfium2 (Apache-2.0 or BSD-3-Clause, with PDFium inside), tokenizers (Apache-2.0), spaCy (MIT), python-zstandard (BSD-3-Clause), openpyxl (MIT), PyAV (BSD-3-Clause), MCP Python SDK (MIT), jsonschema (MIT), keyring (MIT).
+NumPy, SciPy (BSD-3-Clause), Pillow (MIT-CMU), OpenCV (Apache-2.0), ONNX Runtime (MIT), RapidOCR (Apache-2.0), pypdfium2 (Apache-2.0 or BSD-3-Clause, with PDFium inside), tokenizers (Apache-2.0), spaCy (MIT), python-zstandard (BSD-3-Clause), openpyxl (MIT), PyAV (BSD-3-Clause), PocketSphinx (BSD-2-Clause, with its US English model inside the package, 38 MB), MCP Python SDK (MIT), jsonschema (MIT), keyring (MIT).
 
 Only with `.[cloud]`: the OpenAI, Anthropic and Google Gen AI libraries (all Apache-2.0).
 
 PyAV's published wheels include FFmpeg libraries with x264. Those parts are under the GPL, which matters if you redistribute them in a bundled app. Installing from PyPI doesn't change LanternKit's own licence.
+
+The speech in CaptionMend's examples was made with eSpeak NG (GPL-3.0) by `scripts/make_speech.py`. LanternKit doesn't include or need eSpeak NG.
 
 The Atkinson Hyperlegible font is under the SIL Open Font License 1.1.

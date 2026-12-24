@@ -1,0 +1,189 @@
+{
+ "garden": {
+  "cues": [
+   {
+    "start": 1.2,
+    "end": 2.869,
+    "text": "Welcome to the garden show.",
+    "written": "Welcome to the garden show."
+   },
+   {
+    "start": 3.663,
+    "end": 6.265,
+    "text": "Today we are building a small greenhouse monitor.",
+    "written": "Today we are building a small greenhouse monitor."
+   },
+   {
+    "start": 7.558,
+    "end": 10.781,
+    "text": "You need a Raspberry Pi and one temperature sensor.",
+    "written": "You need a rasp berry pie and one temperature sensor."
+   },
+   {
+    "start": 12.015,
+    "end": 14.262,
+    "text": "Connect the red wire to the first pin.",
+    "written": "Connect the red wire to the first pin."
+   },
+   {
+    "start": 15.141,
+    "end": 17.888,
+    "text": "Now water the tomatoes and wait for a minute.",
+    "written": "Now water the tomatoes and wait for a minute."
+   },
+   {
+    "start": 22.888,
+    "end": 25.251,
+    "text": "The screen shows the temperature inside.",
+    "written": "The screen shows the temperature inside."
+   },
+   {
+    "start": 26.298,
+    "end": 29.11,
+    "text": "Thank you for listening, and happy planting.",
+    "written": "Thank you for listening, and happy planting."
+   }
+  ],
+  "ghost": "Please subscribe to my channel."
+ },
+ "held-out-0": {
+  "cues": [
+   {
+    "start": 1.2,
+    "end": 3.607,
+    "text": "Good morning and welcome to the workshop.",
+    "written": "Good morning and welcome to the workshop."
+   },
+   {
+    "start": 4.628,
+    "end": 7.274,
+    "text": "We will set up a Kubernetes cluster today.",
+    "written": "We will set up a cooper netties cluster today."
+   },
+   {
+    "start": 8.588,
+    "end": 10.502,
+    "text": "Open the window on the left side.",
+    "written": "Open the window on the left side."
+   },
+   {
+    "start": 15.502,
+    "end": 17.953,
+    "text": "Type your name and press the green button.",
+    "written": "Type your name and press the green button."
+   },
+   {
+    "start": 18.675,
+    "end": 20.953,
+    "text": "The answer appears after a few seconds.",
+    "written": "The answer appears after a few seconds."
+   }
+  ],
+  "ghost": "Thanks for watching!"
+ },
+ "held-out-1": {
+  "cues": [
+   {
+    "start": 1.2,
+    "end": 3.262,
+    "text": "This is the evening news from the harbor.",
+    "written": "This is the evening news from the harbor."
+   },
+   {
+    "start": 4.229,
+    "end": 6.532,
+    "text": "The new ferry leaves at seven in the morning.",
+    "written": "The new ferry leaves at seven in the morning."
+   },
+   {
+    "start": 7.394,
+    "end": 10.15,
+    "text": "Engineers fixed the gyroscope during the night.",
+    "written": "Engineers fixed the giant scope during the night."
+   },
+   {
+    "start": 10.966,
+    "end": 13.345,
+    "text": "Passengers can bring one bicycle each.",
+    "written": "Passengers can bring one bicycle each."
+   },
+   {
+    "start": 14.685,
+    "end": 16.667,
+    "text": "The weather will be cold and dry.",
+    "written": "The weather will be cold and dry."
+   }
+  ],
+  "ghost": ""
+ },
+ "held-out-2": {
+  "cues": [
+   {
+    "start": 1.2,
+    "end": 3.0,
+    "text": "Let us look at the kitchen first.",
+    "written": "Let us look at the kitchen first."
+   },
+   {
+    "start": 4.148,
+    "end": 6.134,
+    "text": "Put two spoons of flour in the bowl.",
+    "written": "Put two spoons of flour in the bowl."
+   },
+   {
+    "start": 6.852,
+    "end": 8.758,
+    "text": "Add the turmeric and stir slowly.",
+    "written": "Add the tumor rick and stir slowly."
+   },
+   {
+    "start": 13.758,
+    "end": 15.747,
+    "text": "Leave it to rest under a clean cloth.",
+    "written": "Leave it to rest under a clean cloth."
+   },
+   {
+    "start": 16.639,
+    "end": 18.41,
+    "text": "Bake the bread for forty minutes.",
+    "written": "Bake the bread for forty minutes."
+   }
+  ],
+  "ghost": "Thanks for watching!"
+ },
+ "held-out-3": {
+  "cues": [
+   {
+    "start": 1.2,
+    "end": 3.524,
+    "text": "The library opens a new reading room.",
+    "written": "The library opens a new reading room."
+   },
+   {
+    "start": 4.25,
+    "end": 6.801,
+    "text": "Children can borrow three books at a time.",
+    "written": "Children can borrow three books at a time."
+   },
+   {
+    "start": 7.988,
+    "end": 11.026,
+    "text": "The catalog runs on PostgreSQL now.",
+    "written": "The catalog runs on post grass queue well now."
+   },
+   {
+    "start": 11.827,
+    "end": 14.174,
+    "text": "Ask at the desk if you need help.",
+    "written": "Ask at the desk if you need help."
+   },
+   {
+    "start": 15.198,
+    "end": 16.839,
+    "text": "We are closed on Sunday.",
+    "written": "We are closed on Sunday."
+   }
+  ],
+  "ghost": ""
+ }
+}

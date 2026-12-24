@@ -1,0 +1,26 @@
+WEBVTT
+
+00:00:01.120 --> 00:00:03.010
+Welcome to the garden show.
+
+00:00:03.580 --> 00:00:06.462
+Today we are building a
+small greenhouse monitor.
+
+00:00:07.470 --> 00:00:10.910
+You need a Raspberry Pi
+and one temperature sensor.
+
+00:00:11.930 --> 00:00:14.400
+Connect the red wire to the first pin.
+
+00:00:15.160 --> 00:00:18.020
+Now water the tomatoes
+and wait for a minute.
+
+00:00:22.810 --> 00:00:25.350
+The screen shows the temperature inside.
+
+00:00:26.220 --> 00:00:29.230
+Thank you for listening,
+and happy planting.

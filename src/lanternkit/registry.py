@@ -41,6 +41,7 @@ _TOOLS = {
     "focustrail": ("lanternkit.tools.focustrail", "FocusTrail"),
     "chartnarrator": ("lanternkit.tools.chartnarrator", "ChartNarrator"),
     "localewitness": ("lanternkit.tools.localewitness", "LocaleWitness"),
+    "captionmend": ("lanternkit.tools.captionmend", "CaptionMend"),
 }
 
 

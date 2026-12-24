@@ -1,0 +1,90 @@
+{
+ "subtitles": [
+  {
+   "start": 1.12,
+   "end": 3.01,
+   "text": "Welcome to the garden show.",
+   "was": {
+    "start": 1.8780000000000001,
+    "end": 3.645,
+    "text": "Welcome to the garden show."
+   },
+   "notes": []
+  },
+  {
+   "start": 3.58,
+   "end": 6.462,
+   "text": "Today we are building a\nsmall greenhouse monitor.",
+   "was": {
+    "start": 4.3629999999999995,
+    "end": 7.072,
+    "text": "Today we are building a small greenhouse monitor."
+   },
+   "notes": []
+  },
+  {
+   "start": 7.47,
+   "end": 10.91,
+   "text": "You need a Raspberry Pi\nand one temperature sensor.",
+   "was": {
+    "start": 8.552,
+    "end": 11.855,
+    "text": "You need a rasp berry pie and one temperature sensor."
+   },
+   "notes": [
+    "“rasp berry pie” became “Raspberry Pi” because it sounds alike. The recording couldn't settle it, so listen to check"
+   ]
+  },
+  {
+   "start": 11.93,
+   "end": 14.4,
+   "text": "Connect the red wire to the first pin.",
+   "was": {
+    "start": 13.198,
+    "end": 15.424,
+    "text": "Connect the red wire to the first pin."
+   },
+   "notes": []
+  },
+  {
+   "start": 15.16,
+   "end": 18.02,
+   "text": "Now water the tomatoes\nand wait for a minute.",
+   "was": {
+    "start": 16.413,
+    "end": 19.328,
+    "text": "Now water the tomatoes and wait for a minute."
+   },
+   "notes": []
+  },
+  {
+   "start": 22.81,
+   "end": 25.35,
+   "text": "The screen shows the temperature inside.",
+   "was": {
+    "start": 24.474,
+    "end": 27.059,
+    "text": "The screen shows the temperature inside."
+   },
+   "notes": []
+  },
+  {
+   "start": 26.22,
+   "end": 29.23,
+   "text": "Thank you for listening,\nand happy planting.",
+   "was": {
+    "start": 28.146,
+    "end": 30.945,
+    "text": "Thank you for listening, and happy planting."
+   },
+   "notes": []
+  }
+ ],
+ "left_out": [
+  {
+   "start": 20.68,
+   "text": "Please subscribe to my channel."
+  }
+ ],
+ "speech_without_subtitles": []
+}

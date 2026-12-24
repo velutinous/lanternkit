@@ -1,0 +1,40 @@
+{
+  "headline": "7 subtitles are back in time with the speech.",
+  "facts": [
+    [
+      "They started",
+      "0.7 seconds late"
+    ],
+    [
+      "They ran",
+      "4.6% slow"
+    ],
+    [
+      "Largest correction",
+      "1.9 seconds"
+    ],
+    [
+      "Words corrected",
+      "1"
+    ],
+    [
+      "Left out, nobody speaking",
+      "1"
+    ]
+  ],
+  "uncertain": [
+    "Nobody speaks at 00:00:20,680, where “Please subscribe to my channel.” was shown. It was left out.",
+    "Subtitle 3: “rasp berry pie” became “Raspberry Pi” because it sounds alike. The recording couldn't settle it, so listen to check."
+  ],
+  "files": [
+    "subtitles.srt",
+    "subtitles.vtt",
+    "changes.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 1.8
+  },
+  "warning": ""
+}

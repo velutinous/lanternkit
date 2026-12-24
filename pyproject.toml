@@ -26,6 +26,7 @@ dependencies = [
   "jsonschema>=4.23",
   "keyring>=25",
   "pypdfium2>=5",
+  "pocketsphinx>=5.1",
 ]
 
 [project.optional-dependencies]
