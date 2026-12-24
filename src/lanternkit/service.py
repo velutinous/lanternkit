@@ -318,6 +318,9 @@ class Service:
         ]
         for tool in registry.every():
             out += self._for_tool(tool)
+        out.append(Operation("outageloom_explain", "OutageLoom: explain with the person's local model",
+                             "Ask the model the person connected to LanternKit for a cited explanation. Works only with a model on this computer; hosted models "
+                             "cost money, so the person starts those themselves.", run_only, ["run_id"], self._explain, "result", "outageloom"))
         return out
 
     def _for_tool(self, tool: Tool) -> list[Operation]:
@@ -379,7 +382,7 @@ class Service:
         if record["state"] == "done":
             result = Result.load(self.runs.path(record["id"]) / "out")
             view |= {"seconds": record["seconds"], "headline": result.headline, "facts": {k: v for k, v in result.facts}, "needs_a_person": result.uncertain,
-                     "exports": result.files, "result": result.data}
+                     "exports": result.files, **({"warning": result.warning} if result.warning else {}), "result": result.data}
         return view
 
     def _read(self, given, caller) -> dict[str, Any]:
@@ -398,7 +401,7 @@ class Service:
         target = self.workspace.destination(given["folder"])
         root, rest = self.workspace.split(given["folder"])
         files = list(dict.fromkeys(given["files"]))
-        return self._asked(self.approvals.ask("export", given["run_id"], {"files": files, "root": str(root), "inside": list(rest)}, {"copy": files, "to": str(target)}, caller.who))
+        return self._asked(self.approvals.ask("export", given["run_id"], {"files": files, "root": str(root), "inside": list(rest)}, {"copy": files, "to": str(target), **({"check_first": [result.warning, *result.uncertain[:20]]} if result.warning else {})}, caller.who))
 
     def _asked(self, record: dict[str, Any]) -> dict[str, Any]:
         view = {k: record[k] for k in ("state", "kind", "tool", "preview", "error", "done") if k in record}
@@ -406,6 +409,18 @@ class Service:
         if record["state"] == "waiting":
             view["next"] = "Ask the person to run `lanternkit approvals` in their own terminal, or open LanternKit and choose Requests."
         return view
+
+    def _explain(self, given, caller) -> dict[str, Any]:
+        from .ai import explain, profile
+
+        record = profile.needed()
+        if record["place"] != "local":
+            raise UserError("The connected model is hosted and can cost money. Ask the person to run it themselves: lanternkit explain RUN_ID")
+        self.runs.result(given["run_id"])
+        if self.runs.read(given["run_id"])["tool"] != "outageloom":
+            raise UserError("That run isn't an OutageLoom run.")
+        explain.explain(registry.get("outageloom"), self.runs.path(given["run_id"]) / "out", record, Ctx())
+        return self._view(self.runs.read(given["run_id"]))
 
     def _act(self, tool: Tool, action: Action, given, caller) -> dict[str, Any]:
         run = given["run_id"]

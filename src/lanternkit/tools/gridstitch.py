@@ -18,7 +18,7 @@ from scipy.optimize import linear_sum_assignment
 from .. import models
 from ..core import report as r
 from ..core import tables as t
-from ..core.tool import Ctx, Files, Input, Option, Result, Tool, UserError
+from ..core.tool import Action, Ctx, Files, Input, Option, Result, Tool, UserError
 
 SHORT = {"s/n": "serial number", "sn": "serial number", "serial no": "serial number", "serial #": "serial number", "no": "number",
          "qty": "quantity", "dob": "date of birth", "tel": "telephone", "ph": "phone", "addr": "address", "desc": "description",
@@ -43,7 +43,8 @@ def lookalike(value: str) -> str:
 
 
 # --- columns -------------------------------------------------------------------
-def match_columns(left: t.Table, right: t.Table) -> list[dict[str, Any]]:
+def weigh(left: t.Table, right: t.Table):
+    """Score every pair of columns on header meaning, shared values and type."""
     kinds = [[t.kind(table.column(i)) for i in range(len(table.header))] for table in (left, right)]
     a, b = models.embed([plain(x) for x in left.header]), models.embed([plain(x) for x in right.header])
     meaning = a @ b.T
@@ -57,6 +58,11 @@ def match_columns(left: t.Table, right: t.Table) -> list[dict[str, Any]]:
             overlap[i, j] = len(one & two) / max(1, min(len(one), len(two)))
             same = ki == kj or {ki, kj} == {"id", "number"}
             total[i, j] = 0.6 * max(0, meaning[i, j]) + 0.3 * overlap[i, j] + (0.1 if same else -0.15)
+    return total, meaning, overlap, kinds
+
+
+def match_columns(left: t.Table, right: t.Table) -> list[dict[str, Any]]:
+    total, meaning, overlap, kinds = weigh(left, right)
     pairs = []
     for i, j in zip(*linear_sum_assignment(-total)):
         if total[i, j] >= 0.4:
@@ -295,6 +301,17 @@ class GridStitch(Tool):
     models = ("embed",)
     inputs = [Input("left", "Main list", ".csv,.tsv,.xlsx", "Every row of this file appears in the result."),
               Input("right", "List to join on", ".csv,.tsv,.xlsx", "Up to 50,000 rows each.")]
+    actions = [
+        Action("suggest_columns", "Show doubtful column matches", "Column matches that could go another way, with candidates, example values and scores. Use this before proposing a change."),
+        Action("propose_columns", "Propose column matches", "Suggest which column in the main list matches which column in the other. Use exact header names, or null for no match.",
+               {"columns": {"type": "array", "minItems": 1, "maxItems": 50, "items": {
+                   "type": "object", "additionalProperties": False, "required": ["left", "right"],
+                   "properties": {"left": {"type": "string", "maxLength": 300}, "right": {"type": ["string", "null"], "maxLength": 300}, "why": {"type": "string", "maxLength": 300}}}}}, ["columns"], "decide"),
+        Action("propose_rows", "Propose row decisions", "Suggest whether doubtful row pairs are the same item. pair_id is the id in the result's pairs.",
+               {"rows": {"type": "array", "minItems": 1, "maxItems": 100, "items": {
+                   "type": "object", "additionalProperties": False, "required": ["pair_id", "same"],
+                   "properties": {"pair_id": {"type": "string", "maxLength": 60}, "same": {"type": "boolean"}, "why": {"type": "string", "maxLength": 300}}}}}, ["rows"], "decide"),
+    ]
     options = [Option("accept", "How sure to be before joining without asking (0 to 1)", "number", 0.95)]
     limits = [
         "Column names are compared in English. Other languages rely on the values matching.",
@@ -335,8 +352,37 @@ class GridStitch(Tool):
         return self._export(out, state, ctx)
 
     def act(self, out: Path, action: str, payload: dict[str, Any], ctx: Ctx) -> Result:
-        state = json.loads((out / "private" / "state.json").read_text("utf-8"))
+        path = out / "private" / "state.json"
+        state = json.loads(path.read_text("utf-8"))
+        past = state.pop("past", [])
+        if action == "revert":
+            if not past:
+                raise UserError("There's no earlier version to go back to.")
+            return self._export(out, {**state, **past[-1], "past": past[:-1]}, ctx)
+        new = self._plan(state, action, payload)
+        return self._export(out, {**new, "past": [*past, {"columns": state["columns"], "pairs": state["pairs"]}][-20:]}, ctx)
+
+    def _plan(self, old: dict[str, Any], action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        """Work out what an action would do, without writing anything."""
+        state = json.loads(json.dumps({k: v for k, v in old.items() if k != "past"}))
         left, right = t.Table(**state["left"]), t.Table(**state["right"])
+        if action == "propose_columns":  # by header name, on top of the current matching
+            wanted = {c["left"]: c["right"] for c in state["columns"]}
+            for change in payload["columns"]:
+                for table, side in ((left, "left"), (right, "right")):
+                    name = change[side]
+                    if name is not None and table.header.count(name) != 1:
+                        raise UserError(f"{table.name} {'has more than one column' if name in table.header else 'has no column'} called “{name[:80]}”.")
+                i, j = left.header.index(change["left"]), None if change["right"] is None else right.header.index(change["right"])
+                wanted = {a: b for a, b in wanted.items() if a != i and b != j}
+                if j is not None:
+                    wanted[i] = j
+            action, payload = "columns", {"columns": wanted}
+        elif action == "propose_rows":
+            known = {p["id"] for p in state["pairs"]}
+            if strange := [c["pair_id"] for c in payload["rows"] if c["pair_id"] not in known]:
+                raise UserError(f"This run has no row pair {strange[0][:40]}.")
+            action, payload = "decide", {"choices": {c["pair_id"]: "confirmed" if c["same"] else "rejected" for c in payload["rows"]}}
         if action == "columns":
             chosen = []
             for i, j in {int(k): int(v) for k, v in payload.get("columns", {}).items() if v not in ("", None)}.items():
@@ -345,6 +391,8 @@ class GridStitch(Tool):
                 kinds = {t.kind(left.column(i)), t.kind(right.column(j))}
                 chosen.append({"left": i, "right": j, "score": 1.0, "meaning": 1.0, "overlap": 1.0, "sure": True,
                                "kind": "id" if "id" in kinds else kinds.pop() if len(kinds) == 1 else "text"})
+            if not chosen:
+                raise UserError("At least one column has to be matched.")
             state["columns"] = chosen
             state["pairs"] = link(left, right, chosen, state["accept"])
         elif action == "decide":
@@ -360,7 +408,43 @@ class GridStitch(Tool):
                     pair["status"] = "rejected"
         else:
             raise UserError(f"Unknown action “{action}”.")
-        return self._export(out, state, ctx)
+        return state
+
+    def look(self, out: Path, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        """Column matches that could reasonably go another way, with the evidence for each candidate."""
+        state = json.loads((out / "private" / "state.json").read_text("utf-8"))
+        left, right = t.Table(**state["left"]), t.Table(**state["right"])
+        total, meaning, overlap, _ = weigh(left, right)
+        now = {c["left"]: c for c in state["columns"]}
+        some = lambda table, k: list(dict.fromkeys(v for v in table.column(k) if v.strip()))[:3]
+        doubtful, settled = [], []
+        for i, name in enumerate(left.header):
+            order = [int(j) for j in np.argsort(-total[i])[:3]]
+            current = now.get(i)
+            close = len(order) > 1 and total[i, order[0]] - total[i, order[1]] < 0.12 and total[i, order[0]] >= 0.3
+            if current and current["sure"] and not close:
+                settled.append({"left": name, "right": right.header[current["right"]]})
+                continue
+            doubtful.append({"left": name, "examples": some(left, i), "matched_to": right.header[current["right"]] if current else None,
+                             "why": "The best candidates score almost the same." if close else "Weak match." if current else "Nothing was close enough to match.",
+                             "candidates": [{"right": right.header[j], "examples": some(right, j), "score": round(float(total[i, j]), 2), "meaning": round(float(meaning[i, j]), 2),
+                                             "shared_values": round(float(overlap[i, j]), 2)} for j in order]})
+        return {"left_file": left.name, "right_file": right.name, "doubtful": doubtful, "settled": settled}
+
+    def preview(self, out: Path, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        old = json.loads((out / "private" / "state.json").read_text("utf-8"))
+        new = self._plan(old, action, payload)
+        left, right = t.Table(**old["left"]), t.Table(**old["right"])
+        columns = lambda state: {left.header[c["left"]]: right.header[c["right"]] for c in state["columns"]}
+        def rows(state):
+            joined = {p["left"]: p["right"] for p in state["pairs"] if p["status"] in ("matched", "confirmed")}
+            waiting = {p["left"] for p in state["pairs"] if p["status"] == "review"}
+            return {n: f"joined to row {joined[n] + right.first_row}" if n in joined else "waiting for you" if n in waiting else "no match" for n in range(len(left.rows))}
+        a, b, was, now = columns(old), columns(new), rows(old), rows(new)
+        return {"columns": [{"left": k, "before": a.get(k), "after": b.get(k)} for k in left.header if a.get(k) != b.get(k)],
+                "rows": [{"row": n + left.first_row, "first_cells": left.rows[n][:3], "before": was[n], "after": now[n]} for n in was if was[n] != now[n]][:200],
+                "rows_changed": sum(was[n] != now[n] for n in was), "why": [c["why"] for c in payload.get("columns", payload.get("rows", [])) if c.get("why")],
+                "undo": "This can be undone from the GridStitch screen. Your original files aren't touched."}
 
     def _export(self, out: Path, state: dict[str, Any], ctx: Ctx) -> Result:
         left, right = t.Table(**state["left"]), t.Table(**state["right"])
@@ -412,7 +496,7 @@ class GridStitch(Tool):
                  ("Undo restores the originals", "Yes, every cell" if proven else "No")]
         return Result(f"{joined} rows joined. {len(waiting)} need a decision and {alone} had no match.", facts, doubtful,
                       ["joined.xlsx", "joined.csv", "undo-log.json", "restored-left.csv", "restored-right.csv", "report.html"], data={
-            "left": {"name": left.name, "header": left.header}, "right": {"name": right.name, "header": right.header}, "columns": columns, "undo_proven": proven,
+            "left": {"name": left.name, "header": left.header}, "right": {"name": right.name, "header": right.header}, "columns": columns, "undo_proven": proven, "can_revert": bool(state.get("past")),
             "joined": joined, "pairs": [{**p, "a": left.rows[p["left"]], "b": right.rows[p["right"]]} for p in pairs if p["status"] != "matched"]})
 
     def bench(self, work: Path, ctx: Ctx) -> dict[str, Any]:

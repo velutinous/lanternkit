@@ -80,3 +80,54 @@ def test_ambiguous_dates_are_left_alone():
 def test_formula_text_stays_inert(tmp_path):
     g.write_xlsx(tmp_path / "x.xlsx", [["Match", "a"], ["Matched", "=1+1"]])
     assert openpyxl.load_workbook(tmp_path / "x.xlsx").active["B2"].data_type == "s"
+
+
+@pytest.fixture
+def service(tmp_path, monkeypatch):
+    monkeypatch.setenv("LANTERNKIT_STATE", str(tmp_path / "state"))
+    from lanternkit.core.workspace import Workspace
+    from lanternkit.service import Service
+
+    shared = tmp_path / "lists"
+    shared.mkdir()
+    (shared / "staff.csv").write_text("Badge,Date,Site\n0012,2026-01-04,Leeds\n0013,2026-01-05,York\n0014,2026-02-01,Leeds\n")
+    (shared / "exports.csv").write_text("Badge number,Start date,End date,Office\n0012,2026-01-04,2027-01-04,Leeds\n0013,2026-01-05,2027-01-05,York\n0014,2026-02-01,2027-02-01,Leeds\n")
+    return Service(Workspace([shared]))
+
+
+def test_header_suggestions_are_only_applied_by_a_person_and_can_be_undone(service):
+    from lanternkit import registry
+    from lanternkit.core.tool import Ctx
+
+    run = service.call("gridstitch_run", {"left": "lists/staff.csv", "right": "lists/exports.csv"})
+    out = service.runs.path(run["run_id"]) / "out"
+    shown = service.call("gridstitch_suggest_columns", {"run_id": run["run_id"]})
+    assert {c["left"] for c in shown["doubtful"] + shown["settled"]} == {"Badge", "Date", "Site"}
+    before = (out / "joined.csv").read_bytes()
+    asked = service.call("gridstitch_propose_columns", {"run_id": run["run_id"], "columns": [{"left": "Date", "right": "End date", "why": "Test"}]})
+    assert asked["state"] == "waiting" and asked["preview"]["columns"] == [{"left": "Date", "before": "Start date", "after": "End date"}]
+    assert (out / "joined.csv").read_bytes() == before  # proposing changes nothing
+    assert service.approvals.answer(asked["request_id"], True)["state"] == "approved"
+    after = service.call("lantern_run_status", {"run_id": run["run_id"]})["result"]
+    names = {after["left"]["header"][c["left"]]: after["right"]["header"][c["right"]] for c in after["columns"]}
+    assert names["Date"] == "End date" and after["undo_proven"] and after["can_revert"]
+    registry.get("gridstitch").act(out, "revert", {}, Ctx()).save(out)
+    assert (out / "joined.csv").read_bytes() == before
+
+
+def test_unknown_headers_and_rows_are_refused(service):
+    from lanternkit.core.tool import UserError
+
+    run = service.call("gridstitch_sample", {})
+    for name, given in (("gridstitch_propose_columns", {"columns": [{"left": "Nope", "right": None}]}), ("gridstitch_propose_rows", {"rows": [{"pair_id": "x", "same": True}]})):
+        with pytest.raises(UserError):
+            service.call(name, {"run_id": run["run_id"], **given})
+    assert service.approvals.every() == []
+
+
+def test_row_proposals_show_a_before_and_after(service):
+    run = service.call("gridstitch_sample", {})
+    pair = next(p for p in run["result"]["pairs"] if p["status"] == "review")
+    asked = service.call("gridstitch_propose_rows", {"run_id": run["run_id"], "rows": [{"pair_id": pair["id"], "same": True}]})
+    change = asked["preview"]["rows"][0]
+    assert change["before"] == "waiting for you" and change["after"].startswith("joined to row")

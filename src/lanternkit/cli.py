@@ -26,13 +26,22 @@ def show(result: Result, out: Path) -> None:
         print("\nNeeds a person to check:")
         for item in result.uncertain:
             print(f"  - {item}")
+    if result.warning:
+        print(f"\nBefore you share it: {result.warning}")
     print(f"\nFiles in {out.resolve()}:")
     for name in result.files:
         print(f"  {name}")
 
 
+class Parser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        if "connections" in self.prog or "connections" in getattr(self, "given", []):  # someone may have typed a key by mistake
+            message = "those options weren't understood. Never put a key in a command. Try: lanternkit connections --help"
+        super().error(message)
+
+
 def parser() -> argparse.ArgumentParser:
-    top = argparse.ArgumentParser(prog="lanternkit", description="Local-first AI tools that show their evidence.")
+    top = Parser(prog="lanternkit", description="Local-first AI tools that show their evidence.")
     sub = top.add_subparsers(dest="command", required=True, metavar="command")
     sub.add_parser("list", help="show every tool")
     serve = sub.add_parser("serve", help="open the web app on this computer only")
@@ -49,6 +58,32 @@ def parser() -> argparse.ArgumentParser:
                      help="a folder the AI client may read from. Repeat for more. Without it, only the made-up samples can run")
     asked = sub.add_parser("approvals", help="review what an AI client asked to save or change")
     asked.add_argument("--list", action="store_true", help="show the requests without answering")
+    link = sub.add_parser("connections", help="connect a language model, or check a key. Optional: the tools work without one")
+    link.add_argument("--json", action="store_true", help="machine-readable output")
+    does = link.add_subparsers(dest="action", metavar="check|probe|use|key|limit|forget")
+    one = does.add_parser("check", help="list the models a server or key offers. Generates nothing")
+    one.add_argument("provider", choices=["ollama", "lmstudio", "openai", "anthropic", "gemini"])
+    one.add_argument("--prompt-key", action="store_true", help="type a temporary key, hidden, without saving it")
+    one = does.add_parser("probe", help="ask a local model five made-up questions with known answers")
+    one.add_argument("provider", choices=["ollama", "lmstudio"])
+    one.add_argument("model")
+    one.add_argument("--confirm-local", action="store_true", help="you've turned off Ollama's cloud features")
+    one = does.add_parser("use", help="save one model for every tool")
+    one.add_argument("provider", choices=["ollama", "lmstudio", "openai", "anthropic", "gemini"])
+    one.add_argument("model")
+    one = does.add_parser("key", help="save or remove a provider key in this computer's credential store")
+    one.add_argument("verb", choices=["set", "remove"])
+    one.add_argument("provider", choices=["openai", "anthropic", "gemini"])
+    one = does.add_parser("limit", help="set hard limits for each run")
+    one.add_argument("--spend", type=float, metavar="USD", help="most a run may cost with a hosted model (default: 0, so none is used)")
+    one.add_argument("--price-in", type=float, metavar="USD", help="your provider's price per million input tokens")
+    one.add_argument("--price-out", type=float, metavar="USD", help="your provider's price per million output tokens")
+    one.add_argument("--max-output", type=int, metavar="TOKENS")
+    one.add_argument("--seconds", type=float)
+    does.add_parser("forget", help="forget the saved model. Keys stay until you remove them")
+    page = sub.add_parser("explain", help="ask the connected model to explain an OutageLoom run")
+    page.add_argument("run", help="a run ID from the MCP server, or a result folder")
+    page.add_argument("--show", action="store_true", help="show exactly what would be sent, and send nothing")
     for tool in registry.every():
         page = sub.add_parser(tool.slug, help=tool.tagline, description=tool.tagline,
                               epilog="Limits: " + " ".join(tool.limits))
@@ -90,6 +125,71 @@ def run_tool(tool: Tool, args: argparse.Namespace) -> None:
     show(result, out)
 
 
+def connections(args) -> int:
+    from .ai import check, keys, profile
+
+    code = 0
+    if args.action is None:
+        report = profile.overview()
+    elif args.action == "check":
+        report = check.local(args.provider) if args.provider in check.LOCAL else check.catalogue(args.provider, keys.ask(args.provider) if args.prompt_key else None)
+    elif args.action == "probe":
+        report = check.probe(args.provider, args.model, args.confirm_local)
+        profile.note_inference(args.provider, args.model, report["passed"], report["total"], report["inference"] == "verified")
+        code = 0 if report["passed"] == report["total"] else 1
+    elif args.action == "use":
+        report = {"status": "saved", **profile.use(args.provider, args.model)}
+    elif args.action == "key":
+        if args.verb == "set":
+            keys.save(args.provider, keys.ask(args.provider))
+            report = {"status": "key saved in this computer's credential store", "next": f"lanternkit connections check {args.provider}"}
+        else:
+            gone = keys.remove(args.provider)
+            report = {"status": "key removed from this computer" if gone else "no saved key to remove",
+                      "next": f"To stop the key working anywhere, revoke it on the provider's site: {REVOKE[args.provider]}"}
+    elif args.action == "limit":
+        report = {"status": "limits saved", **profile.limit(spend=args.spend, price_in=args.price_in, price_out=args.price_out, max_output=args.max_output, seconds=args.seconds)["limits"]}
+    else:
+        report = {"status": "forgotten" if profile.forget() else "nothing was saved"}
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    elif args.action is None:
+        saved = report["saved"]
+        print(f"Connected model: {saved['model']} on {check.NAMES[saved['provider']]}, {saved['place']}, {saved['level']}" if saved else "No model is connected. Every tool works without one.")
+        print("\nOn this computer: ollama, lmstudio. Check one with: lanternkit connections check ollama\nHosted, uses your own account and may cost money:")
+        for name, key in report["keys"].items():
+            print(f"  {check.NAMES[name]:15} key {'not set' if key['found'] == 'not set' else 'found in the ' + key['found'] + ', not checked'}")
+        print("\nThis made no network requests. Guide: docs/connections.md")
+    else:
+        for name, value in report.items():
+            if name == "cases":
+                for case in value:
+                    print(f"  {case['case']:20} {case['outcome']:16} {case['ms']} ms")
+            elif name != "keys":
+                print(f"{name}: {', '.join(map(str, value)) or 'none' if isinstance(value, list) else value}")
+    return code
+
+
+REVOKE = {"openai": "https://platform.openai.com/api-keys", "anthropic": "https://platform.claude.com/settings/keys", "gemini": "https://aistudio.google.com/apikey"}
+
+
+def explain(args) -> None:
+    from .ai import explain as asking
+    from .ai import profile
+    from .service import Runs
+
+    out = Path(args.run) if Path(args.run).is_dir() else Runs().path(args.run) / "out"
+    if args.show:
+        print(json.dumps(json.loads(asking.request(out)[0]), indent=2, ensure_ascii=False))
+        return
+    result, reply = asking.explain(registry.get("outageloom"), out, profile.needed(), Ctx(progress))
+    kept = result.data["explanation"]
+    print(f"{kept['origin']['says']}\n{kept['caution']}\n")
+    for claim in kept["claims"]:
+        print(f"- {claim['text']} [{', '.join(claim['event_ids'])}] {' '.join(claim['flags'])}")
+    print(f"\nAdded to {out / 'incident.md'} and report.html")
+
+
 def answer_requests(only_list: bool) -> None:
     from .service import Approvals, Runs, describe
 
@@ -111,7 +211,9 @@ def answer_requests(only_list: bool) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = parser().parse_args(argv)
+    top = parser()
+    top.given = sys.argv[1:] if argv is None else argv
+    args = top.parse_args(argv)
     try:
         if args.command == "list":
             for tool in registry.every():
@@ -136,6 +238,10 @@ def main(argv: list[str] | None = None) -> int:
             serve_mcp(args.workspace)
         elif args.command == "approvals":
             answer_requests(args.list)
+        elif args.command == "connections":
+            return connections(args)
+        elif args.command == "explain":
+            explain(args)
         elif args.command == "gallery":
             from .gallery import build
 

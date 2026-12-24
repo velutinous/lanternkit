@@ -19,7 +19,7 @@ jobs:
         with:
           path: ~/.cache/lanternkit
           key: models-${{ hashFiles('src/lanternkit/models/__init__.py') }}
-      - run: pip install -e . pytest ruff
+      - run: pip install -e '.[cloud]' pytest ruff
       - run: ruff check .
       - run: lanternkit models fetch
       - run: pytest -q

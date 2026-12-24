@@ -24,7 +24,14 @@ dependencies = [
   "openpyxl>=3.1",
   "mcp>=2.4,<3",
   "jsonschema>=4.23",
+  "keyring>=25",
 ]
+
+[project.optional-dependencies]
+openai = ["openai>=3.76,<4", "httpx2>=2"]
+anthropic = ["anthropic>=2.25,<3", "httpx2>=2"]
+gemini = ["google-genai>=3.12,<4", "httpx2>=2"]
+cloud = ["lanternkit[openai,anthropic,gemini]"]
 
 [project.scripts]
 lanternkit = "lanternkit.cli:main"

@@ -22,6 +22,7 @@ export function mount(box, result, api) {
     const s = h('select', { id: `col-${i}` }, h('option', { value: '' }, 'No match'), right.header.map((r, j) => h('option', { value: j, selected: by[i] === j }, r)));
     return [i, s, h('tr', {}, h('td', {}, h('label', { htmlFor: `col-${i}` }, name)), h('td', {}, s))];
   });
+  if (result.data.can_revert) box.append(h('div', { className: 'row' }, h('button', { type: 'button', onclick: () => api.act('revert', {}) }, 'Undo the last change')));
   box.append(h('details', {}, h('summary', {}, 'Change how the columns are matched'),
     h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, left.name), h('th', {}, right.name))), h('tbody', {}, selects.map(x => x[2])))),
     h('div', { className: 'row' }, h('button', { type: 'button', onclick: () => api.act('columns', { columns: Object.fromEntries(selects.map(([i, s]) => [i, s.value])) }) }, 'Match rows again with these columns'))));

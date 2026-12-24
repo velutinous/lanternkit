@@ -61,6 +61,7 @@ class Result:
     files: list[str] = field(default_factory=list)
     view: str = "report.html"
     data: dict[str, Any] = field(default_factory=dict)
+    warning: str = ""  # shown before export; the person has to say they've checked
 
     def save(self, out: Path) -> Result:
         (out / "result.json").write_text(json.dumps(asdict(self), indent=2, ensure_ascii=False), "utf-8")

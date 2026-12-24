@@ -41,6 +41,15 @@ async function follow(job, box) {
   }
 }
 
+function downloads(result, base) {
+  const links = h('div', { className: 'row' }, result.files.map(f => h('a', { className: 'button', href: `${base}/${f}?download` }, f)));
+  if (!result.warning) return [h('h3', {}, 'Download'), links];
+  links.hidden = true;
+  const tick = h('input', { type: 'checkbox', id: `ok-${base}`, onchange: () => { links.hidden = !tick.checked; say(tick.checked ? 'Downloads shown' : 'Downloads hidden'); } });
+  return [h('h3', {}, 'Check before you download'), h('div', { className: 'doubt' }, h('p', {}, result.warning),
+    h('p', {}, tick, h('label', { htmlFor: tick.id }, ' I’ve checked the finished file myself'))), links];
+}
+
 function resultView(result, base, label) {
   return h('section', { className: 'sheet result', 'aria-label': label }, h('h2', {}, label),
     h('p', { className: 'headline' }, result.headline),
@@ -49,8 +58,7 @@ function resultView(result, base, label) {
       h('ul', {}, result.uncertain.slice(0, 8).map(u => h('li', {}, u)),
         result.uncertain.length > 8 ? h('li', {}, `${result.uncertain.length - 8} more in the report`) : null)) : null,
     h('iframe', { src: `${base}/${result.view}`, title: `${label}: full report` }),
-    h('h3', {}, 'Download'),
-    h('div', { className: 'row' }, result.files.map(f => h('a', { className: 'button', href: `${base}/${f}?download` }, f))));
+    downloads(result, base));
 }
 
 async function toolPage(tool) {
