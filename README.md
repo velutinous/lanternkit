@@ -52,3 +52,7 @@ The held-out examples are synthetic. Expect lower scores on real files.
 ## Licence
 
 Apache-2.0 is proposed for the code and is waiting for the owner's review. Models and libraries are listed in [docs/licences.md](docs/licences.md).
+
+## Workflows, evidence search and model comparison
+
+`lanternkit workflow`, `lanternkit evidence` and `lanternkit compare` chain the tools, search your own files with citations, and compare models within hard limits. See [docs/workflows.md](docs/workflows.md).

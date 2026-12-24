@@ -101,6 +101,34 @@ def parser() -> argparse.ArgumentParser:
     page = sub.add_parser("explain", help="ask the connected model to explain an OutageLoom run")
     page.add_argument("run", help="a run ID from the MCP server, or a result folder")
     page.add_argument("--show", action="store_true", help="show exactly what would be sent, and send nothing")
+    flow = sub.add_parser("workflow", help="run several tools in a row, with a stop for you before anything is exported")
+    does = flow.add_subparsers(dest="action", required=True)
+    does.add_parser("list", help="show the workflows")
+    one = does.add_parser("run", help="start a workflow. Without --input it uses made-up sample files")
+    one.add_argument("recipe")
+    one.add_argument("--out", type=Path, required=True, help="a new folder for this run")
+    one.add_argument("--input", action="append", default=[], metavar="NAME=PATH", help="a file for one of the workflow's inputs. Repeat for more")
+    for name, text in (("status", "show where a run has got to"), ("approve", "say yes at the review step and carry on"), ("resume", "carry on after a failure")):
+        does.add_parser(name, help=text).add_argument("folder", type=Path)
+    find = sub.add_parser("evidence", help="search your own files on this computer, with exact citations")
+    does = find.add_subparsers(dest="action", required=True)
+    does.add_parser("index", help="make the index match these files and folders").add_argument("sources", type=Path, nargs="+")
+    one = does.add_parser("search", help="ask a question")
+    one.add_argument("question")
+    one.add_argument("--most", type=int, default=5)
+    does.add_parser("status", help="show what is indexed")
+    find.add_argument("--index", type=Path, help="where the index is kept. Default: LanternKit's own folder")
+    comp = sub.add_parser("compare", help="compare models and prompt versions on the same cases, within hard limits")
+    comp.add_argument("--out", type=Path, required=True)
+    comp.add_argument("--sample", action="store_true", help="use made-up recorded answers. No model is called")
+    comp.add_argument("--recorded", type=Path, help="answers you recorded earlier, as a CSV. No model is called")
+    comp.add_argument("--cases", type=Path, help="a CSV with input and expected columns")
+    comp.add_argument("--prompts", type=Path, help="a JSON file of prompt versions")
+    comp.add_argument("--model", action="append", default=[], metavar="PROVIDER:NAME")
+    comp.add_argument("--retries", type=int, default=0)
+    comp.add_argument("--minutes", type=float, default=10, help="stop starting new requests after this long")
+    comp.add_argument("--at-once", type=int, default=1, help="requests at the same time, up to 4")
+    comp.add_argument("--max-requests", type=int, default=500)
     for tool in registry.every():
         page = sub.add_parser(tool.slug, help=tool.tagline, description=tool.tagline,
                               epilog="Limits: " + " ".join(tool.limits))
@@ -248,6 +276,79 @@ def answer_requests(only_list: bool) -> None:
         print({"approved": "Done. " + "; ".join(done.get("done", [])), "denied": "Refused. Nothing was changed."}.get(done["state"], done.get("error", "")))
 
 
+def workflow(args) -> None:
+    from . import flows
+
+    if args.action == "list":
+        for recipe in flows.RECIPES.values():
+            print(f"{recipe.key:10} {recipe.title}\n{'':10} {recipe.about}\n{'':10} Inputs: {', '.join(recipe.inputs)}\n")
+        return
+    if args.action == "run":
+        given: dict[str, list[Path]] = {}
+        for item in args.input:
+            name, _, path = item.partition("=")
+            given.setdefault(name, []).append(Path(path))
+        seen = flows.start(args.recipe, args.out, given or None, Ctx(progress))
+    elif args.action == "approve":
+        if not (sys.stdin.isatty() and sys.stdout.isatty()):
+            raise UserError("Approving needs a person at a terminal. Run this yourself.")
+        code = f"{secrets.randbelow(9000) + 1000}"
+        if input(f"You've looked at the files in {args.folder / 'steps'}? Type {code} to approve the export: ").strip() != code:
+            print("Not approved. Nothing was exported.")
+            return
+        seen = flows.resume(args.folder, approve=True, ctx=Ctx(progress))
+    elif args.action == "resume":
+        seen = flows.resume(args.folder, ctx=Ctx(progress))
+    else:
+        flow = flows.Flow(args.folder)
+        if not flow.state:
+            raise UserError(f"{args.folder} isn't a workflow folder.")
+        seen = flow.view()
+    print(f"\n{seen['workflow']}: {seen['state']}")
+    for step in seen["steps"]:
+        print(f"  {step['state']:8} {step['step']}" + (f"\n{'':11}{step['headline']}" if step.get("headline") else "") + (f"\n{'':11}{step['error']}" if step.get("error") else ""))
+    print(f"\nNext: {seen['next']}")
+
+
+def search_evidence(args) -> None:
+    from . import evidence
+
+    store = evidence.Store(args.index)
+    if args.action == "index":
+        counts = store.update(args.sources)
+        print(", ".join(f"{n} {name.replace('_', ' ')}" for name, n in counts.items()))
+    elif args.action == "status":
+        print(json.dumps(store.status(), indent=2, ensure_ascii=False))
+    else:
+        found = store.search(args.question, args.most)
+        print(found["why"] or "Best matches:")
+        for hit in found["results"]:
+            print(f"  [{hit['citation']}] {hit['quote']}")
+
+
+def compare_models(args) -> None:
+    from . import compare
+    from .ai import profile
+
+    if args.sample or args.recorded:
+        rows = compare.read_recorded(compare.sample(args.out / "sample-input") if args.sample else args.recorded)
+        source = "Made-up recorded answers from pretend models. No model was called." if args.sample else f"Recorded answers from {args.recorded.name}. No model was called."
+        limits: dict = {}
+    else:
+        if not (args.cases and args.prompts and args.model):
+            raise UserError("Give --cases, --prompts and at least one --model, or use --sample.")
+        saved = (profile.load() or {}).get("limits", {})
+        limits = {**saved, "retries": args.retries, "minutes": args.minutes, "at_once": args.at_once, "max_requests": args.max_requests}
+        rows = compare.run(compare.read_cases(args.cases), compare.read_prompts(args.prompts), args.model, limits, on_step=progress)
+        source = "Answers from the models named below, asked just now."
+    summary = compare.summarise(rows, limits)
+    compare.write(args.out, rows, summary, source)
+    print(f"\n{source}")
+    for t in summary["table"]:
+        print(f"  {t['model']:28} {t['prompt']:6} right {t['right']} of {t['cases']}, failed {t['failed']}, p50 {t['p50_seconds']} s, p95 {t['p95_seconds']} s, cost: {t['estimated_cost']}")
+    print(f"{len(summary['changes'])} answers changed between prompt versions.\nReport: {args.out / 'report.html'}")
+
+
 def main(argv: list[str] | None = None) -> int:
     top = parser()
     top.given = sys.argv[1:] if argv is None else argv
@@ -299,6 +400,12 @@ def main(argv: list[str] | None = None) -> int:
             return connections(args)
         elif args.command == "explain":
             explain(args)
+        elif args.command == "workflow":
+            workflow(args)
+        elif args.command == "evidence":
+            search_evidence(args)
+        elif args.command == "compare":
+            compare_models(args)
         elif args.command == "gallery":
             from .gallery import build
 
