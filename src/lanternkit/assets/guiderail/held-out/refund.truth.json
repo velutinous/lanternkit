@@ -1,0 +1,24 @@
+{
+ "steps": [
+  [
+   "fill",
+   "Order number",
+   "5512"
+  ],
+  [
+   "fill",
+   "Phone number",
+   "020 7946 0018"
+  ],
+  [
+   "click",
+   "One less",
+   2
+  ],
+  [
+   "click",
+   "Refund",
+   1
+  ]
+ ]
+}

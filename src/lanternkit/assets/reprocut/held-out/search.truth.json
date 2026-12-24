@@ -1,0 +1,26 @@
+{
+ "steps": [
+  [
+   "fill",
+   "Part number",
+   "7"
+  ],
+  [
+   "click",
+   "Search"
+  ],
+  [
+   "click",
+   "Clear all"
+  ],
+  [
+   "fill",
+   "Part number",
+   "0417"
+  ],
+  [
+   "click",
+   "Search"
+  ]
+ ]
+}

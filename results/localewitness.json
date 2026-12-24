@@ -1,0 +1,12 @@
+{
+  "what": "Twelve generated screen pairs in six languages with random mistakes, new colours and small shifts. The first try found 9 of 11, because white icons were taken for background.",
+  "localewitness": {
+    "mistakes_found": "11 of 11",
+    "false_alarms": 0
+  },
+  "baseline": {
+    "method": "Compare placeholders, and mark every place where the two pictures differ",
+    "mistakes_found": "4 of 11",
+    "false_alarms": 161
+  }
+}

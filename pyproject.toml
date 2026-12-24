@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lanternkit"
+version = "0.1.0"
+description = "Local-first AI tools that show their evidence. One command per tool, no account, no telemetry."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "src/lanternkit/web/fonts/OFL.txt"]
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.13",
+  "pillow>=10.4",
+  "opencv-python-headless>=4.10",
+  "onnxruntime>=1.19",
+  "rapidocr>=3.10,<4",
+  "tokenizers>=0.20,<1",
+  "spacy>=3.8.7,<3.9",
+  "zstandard>=0.23",
+  "av>=13",
+  "openpyxl>=3.1",
+  "mcp>=2.4,<3",
+  "jsonschema>=4.23",
+  "keyring>=25",
+  "pypdfium2>=5",
+  "pocketsphinx>=5.1",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=3.76,<4", "httpx2>=2"]
+anthropic = ["anthropic>=2.25,<3", "httpx2>=2"]
+gemini = ["google-genai>=3.12,<4", "httpx2>=2"]
+cloud = ["lanternkit[openai,anthropic,gemini]"]
+
+[project.scripts]
+lanternkit = "lanternkit.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lanternkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs a full model pipeline"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905", "E731", "B023", "E741", "E501"]

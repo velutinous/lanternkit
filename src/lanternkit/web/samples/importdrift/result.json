@@ -1,0 +1,34 @@
+{
+  "headline": "1 change to look at in deliveries-june.csv.",
+  "facts": [
+    [
+      "Rows before",
+      "452"
+    ],
+    [
+      "Rows now",
+      "506"
+    ],
+    [
+      "Columns compared",
+      "6"
+    ],
+    [
+      "Normal differences",
+      "0"
+    ]
+  ],
+  "uncertain": [
+    "Unit change in one group: Typical “Weight” where Region is South went from 3.29 to 2,921. Elsewhere it's unchanged. That's about 1000 times, which is what you get by sending grams for kilograms, or metres for kilometres."
+  ],
+  "files": [
+    "changes.csv",
+    "changes.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 1.9
+  },
+  "warning": ""
+}

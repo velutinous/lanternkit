@@ -1,0 +1,12 @@
+{
+  "what": "Six generated two-page scans with random tilt and noise, half without ruled lines. A cell counts only if its text and its place in the table are both right.",
+  "celltether": {
+    "cells_exactly_right": "408 of 408",
+    "wrong_text_in_a_cell": 0
+  },
+  "baseline": {
+    "method": "Read the text and split it into rows by height, with no straightening or columns",
+    "cells_exactly_right": "106 of 408",
+    "wrong_text_in_a_cell": 290
+  }
+}

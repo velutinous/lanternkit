@@ -1,0 +1,104 @@
+{
+  "what": "A sensitive region counts as missed if any part of it shows on any frame (less than 95% covered). A harmless one counts as hidden if over 30% is covered on any frame.",
+  "read_this_first": "These clips are made by a generator, and its misses were fixed between rounds. Real recordings are harder. The first round is the fairest guess for something new.",
+  "veilframe": {
+    "sensitive_regions_missed": "0 of 47",
+    "one_frame_popups_missed": "0 of 6",
+    "false_positives": "9 of 79 harmless regions hidden",
+    "first_round_before_any_fix": "missed 7 of 47, false positives 14 of 79"
+  },
+  "baseline": {
+    "method": "Regex on the first frame's text, fixed masks, no tracking",
+    "sensitive_regions_missed": "47 of 47",
+    "one_frame_popups_missed": "6 of 6",
+    "false_positives": "29 of 79 harmless regions hidden"
+  },
+  "missed": [],
+  "false_positives": [
+    {
+      "motion": "zoom in",
+      "text": "Build 11.4.6525 installed on Friday.",
+      "frames_hidden": 2,
+      "of": 8
+    },
+    {
+      "motion": "zoom in",
+      "text": "Sign-in code:",
+      "frames_hidden": 1,
+      "of": 1
+    },
+    {
+      "motion": "zoom out",
+      "text": "Room 204 has two free desks.",
+      "frames_hidden": 5,
+      "of": 24
+    },
+    {
+      "motion": "zoom out",
+      "text": "Moved to the Berlin queue.",
+      "frames_hidden": 1,
+      "of": 24
+    },
+    {
+      "motion": "zoom out",
+      "text": "Cell:",
+      "frames_hidden": 8,
+      "of": 8
+    },
+    {
+      "motion": "scroll",
+      "text": "Firefox and Chrome both show it.",
+      "frames_hidden": 1,
+      "of": 24
+    },
+    {
+      "motion": "scroll",
+      "text": "Ticket 77120 looks similar.",
+      "frames_hidden": 9,
+      "of": 9
+    },
+    {
+      "motion": "zoom and scroll",
+      "text": "Assigned to:",
+      "frames_hidden": 11,
+      "of": 18
+    },
+    {
+      "motion": "zoom and scroll",
+      "text": "Sign-in code:",
+      "frames_hidden": 1,
+      "of": 1
+    }
+  ],
+  "seconds_per_frame": 0.79,
+  "rounds": [
+    {
+      "clips": "1200 to 1205",
+      "sensitive_regions_missed": "7 of 47",
+      "one_frame_popups_missed": "0 of 6",
+      "false_positives": "14 of 79",
+      "then": "fixed names after phrases like “Opened by”, and keys without a known prefix"
+    },
+    {
+      "clips": "1300 to 1305",
+      "sensitive_regions_missed": "2 of 47",
+      "one_frame_popups_missed": "0 of 6",
+      "false_positives": "6 of 78",
+      "then": "fixed text half off the screen while zooming"
+    },
+    {
+      "clips": "1400 to 1404 and 1410",
+      "sensitive_regions_missed": "3 of 49",
+      "one_frame_popups_missed": "0 of 6",
+      "false_positives": "4 of 78",
+      "then": "fixed the last frame of a zoom"
+    },
+    {
+      "clips": "1500 to 1504 and 1510",
+      "sensitive_regions_missed": "0 of 47",
+      "one_frame_popups_missed": "0 of 6",
+      "false_positives": "9 of 79",
+      "then": "nothing changed since"
+    }
+  ]
+}

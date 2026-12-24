@@ -1,0 +1,25 @@
+{
+ "steps": [
+  [
+   "fill",
+   "Work email",
+   "sam@example.com"
+  ],
+  [
+   "click",
+   "Read terms"
+  ],
+  [
+   "click",
+   "Read terms"
+  ],
+  [
+   "check",
+   "I agree to the terms"
+  ],
+  [
+   "click",
+   "Subscribe"
+  ]
+ ]
+}

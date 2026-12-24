@@ -1,0 +1,484 @@
+{
+ "snapshots": [
+  {
+   "time": 0.0,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Parts catalogue",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Part number",
+     "value": "",
+     "box": [
+      40,
+      124,
+      324,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Search",
+     "value": "",
+     "box": [
+      324,
+      124,
+      421,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Clear all",
+     "value": "",
+     "box": [
+      431,
+      124,
+      537,
+      171
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Ready",
+     "value": "",
+     "box": [
+      40,
+      189,
+      680,
+      216
+     ]
+    }
+   ]
+  },
+  {
+   "time": 1.4,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Parts catalogue",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Part number",
+     "value": "",
+     "box": [
+      40,
+      124,
+      324,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Search",
+     "value": "",
+     "box": [
+      324,
+      124,
+      421,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Clear all",
+     "value": "",
+     "box": [
+      431,
+      124,
+      537,
+      171
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Ready",
+     "value": "",
+     "box": [
+      40,
+      189,
+      680,
+      216
+     ]
+    }
+   ]
+  },
+  {
+   "time": 1.5,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Parts catalogue",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Part number",
+     "value": "7",
+     "box": [
+      40,
+      124,
+      324,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Search",
+     "value": "",
+     "box": [
+      324,
+      124,
+      421,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Clear all",
+     "value": "",
+     "box": [
+      431,
+      124,
+      537,
+      171
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Ready",
+     "value": "",
+     "box": [
+      40,
+      189,
+      680,
+      216
+     ]
+    }
+   ]
+  },
+  {
+   "time": 2.9,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Parts catalogue",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Part number",
+     "value": "7",
+     "box": [
+      40,
+      124,
+      324,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Search",
+     "value": "",
+     "box": [
+      324,
+      124,
+      421,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Clear all",
+     "value": "",
+     "box": [
+      431,
+      124,
+      537,
+      171
+     ]
+    },
+    {
+     "role": "text",
+     "name": "1 part found",
+     "value": "",
+     "box": [
+      40,
+      189,
+      680,
+      216
+     ]
+    }
+   ]
+  },
+  {
+   "time": 4.3,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Parts catalogue",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Part number",
+     "value": "",
+     "box": [
+      40,
+      124,
+      324,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Search",
+     "value": "",
+     "box": [
+      324,
+      124,
+      421,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Clear all",
+     "value": "",
+     "box": [
+      431,
+      124,
+      537,
+      171
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Ready",
+     "value": "",
+     "box": [
+      40,
+      189,
+      680,
+      216
+     ]
+    }
+   ]
+  },
+  {
+   "time": 5.7,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Parts catalogue",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Part number",
+     "value": "",
+     "box": [
+      40,
+      124,
+      324,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Search",
+     "value": "",
+     "box": [
+      324,
+      124,
+      421,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Clear all",
+     "value": "",
+     "box": [
+      431,
+      124,
+      537,
+      171
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Ready",
+     "value": "",
+     "box": [
+      40,
+      189,
+      680,
+      216
+     ]
+    }
+   ]
+  },
+  {
+   "time": 6.1,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Parts catalogue",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Part number",
+     "value": "0417",
+     "box": [
+      40,
+      124,
+      324,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Search",
+     "value": "",
+     "box": [
+      324,
+      124,
+      421,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Clear all",
+     "value": "",
+     "box": [
+      431,
+      124,
+      537,
+      171
+     ]
+    },
+    {
+     "role": "text",
+     "name": "Ready",
+     "value": "",
+     "box": [
+      40,
+      189,
+      680,
+      216
+     ]
+    }
+   ]
+  },
+  {
+   "time": 7.5,
+   "elements": [
+    {
+     "role": "heading",
+     "name": "Parts catalogue",
+     "value": "",
+     "box": [
+      40,
+      24,
+      680,
+      63
+     ]
+    },
+    {
+     "role": "textbox",
+     "name": "Part number",
+     "value": "0417",
+     "box": [
+      40,
+      124,
+      324,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Search",
+     "value": "",
+     "box": [
+      324,
+      124,
+      421,
+      171
+     ]
+    },
+    {
+     "role": "button",
+     "name": "Clear all",
+     "value": "",
+     "box": [
+      431,
+      124,
+      537,
+      171
+     ]
+    },
+    {
+     "role": "text",
+     "name": "No parts match 417",
+     "value": "",
+     "box": [
+      40,
+      189,
+      680,
+      216
+     ]
+    }
+   ]
+  }
+ ]
+}

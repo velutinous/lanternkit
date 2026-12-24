@@ -1,0 +1,29 @@
+{
+ "steps": [
+  [
+   "fill",
+   "Room name",
+   "Maple"
+  ],
+  [
+   "check",
+   "Has a screen",
+   1
+  ],
+  [
+   "click",
+   "Add a chair",
+   4
+  ],
+  [
+   "fill",
+   "Contact email",
+   "ola.berg@example.org"
+  ],
+  [
+   "click",
+   "Save room",
+   1
+  ]
+ ]
+}

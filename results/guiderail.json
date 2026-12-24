@@ -1,0 +1,16 @@
+{
+  "what": "Three held-out recordings of made-up tasks, with repeated clicks, private details and one missing step.",
+  "guiderail": {
+    "steps_right": "11 of 11",
+    "steps_written": 11,
+    "private_details_left_showing": "0 of 3",
+    "missing_steps_noticed": "1 of 1"
+  },
+  "baseline": {
+    "method": "One step for every click, with full screenshots",
+    "steps_right": "9 of 11",
+    "steps_written": 15,
+    "private_details_left_showing": "3 of 3",
+    "missing_steps_noticed": "0 of 1"
+  }
+}

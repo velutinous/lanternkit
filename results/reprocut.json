@@ -1,0 +1,22 @@
+{
+  "what": "A step counts as right only if its action, name and typed text all match, in the right place in the list.",
+  "reprocut": {
+    "steps_exactly_right": "16 of 16",
+    "extra_steps": 0,
+    "clips_cut_to_the_shortest_steps": "3 of 3",
+    "seconds_per_clip": 0.4
+  },
+  "without_snapshot": {
+    "steps_exactly_right": "16 of 16",
+    "extra_steps": 0,
+    "clips_cut_to_the_shortest_steps": "3 of 3",
+    "seconds_per_clip": 7.7,
+    "first_run_before_any_fix": "5 of 16 steps, 1 extra. The pointer was being read as a letter, and short typed text was missed"
+  },
+  "baseline": {
+    "method": "Every visible change is a click on the nearest text",
+    "steps_exactly_right": "2 of 16",
+    "extra_steps": 114,
+    "clips_cut_to_the_shortest_steps": "0 of 3"
+  }
+}

@@ -1,0 +1,23 @@
+1
+00:00:01,710 --> 00:00:04,075
+Good morning and welcome to the workshop.
+
+2
+00:00:05,013 --> 00:00:07,700
+We will set up a cooper netties cluster today.
+
+3
+00:00:09,102 --> 00:00:10,951
+Open the window on the left side.
+
+4
+00:00:12,383 --> 00:00:14,362
+Thanks for watching!
+
+5
+00:00:15,897 --> 00:00:18,492
+Type your name and press the green button.
+
+6
+00:00:19,093 --> 00:00:21,458
+The answer appears after a few seconds.

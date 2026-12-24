@@ -1,0 +1,40 @@
+{
+ "families": [
+  {
+   "files": [
+    "report_final.txt",
+    "report_old.txt",
+    "report_v9 (2).txt",
+    "Copy of report.txt"
+   ],
+   "latest": [
+    "report_old.txt",
+    "Copy of report.txt"
+   ],
+   "sure": true,
+   "why": "Text was added step by step, which is how documents usually grow",
+   "steps": [
+    [
+     "report_final.txt",
+     "report_v9 (2).txt"
+    ],
+    [
+     "report_final.txt",
+     "Copy of report.txt"
+    ],
+    [
+     "report_v9 (2).txt",
+     "report_old.txt"
+    ]
+   ],
+   "copies": {
+    "report_FINAL_really.txt": "report_v9 (2).txt"
+   },
+   "lines_both_changed": []
+  }
+ ],
+ "alone": [
+  "shopping list.txt",
+  "notes.txt"
+ ]
+}

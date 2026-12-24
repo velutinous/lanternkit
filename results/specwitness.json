@@ -1,0 +1,16 @@
+{
+  "what": "Six generated projects, each with eight functions, eight requirements worded in one of two ways, and three lines that are vague or about nothing in the code. About a third of the functions have an off-by-one fault at the limit. Each project's own tests avoid the limit, so they all pass.",
+  "specwitness": {
+    "planted_off_by_one_faults_found": "21 of 21",
+    "correct_code_wrongly_failed": "0 of 27",
+    "vague_or_unrelated_requirements_left_for_a_person": "18 of 18",
+    "requirements_paired_with_the_right_function": "48 of 48"
+  },
+  "baseline": {
+    "method": "Run the project's existing tests, and pair each requirement with the function whose name shares most words with it",
+    "planted_off_by_one_faults_found": "0 of 21",
+    "correct_code_wrongly_failed": "0 of 27",
+    "vague_or_unrelated_requirements_left_for_a_person": "0 of 18",
+    "requirements_paired_with_the_right_function": "45 of 48"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "headline": "1 changed measurement. 13 pieces only moved.",
+  "facts": [
+    [
+      "Pieces compared",
+      "21"
+    ],
+    [
+      "Unchanged or only moved",
+      "19"
+    ],
+    [
+      "Reworded only",
+      "1"
+    ]
+  ],
+  "uncertain": [],
+  "files": [
+    "changes.md",
+    "changes.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.5
+  },
+  "warning": ""
+}

@@ -1,0 +1,17 @@
+{
+ "steps": [
+  [
+   "fill",
+   "Recipient name",
+   "Tomas Lind"
+  ],
+  [
+   "missing"
+  ],
+  [
+   "click",
+   "Make label",
+   1
+  ]
+ ]
+}

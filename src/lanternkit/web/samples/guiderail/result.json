@@ -1,0 +1,29 @@
+{
+  "headline": "A guide with 5 steps. Check the pictures before you share it.",
+  "facts": [
+    [
+      "Repeated or undone clicks joined",
+      "2"
+    ],
+    [
+      "Private pieces covered",
+      "23"
+    ]
+  ],
+  "uncertain": [],
+  "files": [
+    "guide.md",
+    "step-1.png",
+    "step-2.png",
+    "step-3.png",
+    "step-4.png",
+    "step-5.png",
+    "steps.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 8.7
+  },
+  "warning": "Check that no private details are left in the pictures."
+}

@@ -1,0 +1,17 @@
+{
+  "what": "Four held-out recordings with two computer voices. Subtitles were shifted, stretched and jittered, and each has one misheard term. The times are known from when the speech was made.",
+  "captionmend": {
+    "start_time_error": "0.03 s on average, 0.05 s at worst",
+    "misheard_terms_fixed": "4 of 4",
+    "subtitles_over_silence_removed": "2 of 2"
+  },
+  "baseline": {
+    "method": "Shift everything so that the first subtitle meets the first sound",
+    "start_time_error": "0.17 s on average, 0.63 s at worst",
+    "misheard_terms_fixed": "0 of 4",
+    "subtitles_over_silence_removed": "0 of 2"
+  },
+  "untouched_subtitles": {
+    "start_time_error": "0.32 s on average, 0.58 s at worst"
+  }
+}

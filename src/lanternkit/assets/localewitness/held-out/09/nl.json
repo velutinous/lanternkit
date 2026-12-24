@@ -1,0 +1,11 @@
+{
+ "title": "Instellingen",
+ "hello": "Hallo, {name}!",
+ "news": "Je hebt nieuwe berichten",
+ "sound": "Geluid",
+ "night": "Nachtstand",
+ "backup": "Nu opslaan",
+ "save": "Bewaren",
+ "cancel": "Annuleren",
+ "help": "Hulp nodig? Vraag het ons."
+}

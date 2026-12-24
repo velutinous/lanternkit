@@ -1,0 +1,38 @@
+[
+ {
+  "ticket": "T-104",
+  "row": 5,
+  "title": "Printer feeds empty labels",
+  "fix": "Switch the label printer to the 203 dpi driver and restart the print spooler.",
+  "outcome": "verified",
+  "platform": "same",
+  "version": "same",
+  "closeness": 0.779,
+  "score": 1.219,
+  "suitable": true
+ },
+ {
+  "ticket": "T-103",
+  "row": 4,
+  "title": "Labels come out blank from the printer after the update",
+  "fix": "Remove the printer and add it again with the AirPrint driver.",
+  "outcome": "verified",
+  "platform": "different",
+  "version": "same",
+  "closeness": 0.992,
+  "score": 0.812,
+  "suitable": false
+ },
+ {
+  "ticket": "T-105",
+  "row": 6,
+  "title": "Blank labels after update",
+  "fix": "Restart the computer.",
+  "outcome": "failed",
+  "platform": "same",
+  "version": "same",
+  "closeness": 0.915,
+  "score": 0.755,
+  "suitable": false
+ }
+]

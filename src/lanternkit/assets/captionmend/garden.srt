@@ -1,0 +1,31 @@
+1
+00:00:01,878 --> 00:00:03,645
+Welcome to the garden show.
+
+2
+00:00:04,363 --> 00:00:07,072
+Today we are building a small greenhouse monitor.
+
+3
+00:00:08,552 --> 00:00:11,855
+You need a rasp berry pie and one temperature sensor.
+
+4
+00:00:13,198 --> 00:00:15,424
+Connect the red wire to the first pin.
+
+5
+00:00:16,413 --> 00:00:19,328
+Now water the tomatoes and wait for a minute.
+
+6
+00:00:20,680 --> 00:00:22,852
+Please subscribe to my channel.
+
+7
+00:00:24,474 --> 00:00:27,059
+The screen shows the temperature inside.
+
+8
+00:00:28,146 --> 00:00:30,945
+Thank you for listening, and happy planting.

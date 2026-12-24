@@ -1,0 +1,25 @@
+{
+ "steps": [
+  [
+   "click",
+   "Delivery help"
+  ],
+  [
+   "click",
+   "Delivery help"
+  ],
+  [
+   "fill",
+   "Number of kits",
+   "3"
+  ],
+  [
+   "check",
+   "Express delivery"
+  ],
+  [
+   "click",
+   "Add to basket"
+  ]
+ ]
+}
