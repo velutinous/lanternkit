@@ -1,0 +1,422 @@
+[
+ {
+  "id": 21,
+  "name": "Source families",
+  "cases": [
+   {
+    "input": "The Beacon | Council approves new library near central park this Friday\nCity Wire | Council approves new library near central park on Friday\nNorth Desk | Readers welcome longer opening hours",
+    "output": "1 similar pairs\nThe Beacon & City Wire   ·   80% shared vocabulary\nOther reports   ·   North Desk"
+   },
+   {
+    "input": "First | Rain forecast for Sunday\nSecond | Dry weather expected tomorrow",
+    "output": "0 similar pairs\nOther reports   ·   First, Second"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "name": "Quote context",
+  "cases": [
+   {
+    "input": "the bridge will open\nOfficials said the bridge will open only if inspectors approve it. Work is ongoing.",
+    "output": "Officials said 【the bridge will open】 only if inspectors approve it. Work is ongoing.\nNearby qualifiers   ·   only if"
+   },
+   {
+    "input": "funding is confirmed\nThe board said funding remains under review.",
+    "output": "No exact match. Check the original wording."
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "name": "Claim matrix",
+  "cases": [
+   {
+    "input": "Opening date | Notice | support\nOpening date | Bulletin | dispute\nFunding | Notice | silent",
+    "output": "Opening date   ·   Conflicting accounts\n  Notice / support\n  Bulletin / dispute\nFunding   ·   No position\n  Notice / silent"
+   },
+   {
+    "input": "Opening date | Bulletin | silent",
+    "output": "Opening date   ·   No position\n  Bulletin / silent"
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "name": "Citation loops",
+  "cases": [
+   {
+    "input": "Gazette | Wire\nWire | Briefing\nBriefing | Gazette\nBulletin | Council minutes",
+    "output": "Circular references\nGazette → Wire → Briefing → Gazette\nEnd of supplied chains   ·   Council minutes"
+   },
+   {
+    "input": "A | B\nB | C",
+    "output": "No loop found\nEnd of supplied chains   ·   C"
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "name": "First mention",
+  "cases": [
+   {
+    "input": "river crossing\n2026-04-02 | West News | River crossing approved\n2026-03-14 | Public notice | New river crossing proposed\nunknown | Archive | River crossing map",
+    "output": "Earliest supplied date   ·   2026-03-14\n2026-03-14   Public notice\n2026-04-02   West News\nUndated or invalid   ·   Archive"
+   },
+   {
+    "input": "new station\n2026-02-30 | Note | New station site",
+    "output": "No dated match\nUndated or invalid   ·   Note"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "name": "Timeline",
+  "cases": [
+   {
+    "input": "2026-06-18T11:15+02:00 | Bulletin\n2026-06-18T10:10Z | Report\n2026-06-18T09:55+01:00 | Announcement",
+    "output": "2026-06-18T08:55Z   Announcement\n2026-06-18T09:15Z   Bulletin\n2026-06-18T10:10Z   Report"
+   },
+   {
+    "input": "2026-06-18T11:15 | No offset\n2026-06-18T09:10Z | Minutes",
+    "output": "2026-06-18T09:10Z   Minutes\nCheck time or offset   No offset"
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "name": "Archive gaps",
+  "cases": [
+   {
+    "input": "30\n2026-01-01\n2026-01-09\n2026-04-06\n2026-04-22",
+    "output": "1 gaps over 30 days\n2026-01-09 to 2026-04-06   ·   87 days"
+   },
+   {
+    "input": "10\n2026-02-01\n2026-02-03",
+    "output": "0 gaps over 10 days"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "name": "Revision tracker",
+  "cases": [
+   {
+    "input": "Park opens at 9\nFree entry\nDogs allowed\n---\nPark opens at 10\nFree entry\nDogs on leads",
+    "output": "2 added · 2 removed\n+  Park opens at 10\n+  Dogs on leads\n−  Park opens at 9\n−  Dogs allowed"
+   },
+   {
+    "input": "Free entry\n---\nFree   entry",
+    "output": "0 added · 0 removed"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "name": "Deadline shifts",
+  "cases": [
+   {
+    "input": "Applications | 2026-04-01 | 2026-04-15\nEnquiries | 2026-03-20 | 2026-03-18",
+    "output": "Applications   ·   +14 days\nEnquiries   ·   -2 days"
+   },
+   {
+    "input": "Review | 2026-04-01 | 2026-04-01",
+    "output": "Review   ·   Unchanged"
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "name": "Chronology check",
+  "cases": [
+   {
+    "input": "Report A | 2026-05-02 | 2026-06-05\nReport B | 2026-06-04 | 2026-05-01",
+    "output": "Report A   ·   Review · citation is 34 days newer\nReport B   ·   Earlier revision"
+   },
+   {
+    "input": "Memo | 2026-06-05 | 2026-06-05",
+    "output": "Memo   ·   Same day · order unknown"
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "name": "Supplier aliases",
+  "cases": [
+   {
+    "input": "0017 | Amber Works Ltd\n0017 | Amber Works Limited\n0054 | Amber Works Ltd",
+    "output": "0017   ·   Amber Works Ltd, Amber Works Limited\n0054   ·   Amber Works Ltd"
+   },
+   {
+    "input": "? | Oak Limited\n? | Oak Ltd",
+    "output": "? oak ltd   ·   Oak Limited, Oak Ltd"
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "name": "Award shares",
+  "cases": [
+   {
+    "input": "Park Works | 64000\nElm Studio | 20000\nPark Works | 6000\nNew Street | 10000",
+    "output": "All awards\nPark Works   70%\nElm Studio   20%\nNew Street   10%\n\nExcluding the largest award (64,000)\nElm Studio   55.5556%\nNew Street   27.7778%\nPark Works   16.6667%"
+   },
+   {
+    "input": "Park Works | 0\nElm Studio | 0",
+    "output": "All awards\nNo positive total\n\nExcluding the largest award (0)\nNo positive total"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "name": "Duplicate awards",
+  "cases": [
+   {
+    "input": "AW-01 | 1350\nAW-01 | 1350\nAW-02 | 8800\nAW-02 | 880",
+    "output": "AW-01   ·   Same amount × 2\nAW-02   ·   Conflicting amounts · 8800, 880"
+   },
+   {
+    "input": "AW-01 | 1350\nAW-02 | 1350",
+    "output": "All award IDs are unique."
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "name": "Tender windows",
+  "cases": [
+   {
+    "input": "14\nBridge | 2026-06-10 | 2026-06-18\nLibrary | 2026-05-02 | 2026-06-02",
+    "output": "Bridge   ·   8 days · Below threshold\nLibrary   ·   31 days · Meets threshold"
+   },
+   {
+    "input": "7\nBridge | 2026-06-10 | 2026-06-08",
+    "output": "Bridge   ·   -2 days · Reversed dates"
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "name": "Budget variance",
+  "cases": [
+   {
+    "input": "Lighting | 12000 | 13650\nCabinetry | 4000 | 3600",
+    "output": "Lighting   ·   1,650  ·  13.75%  ·  Over\nCabinetry   ·   -400  ·  -10%  ·  Under"
+   },
+   {
+    "input": "New item | 0 | 380",
+    "output": "New item   ·   380  ·  No positive baseline  ·  Over"
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "name": "Percentage audit",
+  "cases": [
+   {
+    "input": "Completion | 40 | 50\nRework | 20 | 15",
+    "output": "Completion   ·   10 points · 25% relative\nRework   ·   -5 points · -25% relative"
+   },
+   {
+    "input": "Starting at zero | 0 | 5",
+    "output": "Starting at zero   ·   5 points · No positive baseline"
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "name": "Denominator check",
+  "cases": [
+   {
+    "input": "Week A | 60 | 100\nWeek B | 75 | 150",
+    "output": "Week A   ·   60% of 100\nWeek B   ·   50% of 150"
+   },
+   {
+    "input": "Sample A | 12 | 9\nSample B | 0 | 0",
+    "output": "Sample A   ·   Part exceeds whole\nSample B   ·   Missing base"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "name": "Unit comparison",
+  "cases": [
+   {
+    "input": "Length | 2.1 km | 2100 m\nLoad | 1.2 kg | 1210 g",
+    "output": "Length   ·   Values match\nLoad   ·   Difference · 10 g"
+   },
+   {
+    "input": "Different units | 4 g | 4 m",
+    "output": "Different units   ·   Incompatible units"
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "name": "Total check",
+  "cases": [
+   {
+    "input": "7300\n3200\n2800\n1400",
+    "output": "Components   7,400\nHeadline   7,300\nDifference   100"
+   },
+   {
+    "input": "10\n3.33\n3.33\n3.33",
+    "output": "Components   9.99\nHeadline   10\nDifference   -0.01"
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "name": "Outlier review",
+  "cases": [
+   {
+    "input": "11 12 13 10 14 12 78 13",
+    "output": "Median   12.5  ·  Mean   20.375\nFlagged   78\nMean excluding flags   12.1429"
+   },
+   {
+    "input": "4 4 4 4 4 5",
+    "output": "Median   4  ·  Mean   4.1667\nZero deviation · score unavailable\nReview the distribution manually."
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "name": "Link cleaner",
+  "cases": [
+   {
+    "input": "https://example.org/story?topic=water&utm_source=email&fbclid=abc#report",
+    "output": "https://example.org/story?topic=water#report"
+   },
+   {
+    "input": "https://example.org/file?signature=sample&utm_campaign=keep",
+    "output": "Skipped · possible signed or private link"
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "name": "Mirror check",
+  "cases": [
+   {
+    "input": "Work starts Friday. Funding is provisional. The park stays open.\nWork starts Friday. The park stays open. New gates are planned.",
+    "output": "2 shared sentences\nOnly in original   ·   funding is provisional.\nOnly in mirror   ·   new gates are planned."
+   },
+   {
+    "input": "First statement. Second statement.\nSecond statement. First statement.",
+    "output": "2 shared sentences\nOnly in original   ·   None\nOnly in mirror   ·   None"
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "name": "Caption comparison",
+  "cases": [
+   {
+    "input": "Library opens 2026-06-10 with 240 seats.\nLibrary opens 2026-06-11 with 420 seats.",
+    "output": "First only   ·   2026-06-10, 240\nSecond only   ·   2026-06-11, 420\nShared   ·   None"
+   },
+   {
+    "input": "The hall has 80 seats.\nAll 80 seats are full.",
+    "output": "First only   ·   None\nSecond only   ·   None\nShared   ·   80"
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "name": "Licence review",
+  "cases": [
+   {
+    "input": "Park map | City Archive | CC BY 4.0 | public map 8\nSite plan |  |  | record 17",
+    "output": "Park map   ·   Fields present\nSite plan   ·   Missing credit, licence"
+   },
+   {
+    "input": "  | Team | CC0 | ",
+    "output": "Row 1   ·   Missing title, source"
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "name": "Timestamp consistency",
+  "cases": [
+   {
+    "input": "Photo A | 2026-06-05T10:15+02:00 | 2026-06-05T09:30Z\nPhoto B | 2026-06-05T12:00Z | 2026-06-05T11:20Z",
+    "output": "Photo A   ·   Elapsed 75 min\nPhoto B   ·   Published before capture by 40 min"
+   },
+   {
+    "input": "Video | 2026-06-05T11:30 | 2026-06-05T11:20Z",
+    "output": "Video   ·   Check timestamp or zone"
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "name": "Evidence inventory",
+  "cases": [
+   {
+    "input": "S01 | Minutes | 2026-02-01\nS02 | | 2026-02-30\nS01 | Press release | 2026-03-01",
+    "output": "Row 1   S01   ·   Repeated ID\nRow 2   S02   ·   Missing source, Check date\nRow 3   S01   ·   Repeated ID"
+   },
+   {
+    "input": " | Missing ID | 2026-04-01",
+    "output": "Row 1      ·   No ID"
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "name": "Reference coverage",
+  "cases": [
+   {
+    "input": "S1 S2 S3\nLaunch date [S1]\nGrant amount [S5]\nOpening times",
+    "output": "Missing IDs   ·   S5\nUnused sources   ·   S2, S3\nNotes without citations   ·   3"
+   },
+   {
+    "input": "A1 A2\nSchedule [A1] [A2]",
+    "output": "Missing IDs   ·   None\nUnused sources   ·   None\nNotes without citations   ·   None"
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "name": "Dataset overlap",
+  "cases": [
+   {
+    "input": "001 002 003 010\n002 003 007 008",
+    "output": "Shared   ·   002, 003\nFirst only   ·   001, 010\nSecond only   ·   007, 008\nUnique records   ·   6"
+   },
+   {
+    "input": "1 2 3\n001 002 003",
+    "output": "Shared   ·   None\nFirst only   ·   1, 2, 3\nSecond only   ·   001, 002, 003\nUnique records   ·   6"
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "name": "Reproducible sample",
+  "cases": [
+   {
+    "input": "742 | 3\nA01 A02 A03 A04 A05 A06 A07 A08",
+    "output": "Sample of 3 from 8\nSeed   742\nA07\nA04\nA03"
+   },
+   {
+    "input": "6 | 4\nA A B C",
+    "output": "Requested 4 records but only 3 are unique."
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "name": "Research handover",
+  "cases": [
+   {
+    "input": "New park announced | Council minutes §3 | Grant pending | Confirm funds\nTender published | Notice 7 | Timing unclear | Verify deadline",
+    "output": "Finding 1  /  New park announced\nSource   Council minutes §3\nUncertainty   Grant pending\nNext step   Confirm funds\n\nFinding 2  /  Tender published\nSource   Notice 7\nUncertainty   Timing unclear\nNext step   Verify deadline\n"
+   },
+   {
+    "input": "Budget increased | | No source yet | Check minutes",
+    "output": "Finding 1  /  Budget increased\nSource   UNSOURCED\nUncertainty   No source yet\nNext step   Check minutes\n"
+   }
+  ]
+ }
+]
