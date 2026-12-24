@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hc4q41srOajaHMQWtoQDOcml9UjENp0e82ero9IpH1U='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zLMVhsSuEdtvY9/yDDlrZ2vhJOMi+66jEYLlsvedcQs='; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>OSINT Desk</title>
 <meta name="claude:search" content="A searchable gallery of thirty small tools for checking public sources: shared wording, quotations, timelines, contracts, figures, links and research notes. Each tool has an editable example, a Run button, results linked to the input lines and exports. Yellow header, white page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -130,7 +130,7 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .lv { font-weight: 750; }
 .flag .lv, .l-flag { color: var(--flag); } .unsure .lv, .l-unsure { color: var(--unsure); } .ok .lv, .l-ok { color: var(--ok); } .info .lv { color: var(--soft); }
 .refs { display: inline; }
-.refs button { border: 0; background: transparent; padding: 5px 4px; margin: 0 2px 0 0; color: var(--act); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 15px; line-height: 1.3; text-align: start; }
+.refs button { min-width: 24px; min-height: 24px; border: 0; background: transparent; padding: 5px 4px; margin: 0 2px 0 0; color: var(--act); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 15px; line-height: 1.3; text-align: start; }
 .refs button:disabled { color: var(--soft); text-decoration: none; cursor: default; }
 .finds .refs { display: flex; flex-wrap: wrap; margin-left: -4px; }
 @media (pointer: coarse) { .refs button { min-height: 44px; min-width: 44px; } }
@@ -3769,7 +3769,7 @@ node bin/osint-desk.mjs meaning --passages ${tool.semantic.input}.csv`), area);
             const res = await fetch("/api/meaning", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ passages: st.values[tool.semantic.input] }) });
             const r = await res.json();
             if (!res.ok) throw new Error(r.error);
-            const show = (list2) => h("span", { class: "refs" }, list2.map((x) => h("button", { type: "button", onclick: () => fields()[tool.semantic.input].mark(x.start, x.end) }, x.label)));
+            const show = (list2) => list2?.length && h("span", { class: "refs" }, list2.map((x) => h("button", { type: "button", onclick: () => fields()[tool.semantic.input].mark(x.start, x.end) }, x.label)));
             out.replaceChildren(h("p", { class: "ask" }, r.headline), ...r.blocks.map((b) => renderBlock(b, show, st)), h("ul", { class: "limits" }, r.caveats.map((c) => h("li", {}, c))));
           } catch (e) {
             out.replaceChildren(h("p", { class: "err" }, e.message));

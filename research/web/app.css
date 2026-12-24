@@ -119,7 +119,7 @@ main:focus, h1:focus, h2:focus { outline: none; }
 .lv { font-weight: 750; }
 .flag .lv, .l-flag { color: var(--flag); } .unsure .lv, .l-unsure { color: var(--unsure); } .ok .lv, .l-ok { color: var(--ok); } .info .lv { color: var(--soft); }
 .refs { display: inline; }
-.refs button { border: 0; background: transparent; padding: 5px 4px; margin: 0 2px 0 0; color: var(--act); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 15px; line-height: 1.3; text-align: start; }
+.refs button { min-width: 24px; min-height: 24px; border: 0; background: transparent; padding: 5px 4px; margin: 0 2px 0 0; color: var(--act); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 15px; line-height: 1.3; text-align: start; }
 .refs button:disabled { color: var(--soft); text-decoration: none; cursor: default; }
 .finds .refs { display: flex; flex-wrap: wrap; margin-left: -4px; }
 @media (pointer: coarse) { .refs button { min-height: 44px; min-width: 44px; } }

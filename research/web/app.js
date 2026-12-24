@@ -275,7 +275,7 @@ function advanced(tool, st, fields) {
           const res = await fetch('/api/meaning', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ passages: st.values[tool.semantic.input] }) });
           const r = await res.json();
           if (!res.ok) throw new Error(r.error);
-          const show = (list) => h('span', { class: 'refs' }, list.map((x) => h('button', { type: 'button', onclick: () => fields()[tool.semantic.input].mark(x.start, x.end) }, x.label)));
+          const show = (list) => list?.length && h('span', { class: 'refs' }, list.map((x) => h('button', { type: 'button', onclick: () => fields()[tool.semantic.input].mark(x.start, x.end) }, x.label)));
           out.replaceChildren(h('p', { class: 'ask' }, r.headline), ...r.blocks.map((b) => renderBlock(b, show, st)), h('ul', { class: 'limits' }, r.caveats.map((c) => h('li', {}, c))));
         } catch (e) { out.replaceChildren(h('p', { class: 'err' }, e.message)); }
         btn.disabled = false;

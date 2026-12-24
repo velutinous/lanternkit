@@ -1,0 +1,836 @@
+{
+ "checkedOn": "2026-12-24",
+ "browser": "Chromium 159.0.8154.112",
+ "sizes": {
+  "desktop": "1360 × 900, light",
+  "phone": "390 × 844, touch, dark; also 320 px wide"
+ },
+ "failures": 0,
+ "general": {
+  "desktop: home lists all 30 demos and passes accessibility checks": "pass",
+  "desktop: search narrows the list, opens a result and says when nothing fits": "pass",
+  "desktop: back returns to the list, and tool numbers work as links": "pass",
+  "desktop: an unknown link explains itself": "pass",
+  "phone: home lists all 30 demos and passes accessibility checks": "pass",
+  "phone: search narrows the list, opens a result and says when nothing fits": "pass",
+  "phone: back returns to the list, and tool numbers work as links": "pass",
+  "phone: an unknown link explains itself": "pass",
+  "markup in an input stays text": "pass",
+  "keyboard alone can open, run and follow a source reference": "pass",
+  "nothing is requested from the network": "pass",
+  "no script errors": "pass",
+  "served locally: Compare by meaning shows model results and links to rows": "pass"
+ },
+ "tools": {
+  "source-families": {
+   "number": 21,
+   "name": "Source families",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "quote-context": {
+   "number": 22,
+   "name": "Quote context",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "claim-matrix": {
+   "number": 23,
+   "name": "Claim matrix",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "citation-loops": {
+   "number": 24,
+   "name": "Citation loops",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "first-mention": {
+   "number": 25,
+   "name": "First mention",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "timeline": {
+   "number": 26,
+   "name": "Timeline",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "archive-gaps": {
+   "number": 27,
+   "name": "Archive gaps",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "revision-tracker": {
+   "number": 28,
+   "name": "Revision tracker",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "deadline-shifts": {
+   "number": 29,
+   "name": "Deadline shifts",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "chronology-check": {
+   "number": 30,
+   "name": "Chronology check",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "supplier-aliases": {
+   "number": 31,
+   "name": "Supplier aliases",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "award-shares": {
+   "number": 32,
+   "name": "Award shares",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "duplicate-awards": {
+   "number": 33,
+   "name": "Duplicate awards",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "tender-windows": {
+   "number": 34,
+   "name": "Tender windows",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "budget-variance": {
+   "number": 35,
+   "name": "Budget variance",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "percentage-audit": {
+   "number": 36,
+   "name": "Percentage audit",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "denominator-check": {
+   "number": 37,
+   "name": "Denominator check",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "unit-comparison": {
+   "number": 38,
+   "name": "Unit comparison",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "total-check": {
+   "number": 39,
+   "name": "Total check",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "outlier-review": {
+   "number": 40,
+   "name": "Outlier review",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "link-cleaner": {
+   "number": 41,
+   "name": "Link cleaner",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "mirror-check": {
+   "number": 42,
+   "name": "Mirror check",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "caption-comparison": {
+   "number": 43,
+   "name": "Caption comparison",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "licence-review": {
+   "number": 44,
+   "name": "Licence review",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "timestamp-consistency": {
+   "number": 45,
+   "name": "Timestamp consistency",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "evidence-inventory": {
+   "number": 46,
+   "name": "Evidence inventory",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "reference-coverage": {
+   "number": 47,
+   "name": "Reference coverage",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "dataset-overlap": {
+   "number": 48,
+   "name": "Dataset overlap",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "reproducible-sample": {
+   "number": 49,
+   "name": "Reproducible sample",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  },
+  "research-handover": {
+   "number": 50,
+   "name": "Research handover",
+   "desktop": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, light": "pass"
+   },
+   "phone": {
+    "link": "pass",
+    "run": "pass",
+    "source reference": "pass",
+    "export": "pass",
+    "edit and rerun": "pass",
+    "malformed input": "pass",
+    "reset": "pass",
+    "edge case": "pass",
+    "accessible, dark": "pass",
+    "fits 320px": "pass"
+   }
+  }
+ }
+}
