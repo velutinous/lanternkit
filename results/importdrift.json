@@ -1,0 +1,14 @@
+{
+  "what": "Twelve generated pairs of imports. Seven have one planted fault (a unit change in one group, a new label, empty cells, a changed mix or a lost column). Five just have more rows and a small price rise.",
+  "importdrift": {
+    "faulty_imports_flagged": "7 of 7",
+    "right_column_and_group_named_first": "7 of 7",
+    "false_alarms_on_normal_growth": "0 of 5"
+  },
+  "baseline": {
+    "method": "A Kolmogorov–Smirnov test on each number column, flagged at p below 0.05",
+    "faulty_imports_flagged": "4 of 7",
+    "right_column_and_group_named_first": "0 of 7",
+    "false_alarms_on_normal_growth": "3 of 5"
+  }
+}

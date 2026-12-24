@@ -25,6 +25,20 @@ TYPING = {"textbox", "searchbox"}
 
 
 # --- the pointer --------------------------------------------------------------
+def read_frames(path: Path, ctx: Ctx) -> tuple[list[np.ndarray], list[float]]:
+    media = Media(path)
+    if media.count > 1500:
+        raise UserError(f"This recording has {media.count:,} frames. Trim it to 1,500 or fewer first.")
+    if media.count * media.width * media.height > 3e9:
+        raise UserError("This recording is too large to hold in memory. Trim it, or make the picture smaller.")
+    frames, times = [], []
+    for index, when, rgb in media.frames():
+        ctx.step(f"Reading frame {index + 1} of {media.count}", 0.2 * index / media.count)
+        frames.append(rgb)
+        times.append(when)
+    return frames, times
+
+
 def _blobs(a: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, list[tuple[int, int, int, int]]]:
     diff = cv2.absdiff(a, b) > CHANGED
     if not diff.any():
@@ -266,6 +280,21 @@ def _typed(screen: Screen, element: dict[str, Any], after: int, source: str) -> 
     return ""
 
 
+def same_screen(screen: Screen, steps: list[dict[str, Any]], enough: int = 25):
+    """A test for whether two frames show the same thing, leaving out the pointer."""
+    def same(a: int, b: int) -> bool:
+        if screen.snapshots and screen.snapshot(a, after=True) != screen.snapshot(b, after=True):
+            return False
+        diff = (cv2.absdiff(cv2.cvtColor(screen.frames[a], cv2.COLOR_RGB2GRAY), cv2.cvtColor(screen.frames[b], cv2.COLOR_RGB2GRAY)) > CHANGED).astype("uint8")
+        for i in (a, b):  # ignore the pointer, which may have moved
+            for step in steps:
+                if i in (step["before"], step["after"]) and step.get("pointer"):
+                    x, y = step["pointer"]
+                    diff[max(0, y - 6) : y + 40, max(0, x - 6) : x + 40] = 0
+        return int(diff.sum()) < enough
+    return same
+
+
 def cut(steps: list[dict[str, Any]], same: Any) -> list[tuple[int, int]]:
     """Drop runs of steps that leave the screen exactly as it was. Longest run first, so nested loops go together."""
     cuts, i = [], 0
@@ -381,35 +410,15 @@ class ReproCut(Tool):
         return {"recording": [folder / "order-form.mp4"], "snapshot": [folder / "order-form.a11y.json"]}
 
     def run(self, files: Files, out: Path, opts: dict[str, Any], ctx: Ctx) -> Result:
-        media = Media(files["recording"][0])
-        if media.count > 1500:
-            raise UserError(f"This recording has {media.count:,} frames. Trim it to 1,500 or fewer first.")
-        if media.count * media.width * media.height > 3e9:
-            raise UserError("This recording is too large to hold in memory. Trim it, or make the picture smaller.")
-        frames, times = [], []
-        for index, when, rgb in media.frames():
-            ctx.step(f"Reading frame {index + 1} of {media.count}", 0.2 * index / media.count)
-            frames.append(rgb)
-            times.append(when)
+        frames, times = read_frames(files["recording"][0], ctx)
         snapshots = read_snapshots(files["snapshot"][0]) if files.get("snapshot") else []
         screen = Screen(frames, times, snapshots)
         steps, doubts = find_steps(screen, ctx)
         if not steps:
             raise UserError("Nothing changed on screen while the pointer was resting, so there are no steps to report.")
 
-        def same(a: int, b: int) -> bool:
-            if snapshots and screen.snapshot(a, after=True) != screen.snapshot(b, after=True):
-                return False
-            diff = (cv2.absdiff(cv2.cvtColor(frames[a], cv2.COLOR_RGB2GRAY), cv2.cvtColor(frames[b], cv2.COLOR_RGB2GRAY)) > CHANGED).astype("uint8")
-            for i in (a, b):  # ignore the pointer, which may have moved
-                for step in steps:
-                    if i in (step["before"], step["after"]) and step.get("pointer"):
-                        x, y = step["pointer"]
-                        diff[max(0, y - 6) : y + 40, max(0, x - 6) : x + 40] = 0
-            return int(diff.sum()) < 25
-
         ctx.step("Cutting steps that don't matter", 0.85)
-        cut(steps, same)
+        cut(steps, same_screen(screen, steps))
         if any(not s["keep"] for s in steps):
             doubts.append("Some steps were cut because the screen went back to how it was. The app may still remember them.")
         seen = ending(screen, steps[-1], snapshots)

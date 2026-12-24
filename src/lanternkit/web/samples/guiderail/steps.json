@@ -1,0 +1,134 @@
+{
+ "title": "Print a visitor badge",
+ "steps": [
+  {
+   "time": 1.4,
+   "role": "textbox",
+   "name": "Visitor name",
+   "box": [
+    40,
+    104,
+    364,
+    150
+   ],
+   "source": "read from the picture",
+   "pointer": [
+    101,
+    130
+   ],
+   "before": 13,
+   "value": "",
+   "keep": true,
+   "note": "",
+   "action": "fill",
+   "after": 28,
+   "times": 1,
+   "private": true,
+   "picture": "step-1.png"
+  },
+  {
+   "time": 3.8,
+   "role": "textbox",
+   "name": "Email",
+   "box": [
+    40,
+    192,
+    363,
+    238
+   ],
+   "source": "read from the picture",
+   "pointer": [
+    101,
+    218
+   ],
+   "before": 37,
+   "value": "",
+   "keep": true,
+   "note": "",
+   "action": "fill",
+   "after": 64,
+   "times": 1,
+   "private": true,
+   "picture": "step-2.png"
+  },
+  {
+   "time": 7.4,
+   "role": "button",
+   "name": "Add a guest",
+   "box": [
+    41,
+    314,
+    176,
+    359
+   ],
+   "source": "read from the picture",
+   "pointer": [
+    101,
+    340
+   ],
+   "before": 73,
+   "value": "",
+   "keep": true,
+   "note": "",
+   "action": "click",
+   "after": 85,
+   "times": 3,
+   "private": false,
+   "picture": "step-3.png"
+  },
+  {
+   "time": 9.8,
+   "role": "checkbox",
+   "name": "Needs parking",
+   "box": [
+    46,
+    262,
+    63,
+    279
+   ],
+   "source": "read from the picture",
+   "pointer": [
+    55,
+    272
+   ],
+   "before": 97,
+   "value": "",
+   "keep": true,
+   "note": "",
+   "action": "check",
+   "after": 99,
+   "times": 1,
+   "private": false,
+   "picture": "step-4.png"
+  },
+  {
+   "time": 11.2,
+   "role": "button",
+   "name": "Print badge",
+   "box": [
+    186,
+    314,
+    318,
+    361
+   ],
+   "source": "read from the picture",
+   "pointer": [
+    247,
+    340
+   ],
+   "before": 111,
+   "value": "",
+   "keep": true,
+   "note": "",
+   "action": "click",
+   "after": 113,
+   "times": 1,
+   "private": false,
+   "picture": "step-5.png"
+  }
+ ],
+ "ending": "Badge ready for …",
+ "doubts": [],
+ "covered": 23,
+ "joined": 2
+}

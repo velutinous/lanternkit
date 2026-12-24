@@ -1,0 +1,29 @@
+{
+ "steps": [
+  [
+   "fill",
+   "Visitor name",
+   "Priya Nair"
+  ],
+  [
+   "fill",
+   "Email",
+   "priya.nair@example.com"
+  ],
+  [
+   "click",
+   "Add a guest",
+   3
+  ],
+  [
+   "check",
+   "Needs parking",
+   1
+  ],
+  [
+   "click",
+   "Print badge",
+   1
+  ]
+ ]
+}

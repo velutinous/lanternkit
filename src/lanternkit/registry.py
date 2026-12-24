@@ -42,6 +42,8 @@ _TOOLS = {
     "chartnarrator": ("lanternkit.tools.chartnarrator", "ChartNarrator"),
     "localewitness": ("lanternkit.tools.localewitness", "LocaleWitness"),
     "captionmend": ("lanternkit.tools.captionmend", "CaptionMend"),
+    "guiderail": ("lanternkit.tools.guiderail", "GuideRail"),
+    "importdrift": ("lanternkit.tools.importdrift", "ImportDrift"),
 }
 
 

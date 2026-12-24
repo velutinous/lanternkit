@@ -1,0 +1,22 @@
+{
+ "steps": [
+  [
+   "fill",
+   "Day",
+   "Tuesday"
+  ],
+  [
+   "click",
+   "Find desks",
+   1
+  ],
+  [
+   "missing"
+  ],
+  [
+   "click",
+   "Confirm",
+   1
+  ]
+ ]
+}

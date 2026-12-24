@@ -58,3 +58,4 @@ input,select{max-width:100%}td .choice,td:first-child{white-space:nowrap}
 .files{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}.files>div,.files figure{min-width:0}.files textarea{width:100%;font:.9rem/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
 .files figure{margin:0}.files img,.files video{width:100%;height:auto;border:1px solid var(--rule)}button.small{min-height:2.75rem;padding:.2rem .7rem;font-weight:400}
 main,.sheet{overflow-wrap:anywhere}
+.edit-step{margin:1.2rem 0;display:grid;gap:.5rem}.edit-step img{max-width:100%;height:auto;border:1px solid var(--rule);justify-self:start}.edit-step textarea{width:100%;font:inherit}
