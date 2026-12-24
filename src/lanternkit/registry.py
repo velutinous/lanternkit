@@ -48,6 +48,7 @@ _TOOLS = {
     "replayfork": ("lanternkit.tools.replayfork", "ReplayFork"),
     "retrievallab": ("lanternkit.tools.retrievallab", "RetrievalLab"),
     "smallestfit": ("lanternkit.tools.smallestfit", "SmallestFit"),
+    "specwitness": ("lanternkit.tools.specwitness", "SpecWitness"),
 }
 
 
