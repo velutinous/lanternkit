@@ -1,0 +1,14 @@
+{
+  "what": "24 generated charts, half lines and half bars. In half of them the legend labels are swapped.",
+  "chartnarrator": {
+    "swapped_legends_caught": "12 of 12",
+    "false_alarms_on_good_charts": "0 of 12",
+    "odd_values_mentioned": "8 of 8",
+    "numbers_that_come_from_the_table": "251 of 251"
+  },
+  "baseline": {
+    "method": "Check that the legend words are the same as the table's headings",
+    "swapped_legends_caught": "0 of 12",
+    "false_alarms_on_good_charts": "0 of 12"
+  }
+}

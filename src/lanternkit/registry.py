@@ -39,6 +39,7 @@ _TOOLS = {
     "folderlineage": ("lanternkit.tools.folderlineage", "FolderLineage"),
     "casecompass": ("lanternkit.tools.casecompass", "CaseCompass"),
     "focustrail": ("lanternkit.tools.focustrail", "FocusTrail"),
+    "chartnarrator": ("lanternkit.tools.chartnarrator", "ChartNarrator"),
 }
 
 

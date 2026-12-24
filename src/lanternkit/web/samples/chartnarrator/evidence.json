@@ -1,0 +1,95 @@
+{
+ "numbers": [
+  {
+   "number": "410",
+   "exact": 410.0,
+   "how": "first value",
+   "cells": [
+    "B2"
+   ]
+  },
+  {
+   "number": "240",
+   "exact": 240.0,
+   "how": "last value",
+   "cells": [
+    "B11"
+   ]
+  },
+  {
+   "number": "41.46",
+   "exact": 41.46341463414634,
+   "how": "difference between last and first, as a share of the first",
+   "cells": [
+    "B2",
+    "B11"
+   ]
+  },
+  {
+   "number": "240",
+   "exact": 240.0,
+   "how": "lowest value",
+   "cells": [
+    "B11"
+   ]
+  },
+  {
+   "number": "410",
+   "exact": 410.0,
+   "how": "highest value",
+   "cells": [
+    "B2"
+   ]
+  },
+  {
+   "number": "120",
+   "exact": 120.0,
+   "how": "first value",
+   "cells": [
+    "C2"
+   ]
+  },
+  {
+   "number": "301",
+   "exact": 301.0,
+   "how": "last value",
+   "cells": [
+    "C11"
+   ]
+  },
+  {
+   "number": "150.83",
+   "exact": 150.83333333333334,
+   "how": "difference between last and first, as a share of the first",
+   "cells": [
+    "C2",
+    "C11"
+   ]
+  },
+  {
+   "number": "120",
+   "exact": 120.0,
+   "how": "lowest value",
+   "cells": [
+    "C2"
+   ]
+  },
+  {
+   "number": "410",
+   "exact": 410.0,
+   "how": "highest value",
+   "cells": [
+    "C8"
+   ]
+  },
+  {
+   "number": "410",
+   "exact": 410.0,
+   "how": "far from the line through the other values",
+   "cells": [
+    "C8"
+   ]
+  }
+ ],
+ "checks": []
+}
