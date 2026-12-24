@@ -14,6 +14,7 @@ from mcp.server import Server, ServerRequestContext
 from mcp.server.stdio import stdio_server
 
 from .core import offline
+from .core.grounding import Origin
 from .core.tool import UserError
 from .core.workspace import Workspace
 from .service import Caller, Operation, Service
@@ -36,7 +37,8 @@ def build(service: Service) -> Server:
 
     async def on_call(ctx: ServerRequestContext, params: types.CallToolRequestParams) -> types.CallToolResult:
         info = getattr(getattr(ctx.session, "client_params", None), "client_info", None)
-        who = f"{info.name} (the name it gave)" if info else "an MCP client"
+        named = info.name if info else ""  # whatever the client chose to call itself
+        who = f"an unidentified program calling itself “{named[:80]}”" if named else "an unidentified program"
         token = (params.meta or {}).get("progress_token")
 
         def step(message: str, fraction: float) -> None:  # called from the worker thread
@@ -44,7 +46,7 @@ def build(service: Service) -> Server:
                 anyio.from_thread.run(lambda: ctx.session.send_progress_notification(token, fraction, 1.0, message))
 
         try:
-            value = await anyio.to_thread.run_sync(lambda: service.call(params.name, params.arguments, Caller(who, step)), abandon_on_cancel=True)
+            value = await anyio.to_thread.run_sync(lambda: service.call(params.name, params.arguments, Caller(who, Origin("client", named), step)), abandon_on_cancel=True)
         except UserError as error:
             return types.CallToolResult(content=[types.TextContent(type="text", text=str(error))], is_error=True)
         return types.CallToolResult(content=[types.TextContent(type="text", text=json.dumps(value, ensure_ascii=False, default=str))],

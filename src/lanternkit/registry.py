@@ -5,6 +5,7 @@ from importlib import import_module
 
 from .core.tool import Tool, UserError
 
+PLANNED = 20
 _TOOLS = {
     "veilframe": ("lanternkit.tools.veilframe", "VeilFrame"),
     "gridstitch": ("lanternkit.tools.gridstitch", "GridStitch"),

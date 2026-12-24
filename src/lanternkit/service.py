@@ -25,6 +25,7 @@ import jsonschema
 
 from . import models, registry
 from .core import state
+from .core.grounding import Origin
 from .core.tool import Action, Cancelled, Ctx, Result, Tool, UserError
 from .core.workspace import Workspace
 
@@ -275,6 +276,7 @@ class Operation:
 @dataclass
 class Caller:
     who: str = "a local program"
+    origin: Origin = Origin("client")
     on_step: Callable[[str, float], None] | None = None
 
 
@@ -344,7 +346,7 @@ class Service:
         return {"tools": [{"tool": t.slug, "name": t.name, "does": t.tagline, "takes": [f"{i.label} ({i.accept})" for i in t.inputs], "limits": t.limits,
                            "models": [{"name": models.CATALOGUE[k].name, "ready": models.installed(k)} for k in t.models],
                            "operations": [o.name for o in self.operations.values() if o.tool == t.slug]} for t in registry.every()],
-                "shared_folders": list(self.workspace.roots)}
+                "planned": registry.PLANNED, "shared_folders": list(self.workspace.roots)}
 
     def _files(self, given, caller) -> dict[str, Any]:
         files, more = self.workspace.files()
@@ -415,7 +417,7 @@ class Service:
             return tool.look(out, action.key, payload)
         if action.kind == "decide":
             return self._asked(self.approvals.ask("change", run, {"action": action.key, "payload": payload}, tool.preview(out, action.key, payload), caller.who))
-        tool.act(out, action.key, {**payload, "author": caller.who}, Ctx()).save(out)
+        tool.act(out, action.key, {**payload, "origin": caller.origin}, Ctx()).save(out)
         return self._view(self.runs.read(run))
 
 

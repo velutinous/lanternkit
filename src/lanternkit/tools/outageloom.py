@@ -344,7 +344,8 @@ def gap(delta: dt.timedelta) -> str:
     return f"{seconds / 3600:.1f} hours"
 
 
-START, STOP = "<!--model-explanation-->", "<!--/model-explanation-->"  # file text is escaped, so it can't contain these
+HEADING = "## Submitted explanation"
+START, STOP = "<!--submitted-->", "<!--/submitted-->"  # file text is escaped, so it can't contain these
 SLOT = r.Html(START + STOP)
 
 
@@ -366,8 +367,8 @@ class OutageLoom(Tool):
         Action("events", "Look up events", "Return the original log line, file, line number and corrected time for event IDs from this run.",
                {"event_ids": {"type": "array", "items": {"type": "string", "pattern": "^EV-[0-9a-f]{12}$"}, "minItems": 1, "maxItems": 25}}, ["event_ids"]),
         Action("add_explanation", "Add a cited explanation",
-               "Attach an explanation you wrote to this run's report. Every claim must cite event IDs from this run. If any ID doesn't exist, "
-               "the whole explanation is rejected and nothing is saved. If the evidence doesn't settle the cause, say so in unknowns.",
+               "Attach an explanation to this run's report. Every claim must cite event IDs from this run. If any ID doesn't exist, "
+               "the whole explanation is rejected and nothing is saved. Claims are recorded as submitted, never as verified. If the evidence doesn't settle the cause, say so in unknowns.",
                grounding.SCHEMA["properties"], grounding.SCHEMA["required"], "add"),
     ]
     limits = [
@@ -454,22 +455,23 @@ class OutageLoom(Tool):
             raise UserError(f"OutageLoom can't do “{action}”.")
         result = Result.load(out)
         evidence = json.loads((out / "evidence.json").read_text("utf-8"))
-        author = " ".join(str(payload.get("author") or "an AI model").split())[:80]
+        origin = payload.get("origin")
+        if not isinstance(origin, grounding.Origin):  # only LanternKit's own code can say where something came from
+            origin = grounding.Origin("client")
         ctx.step("Checking every cited event", 0.5)
-        kept = grounding.check({k: payload.get(k) for k in ("claims", "unknowns")}, evidence, result.data["unknown"])
-        kept["author"] = author
+        kept = grounding.check({k: payload.get(k) for k in ("claims", "unknowns")}, evidence, result.data["unknown"], origin)
         result.data["explanation"] = kept
         page, note = (out / "report.html").read_text("utf-8"), (out / "incident.md").read_text("utf-8")
-        section = r.el("section", r.el("h2", "Explanation written by a model"),
-                       r.el("p", f"Written by {author}. LanternKit checked that every cited event is in these files. It can't check that the reasoning is right."),
+        section = r.el("section", r.el("h2", "Submitted explanation"),
+                       r.el("p", kept["origin"]["says"]), r.el("p", grounding.CAUTION),
                        r.table(["Claim", "What it says", "Events", "Check"], [[grounding.KINDS[c["kind"]], c["text"], r.join(cited(evidence, i) for i in c["event_ids"]),
-                                                                            " ".join(c["flags"]) or "Cited events exist"] for c in kept["claims"]]),
-                       *([r.el("h3", "What the model says is still unknown"), r.el("ul", *[r.el("li", u) for u in kept["unknowns"]])] if kept["unknowns"] else []))
+                                                                            " ".join([*c["flags"], grounding.NOT_VERIFIED])] for c in kept["claims"]]),
+                       *([r.el("h3", "What it says is still unknown"), r.el("ul", *[r.el("li", u) for u in kept["unknowns"]])] if kept["unknowns"] else []))
         (out / "report.html").write_text(re.sub(f"{START}.*?{STOP}", lambda _: START + section + STOP, page, count=1, flags=re.S), "utf-8")
-        lines = ["## Explanation written by a model", "", f"Written by {author}. Every cited event was checked to exist. The reasoning was not checked.", ""]
-        lines += [f"- {grounding.KINDS[c['kind']]}: {c['text']} [{', '.join(c['event_ids'])}]" + "".join(f" (Check: {f})" for f in c["flags"]) for c in kept["claims"]]
+        lines = [HEADING, "", kept["origin"]["says"], "", grounding.CAUTION, ""]
+        lines += [f"- {grounding.KINDS[c['kind']]}: {c['text']} [{', '.join(c['event_ids'])}]" + f" ({' '.join([*c['flags'], grounding.NOT_VERIFIED])})" for c in kept["claims"]]
         lines += [f"- Still unknown: {u}" for u in kept["unknowns"]]
-        (out / "incident.md").write_text(note.split("\n## Explanation written by a model", 1)[0].rstrip() + "\n\n" + "\n".join(lines) + "\n", "utf-8")
+        (out / "incident.md").write_text(note.split("\n" + HEADING, 1)[0].rstrip() + "\n\n" + "\n".join(lines) + "\n", "utf-8")
         return result
 
     def bench(self, work: Path, ctx: Ctx) -> dict[str, Any]:
