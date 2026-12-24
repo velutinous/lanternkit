@@ -59,4 +59,4 @@ Apache-2.0 is proposed for the code and is waiting for the owner's review. Model
 
 ## Recorded results gallery
 
-`docs/index.html` is a static gallery of recorded results for all 20 tools, built by `python scripts/site.py` for GitHub Pages. It is labelled as recorded on every page and runs no tool. The live demos are the ones on your own computer.
+See it at https://velutinous.github.io/lanternkit/. `docs/index.html` is a static gallery of recorded results for all 20 tools, built by `python scripts/site.py` for GitHub Pages. It is labelled as recorded on every page and runs no tool. The live demos are the ones on your own computer.
