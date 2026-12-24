@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { InputError } from '../src/lib/core.js';
 import { tableCsv, toJson, toMarkdown } from '../src/lib/export.js';
 import { describe, findTool, groups, runTool, tools } from '../src/registry.js';
@@ -13,6 +14,7 @@ const HELP = `OSINT Desk: 30 local tools for checking public sources
   batch <tool> <items.jsonl>            one set of inputs per line, up to 200
   serve [--port 4750]                   gallery and API, on this computer only
   mcp                                   MCP server for AI clients
+  connect [client]                      settings to copy into your AI client
   model status | model fetch            optional language model, 83 MB
   meaning --passages <file.csv>         compare passages by meaning (needs the model)
 
@@ -84,6 +86,15 @@ async function main() {
     let s;
     try { s = await serve({ port }); } catch (e) { throw new InputError(e.code === 'EADDRINUSE' ? `Port ${port} is in use. Try --port ${port + 1}.` : e.message); }
     return console.log(`Open http://127.0.0.1:${s.address().port}/  Press Ctrl+C to stop.`);
+  }
+  if (cmd === 'connect') {
+    const { connections, RULES } = await import('../src/connect.js');
+    const all = connections(fileURLToPath(new URL('..', import.meta.url)));
+    const some = a ? all.filter((c) => c.id === a) : all;
+    if (!some.length) throw new InputError(`There are no settings for “${a}”. Choose from ${all.map((c) => c.id).join(', ')}.`);
+    for (const c of some) console.log(`${c.name}\n${c.where}\n\n${c.text}\n`);
+    console.log(`What a connected agent can do\n${RULES.map((r) => `- ${r}`).join('\n')}`);
+    return;
   }
   if (cmd === 'mcp') return (await import('../src/node/mcp.js')).serveMcp();
   if (cmd === 'model') { const m = await import('../src/node/meaning.js'); console.log(JSON.stringify(a === 'fetch' ? await m.fetchModel((x) => console.error(x)) : await m.modelStatus(), null, 2)); return; }

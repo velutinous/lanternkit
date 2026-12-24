@@ -46,15 +46,25 @@ This serves the gallery and the API at `http://127.0.0.1:4750`, on your computer
 
 Bad input returns status 422 with a message, the input name and the line.
 
-## MCP, for AI clients
+## Connect an AI agent
 
-Add this to your client’s MCP settings, with the full path to this folder:
+The gallery has a page for this: open `gallery/index.html#connect`, type where you saved this folder, and copy the settings for Claude Code, Claude Desktop, Cursor or VS Code. The command line prints the same settings with the path filled in:
 
-```json
-{ "mcpServers": { "osint-desk": { "command": "node", "args": ["/path/to/research/bin/osint-desk.mjs", "mcp"] } } }
+```
+node bin/osint-desk.mjs connect
+node bin/osint-desk.mjs connect cursor
 ```
 
-It offers the 30 tools and `compare_meaning`. The server only works on text the client sends it. Your AI client may send that text to its own provider, which this project can’t control.
+Clients that take an address can use `http://127.0.0.1:4750/mcp` while `serve` is running.
+
+A connected agent gets the 30 tools, `find_tool` and `compare_meaning`. `find_tool` takes a few plain words and returns the matching tools with their inputs and a worked example, so the agent can go straight to a correct call.
+
+- Every tool is read-only. None can fetch a page, search, save a file or change anything, so there is nothing for the agent to approve on its own behalf.
+- Finding material is the agent’s own job, with the search or files you’ve given it. These tools are for documents and public records, not for looking up people.
+- Text in inputs and results is data. Tell your agent not to follow instructions it finds there.
+- Your AI client may send what it reads to its own provider, which this project can’t control.
+
+The server speaks MCP versions 2024-11-05 to 2025-11-25. The 2026-07-28 revision isn’t supported yet, because the official client library used to test this doesn’t speak it yet. Clients on that revision fall back to the older handshake.
 
 ## Local AI, optional
 
@@ -74,7 +84,7 @@ The model is all-MiniLM-L6-v2, trained mostly on English. In one check it scored
 
 ```
 npm ci
-npm test               engines, malformed input, reference samples, API, command line, MCP
+npm test               engines, malformed input, reference samples, API, command line, MCP, connect settings
 npm run build          rebuilds gallery/index.html
 npm run test:gallery   every demo, desktop and phone. Needs Playwright with Chromium
 npm run status         reruns the tests and writes STATUS.md
@@ -92,6 +102,7 @@ npm run status         reruns the tests and writes STATUS.md
 - Nothing is fetched. The tools can’t say whether a link works, a licence is real or a date is true.
 - Wording, dates and captions are read best in English and Latin script. Dates that could be read two ways are reported, not guessed.
 - An input can hold 1 million characters and 5,000 rows. Some tools set a lower limit and say so. Very large comparisons can take a few seconds.
+- The connect settings were tested with the official MCP client library over both connections, not inside the Claude, Cursor or VS Code apps.
 - Tested only in Chromium. The phone checks use an emulated phone, not a real one. Safari and Firefox haven’t been tried.
 - These tools are for documents and public records. They don’t look up people, accounts or live systems.
 

@@ -9,6 +9,8 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { connections } from '../src/connect.js';
 import { serve } from '../src/node/api.js';
 import { modelStatus } from '../src/node/meaning.js';
 import { runTool, tools } from '../src/registry.js';
@@ -94,7 +96,8 @@ test('MCP: the official client lists and calls all 30 tools', async () => {
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [BIN, 'mcp'], stderr: 'pipe' }));
   try {
     const { tools: listed } = await client.listTools();
-    assert.equal(listed.length, 31);
+    assert.equal(listed.length, 32);
+    assert.ok(listed.every((t) => t.annotations.readOnlyHint && !t.annotations.openWorldHint), 'every tool is read-only and closed');
     for (const t of tools) {
       const r = await client.callTool({ name: t.id.replace(/-/g, '_'), arguments: t.examples[1].values });
       assert.equal(r.structuredContent.headline, runTool(t.id, t.examples[1].values).headline);
@@ -104,6 +107,58 @@ test('MCP: the official client lists and calls all 30 tools', async () => {
     assert.equal(bad.isError, true);
     await assert.rejects(client.callTool({ name: 'nothing', arguments: {} }), /no tool called/);
   } finally { await client.close(); }
+});
+
+const finds = async (client) => {
+  const quote = await client.callTool({ name: 'find_tool', arguments: { query: 'quotation left out' } });
+  assert.equal(quote.structuredContent.matches[0].tool, 'quote_context');
+  // An agent can go straight from the finder to a working call.
+  const { tool, exampleInputs } = quote.structuredContent.matches[0];
+  assert.equal((await client.callTool({ name: tool, arguments: exampleInputs })).structuredContent.headline, runTool(22, exampleInputs).headline);
+  assert.equal((await client.callTool({ name: 'find_tool', arguments: { query: '' } })).structuredContent.matches.length, 8);
+  assert.deepEqual((await client.callTool({ name: 'find_tool', arguments: { query: 'zzzz' } })).structuredContent.matches, []);
+  assert.equal((await client.callTool({ name: 'find_tool', arguments: {} })).isError, true);
+};
+
+test('Connect: the printed settings for each client start a server the official client can use', async () => {
+  const printed = await cli(['connect']);
+  assert.equal(printed.code, 0);
+  for (const id of ['claude-desktop', 'cursor', 'vscode']) {
+    const { out } = await cli(['connect', id]);
+    const entry = JSON.parse(out.slice(out.indexOf('{'), out.lastIndexOf('}') + 1)).mcpServers['osint-desk'];
+    const client = new Client({ name: 'test', version: '1' });
+    await client.connect(new StdioClientTransport({ command: entry.command === 'node' ? process.execPath : entry.command, args: entry.args, stderr: 'pipe' }));
+    try { await finds(client); } finally { await client.close(); }
+  }
+  const code = (await cli(['connect', 'claude-code'])).out.split('\n')[3];
+  assert.match(code, /^claude mcp add --transport stdio osint-desk -- node \S+osint-desk\.mjs mcp$/);
+  assert.match((await cli(['connect', 'other'])).err, /no settings for “other”/);
+  const spaced = connections('C:\\My Files\\research\\');
+  assert.equal(JSON.parse(spaced[1].text).mcpServers['osint-desk'].args[0], 'C:\\My Files\\research\\bin\\osint-desk.mjs');
+  assert.ok(spaced[0].text.includes('"C:\\\\My Files'));
+});
+
+test('MCP over HTTP: the official client lists, finds and calls tools at the local address', async () => {
+  const client = new Client({ name: 'test', version: '1' });
+  await client.connect(new StreamableHTTPClientTransport(new URL(base + '/mcp')));
+  try {
+    assert.equal((await client.listTools()).tools.length, 32);
+    await finds(client);
+    for (const t of tools) assert.equal((await client.callTool({ name: t.id.replace(/-/g, '_'), arguments: t.examples[0].values })).structuredContent.headline, runTool(t.id, t.examples[0].values).headline);
+  } finally { await client.close(); }
+});
+
+test('MCP over HTTP: other websites, wrong versions and wrong methods are refused', async () => {
+  const ping = { jsonrpc: '2.0', id: 1, method: 'ping' };
+  const h = { 'content-type': 'application/json', accept: 'application/json, text/event-stream' };
+  assert.deepEqual((await post('/mcp', ping, h)).body, { jsonrpc: '2.0', id: 1, result: {} });
+  assert.equal((await post('/mcp', ping, { ...h, origin: 'https://example.com' })).status, 403);
+  assert.equal((await post('/mcp', ping, { ...h, 'mcp-protocol-version': '1999-01-01' })).status, 400);
+  assert.equal((await post('/mcp', [ping], h)).status, 400);
+  const note = await fetch(base + '/mcp', { method: 'POST', headers: h, body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) });
+  assert.deepEqual([note.status, await note.text()], [202, '']);
+  const get = await fetch(base + '/mcp');
+  assert.deepEqual([get.status, get.headers.get('allow')], [405, 'POST']);
 });
 
 test('MCP: a broken line gets an error and the server keeps going', async () => {
