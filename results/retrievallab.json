@@ -1,0 +1,24 @@
+{
+  "what": "Three generated sets about running an IT service, which share no topic with the sample. Each has five documents and about seventeen questions. A made-up system's replies include answers with no source, answers from the wrong passage, replies that found nothing, and answers with a changed number. The thresholds were set on the sample's handbook, not on these.",
+  "retrievallab": {
+    "problems_given_the_right_cause": "24 of 24",
+    "good_answers_wrongly_flagged": "0 of 27",
+    "best_search": {
+      "setup": "Fixed pieces of 50 words, meaning",
+      "right_passage_in_top_3": "87%",
+      "ms_per_question": 19.9,
+      "rightly_declined": "6 of 6"
+    }
+  },
+  "baseline": {
+    "method": "Judge an answer by its words: “unsupported” if a fifth of them appear in no document, “poor retrieval” if it lacks the expected number. Search with fixed pieces and keywords",
+    "problems_given_the_right_cause": "12 of 24",
+    "good_answers_wrongly_flagged": "0 of 27",
+    "search": {
+      "setup": "Fixed pieces of 50 words, keywords",
+      "right_passage_in_top_3": "27%",
+      "ms_per_question": 0.4,
+      "rightly_declined": "6 of 6"
+    }
+  }
+}

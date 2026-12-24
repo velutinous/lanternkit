@@ -46,6 +46,7 @@ _TOOLS = {
     "importdrift": ("lanternkit.tools.importdrift", "ImportDrift"),
     "contextparcel": ("lanternkit.tools.contextparcel", "ContextParcel"),
     "replayfork": ("lanternkit.tools.replayfork", "ReplayFork"),
+    "retrievallab": ("lanternkit.tools.retrievallab", "RetrievalLab"),
 }
 
 
