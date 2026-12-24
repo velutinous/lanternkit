@@ -1,0 +1,36 @@
+{
+  "headline": "Best-supported explanation: CHG-2041; orders-api; lower db pool size from 40 to 4; deploy",
+  "facts": [
+    [
+      "First error (UTC)",
+      "10:30:15"
+    ],
+    [
+      "Last error (UTC)",
+      "11:01:12"
+    ],
+    [
+      "Clocks corrected",
+      "1"
+    ],
+    [
+      "Lines read",
+      "637"
+    ],
+    [
+      "Shown as",
+      "9 events"
+    ]
+  ],
+  "uncertain": [],
+  "files": [
+    "incident.md",
+    "timeline.csv",
+    "timeline.json",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.1
+  }
+}

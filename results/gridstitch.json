@@ -1,0 +1,18 @@
+{
+  "what": "Three generated table pairs (phones and repairs, suppliers and payments, books and loans) that were not used while tuning.",
+  "gridstitch": {
+    "auto_join_precision": 1.0,
+    "auto_join_recall": 1.0,
+    "tricky_rows_sent_to_review": "24 of 24",
+    "tricky_rows_joined_silently": 0,
+    "columns_matched": "7 of 8"
+  },
+  "baseline": {
+    "method": "Join on similar-looking header names and identical IDs",
+    "auto_join_precision": 1.0,
+    "auto_join_recall": 0.268,
+    "tricky_rows_sent_to_review": "0 of 24",
+    "tricky_rows_joined_silently": 0,
+    "columns_matched": "1 of 8"
+  }
+}

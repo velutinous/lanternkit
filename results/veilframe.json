@@ -1,0 +1,28 @@
+{
+  "what": "Every sensitive box on every frame, against the generator's ground truth. A box counts as covered at 95% of its visible area.",
+  "held_out_clips": 2,
+  "frames": 80,
+  "veilframe": {
+    "sensitive_boxes_checked": 508,
+    "fully_covered": 446,
+    "coverage_pct": 87.8,
+    "innocent_text_boxes_checked": 980,
+    "innocent_boxes_masked": 105
+  },
+  "baseline": {
+    "method": "Regex on the first frame's text, fixed masks, no tracking",
+    "sensitive_boxes_checked": 508,
+    "fully_covered": 110,
+    "coverage_pct": 21.65,
+    "innocent_text_boxes_checked": 980,
+    "innocent_boxes_masked": 124
+  },
+  "seconds_per_frame": 0.6,
+  "earlier_clips_used_for_fixes": {
+    "sensitive_boxes_checked": 980,
+    "fully_covered": 980,
+    "coverage_pct": 100.0,
+    "innocent_text_boxes_checked": 2010,
+    "innocent_boxes_masked": 57
+  }
+}

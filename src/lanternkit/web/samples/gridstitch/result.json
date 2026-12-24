@@ -1,0 +1,39 @@
+{
+  "headline": "6 rows joined. 3 need a decision and 1 had no match.",
+  "facts": [
+    [
+      "Rows joined",
+      "6 of 10"
+    ],
+    [
+      "Waiting for you",
+      "3"
+    ],
+    [
+      "No match found",
+      "1"
+    ],
+    [
+      "Undo restores the originals",
+      "Yes, every cell"
+    ]
+  ],
+  "uncertain": [
+    "laptop-inventory.csv row 5 and warranty-export.xlsx row 6: S/N is one or two characters apart.",
+    "laptop-inventory.csv row 9 and warranty-export.xlsx row 10: S/N differs only by leading zeros.",
+    "laptop-inventory.csv row 10 and warranty-export.xlsx row 11: 2 rows on the right fit this row.",
+    "laptop-inventory.csv row 10 and warranty-export.xlsx row 12: 2 rows on the right fit this row."
+  ],
+  "files": [
+    "joined.xlsx",
+    "joined.csv",
+    "undo-log.json",
+    "restored-left.csv",
+    "restored-right.csv",
+    "report.html"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 0.4
+  }
+}

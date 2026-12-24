@@ -1,0 +1,50 @@
+{
+  "what": "Six generated incidents with different services, clock errors and causes. Two have no recorded cause, so “unknown” is the right answer.",
+  "outageloom": {
+    "event_pairs_in_true_order_pct": 97.4,
+    "cause_or_unknown_correct": "6 of 6"
+  },
+  "baseline": {
+    "method": "Sort by the printed time; blame the last change before the first error",
+    "event_pairs_in_true_order_pct": 94.7,
+    "cause_or_unknown_correct": "3 of 6"
+  },
+  "incidents": [
+    {
+      "incident": "expired certificate",
+      "true_cause": "ldap.log:65",
+      "answer": "ldap.log:65",
+      "correct": true
+    },
+    {
+      "incident": "wrong cache setting",
+      "true_cause": "changes.csv:3",
+      "answer": "changes.csv:3",
+      "correct": true
+    },
+    {
+      "incident": "nothing recorded",
+      "true_cause": "not recorded",
+      "answer": "unknown",
+      "correct": true
+    },
+    {
+      "incident": "blocked port",
+      "true_cause": "changes.csv:3",
+      "answer": "changes.csv:3",
+      "correct": true
+    },
+    {
+      "incident": "only a decoy",
+      "true_cause": "not recorded",
+      "answer": "unknown",
+      "correct": true
+    },
+    {
+      "incident": "bad rollout",
+      "true_cause": "changes.csv:3",
+      "answer": "changes.csv:3",
+      "correct": true
+    }
+  ]
+}

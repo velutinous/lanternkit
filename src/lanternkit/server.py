@@ -1,0 +1,253 @@
+"""Local web app. Listens on 127.0.0.1 only, checks Host and a per-run token, and deletes its files on exit."""
+from __future__ import annotations
+
+import json
+import mimetypes
+import re
+import secrets
+import shutil
+import tempfile
+import threading
+import traceback
+import webbrowser
+from http.cookies import SimpleCookie
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
+
+from . import models, registry
+from .core.tool import Cancelled, Ctx, UserError
+from .gallery import bundled
+
+WEB = Path(__file__).parent / "web"
+MAX_UPLOAD = 500 * 1024 * 1024
+PAGE_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; " \
+           "connect-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+FILE_CSP = "sandbox; default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'self'"
+
+
+class Job:
+    def __init__(self, root: Path, slug: str):
+        self.id, self.slug = secrets.token_hex(8), slug
+        self.folder = root / self.id
+        self.out = self.folder / "out"
+        self.out.mkdir(parents=True)
+        self.files: dict[str, list[Path]] = {}
+        self.state, self.message, self.fraction = "new", "", 0.0
+        self.error, self.result = "", None
+        self.ctx, self.lock = Ctx(self._step), threading.Lock()
+
+    def _step(self, message: str, fraction: float) -> None:
+        self.message, self.fraction = message, fraction
+
+    def start(self, work) -> None:
+        with self.lock:
+            if self.state == "working":
+                raise UserError("This is still working. Wait for it to finish or cancel it.")
+            self.state, self.message, self.fraction, self.error = "working", "Starting", 0.0, ""
+            self.ctx = Ctx(self._step)
+
+        def go():
+            try:
+                self.result = work(self.ctx)
+                self.state = "done"
+            except Cancelled:
+                self.state = "cancelled"
+            except UserError as error:
+                self.state, self.error = "failed", str(error)
+            except Exception:
+                traceback.print_exc()
+                self.state = "failed"
+                self.error = "Something went wrong inside the tool. The details are in the terminal window."
+
+        threading.Thread(target=go, daemon=True).start()
+
+    def view(self) -> dict:
+        from dataclasses import asdict
+
+        return {"id": self.id, "state": self.state, "message": self.message, "fraction": self.fraction, "error": self.error,
+                "result": asdict(self.result) if self.result and self.state == "done" else None}
+
+
+def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
+    token, root, jobs = secrets.token_urlsafe(24), Path(tempfile.mkdtemp(prefix="lanternkit-web-")), {}
+
+    class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, *args):  # request lines can contain file names, so they aren't logged
+            pass
+
+        # replies
+        def send(self, status: int, body: bytes, kind: str, extra: dict[str, str] | None = None):
+            self.send_response(status)
+            headers = {"Content-Type": kind, "Content-Length": str(len(body)), "X-Content-Type-Options": "nosniff",
+                       "Referrer-Policy": "no-referrer", "Cache-Control": "no-store", **(extra or {})}
+            for key, value in headers.items():
+                self.send_header(key, value)
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+
+        def json(self, value, status: int = 200):
+            if status >= 400:
+                self.close_connection = True  # an unread request body would corrupt the next request
+            self.send(status, json.dumps(value).encode(), "application/json")
+
+        def file(self, path: Path, csp: str, download: bool = False):
+            kind = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+            if kind.startswith("text/") or kind in ("application/json", "application/javascript"):
+                kind += "; charset=utf-8"
+            extra = {"Content-Security-Policy": csp, "Accept-Ranges": "bytes"}
+            if download:
+                extra["Content-Disposition"] = f'attachment; filename="{re.sub(r"[^A-Za-z0-9._-]", "_", path.name)}"'
+            size = path.stat().st_size
+            wanted = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+            if wanted and int(wanted[1]) < size:
+                first, last = int(wanted[1]), min(int(wanted[2] or size - 1), size - 1)
+                with path.open("rb") as handle:
+                    handle.seek(first)
+                    body = handle.read(last - first + 1)
+                return self.send(206, body, kind, {**extra, "Content-Range": f"bytes {first}-{last}/{size}"})
+            self.send(200, path.read_bytes(), kind, extra)
+
+        # guards
+        def local(self) -> bool:
+            host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+            return host in ("127.0.0.1", "localhost")
+
+        def allowed(self) -> bool:
+            cookie = SimpleCookie(self.headers.get("Cookie", ""))
+            given = self.headers.get("X-Lantern-Token") or (cookie["lantern"].value if "lantern" in cookie else "")
+            return secrets.compare_digest(given, token)
+
+        def body(self, limit: int) -> bytes:
+            size = int(self.headers.get("Content-Length") or 0)
+            if size > limit:
+                raise UserError("That's too large. Files can be up to 500 MB.")
+            return self.rfile.read(size)
+
+        def handle_safely(self, work):
+            try:
+                if not self.local():
+                    return self.json({"error": "This app only answers on this computer."}, 403)
+                work()
+            except UserError as error:
+                self.close_connection = True
+                self.json({"error": str(error)}, 400)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+            except Exception:
+                traceback.print_exc()
+                self.json({"error": "Something went wrong. The details are in the terminal window."}, 500)
+
+        def do_GET(self):
+            self.handle_safely(self.get)
+
+        do_HEAD = do_GET
+
+        def do_POST(self):
+            self.handle_safely(self.post)
+
+        def get(self):
+            url = urlparse(self.path)
+            path = unquote(url.path)
+            if path == "/" or re.fullmatch(r"/t/[a-z]+", path):
+                page = (WEB / "app.html").read_text("utf-8")
+                return self.send(200, page.encode(), "text/html; charset=utf-8", {
+                    "Content-Security-Policy": PAGE_CSP,
+                    "Set-Cookie": f"lantern={token}; Path=/; HttpOnly; SameSite=Strict"})
+            if path.startswith("/static/"):
+                return self.serve_under(WEB, path[len("/static/"):], PAGE_CSP)
+            if not self.allowed():
+                return self.json({"error": "Open the app from the address shown in the terminal."}, 403)
+            if path == "/api/tools":
+                return self.json([describe(t) for t in registry.every()])
+            if match := re.fullmatch(r"/api/job/([0-9a-f]{16})", path):
+                return self.json(self.job(match[1]).view())
+            if match := re.fullmatch(r"/files/([0-9a-f]{16})/(.+)", path):
+                return self.serve_under(self.job(match[1]).out, match[2], FILE_CSP, "download" in parse_qs(url.query, True))
+            if match := re.fullmatch(r"/samples/([a-z]+)/(.+)", path):
+                return self.serve_under(bundled() / match[1], match[2], FILE_CSP, "download" in parse_qs(url.query, True))
+            self.json({"error": "Not found."}, 404)
+
+        def serve_under(self, base: Path, name: str, csp: str, download: bool = False):
+            target = (base / name).resolve()
+            if not target.is_relative_to(base.resolve()) or not target.is_file():
+                return self.json({"error": "Not found."}, 404)
+            self.file(target, csp, download)
+
+        def job(self, key: str) -> Job:
+            if key not in jobs:
+                raise UserError("That result has gone. Run the tool again.")
+            return jobs[key]
+
+        def post(self):
+            if self.headers.get("X-Lantern-Token") is None and self.headers.get("Sec-Fetch-Site") not in ("same-origin", None):
+                return self.json({"error": "Blocked a request from another site."}, 403)
+            if not self.allowed():
+                return self.json({"error": "Open the app from the address shown in the terminal."}, 403)
+            url = urlparse(self.path)
+            if match := re.fullmatch(r"/api/new/([a-z]+)", url.path):
+                self.body(1000)
+                registry.get(match[1])
+                job = Job(root, match[1])
+                jobs[job.id] = job
+                return self.json(job.view())
+            match = re.fullmatch(r"/api/job/([0-9a-f]{16})/(upload|start|sample|cancel|act)", url.path)
+            if not match:
+                return self.json({"error": "Not found."}, 404)
+            job, verb = self.job(match[1]), match[2]
+            tool = registry.get(job.slug)
+            if verb == "upload":
+                query = parse_qs(url.query)
+                key, name = query["key"][0], Path(query["name"][0].replace("\\", "/")).name
+                if key not in {i.key for i in tool.inputs} or name in ("", ".", ".."):
+                    raise UserError("That file can't be added here.")
+                target = job.folder / "in" / key / str(len(job.files.get(key, []))) / name
+                target.parent.mkdir(parents=True)
+                target.write_bytes(self.body(MAX_UPLOAD))
+                job.files.setdefault(key, []).append(target)
+                return self.json({"ok": True})
+            data = json.loads(self.body(50_000_000) or b"{}")
+            if verb == "cancel":
+                job.ctx.cancel()
+            elif verb == "start":
+                job.start(lambda ctx: tool.execute(job.files, job.out, data.get("options"), ctx))
+            elif verb == "sample":
+                job.start(lambda ctx: tool.execute(tool.fixture(job.folder / "in"), job.out, {}, ctx))
+            else:
+                job.start(lambda ctx: tool.act(job.out, str(data.get("action")), data.get("payload") or {}, ctx).save(job.out))
+            self.json(job.view())
+
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    server.daemon_threads = True
+    return server, token, root
+
+
+def describe(tool) -> dict:
+    from dataclasses import asdict
+
+    sample = bundled() / tool.slug
+    return {"slug": tool.slug, "name": tool.name, "tagline": tool.tagline, "sample": tool.sample, "limits": tool.limits,
+            "inputs": [asdict(i) for i in tool.inputs], "options": [asdict(o) for o in tool.options],
+            "panel": (WEB / "panels" / f"{tool.slug}.js").exists(),
+            "models": [{"name": m.name, "licence": m.licence, "ready": models.installed(k), "key": k, "mb": m.download_mb}
+                       for k in tool.models for m in [models.CATALOGUE[k]]],
+            "recorded": json.loads((sample / "result.json").read_text("utf-8")) if (sample / "result.json").exists() else None}
+
+
+def serve(port: int, open_browser: bool) -> None:
+    try:
+        server, _, root = make_server(port)
+    except OSError:
+        raise UserError(f"Port {port} is in use. Try: lanternkit serve --port {port + 1}") from None
+    address = f"http://127.0.0.1:{server.server_port}/"
+    print(f"LanternKit is running at {address}\nOnly this computer can reach it. Press Ctrl+C to stop and delete its working files.")
+    if open_browser:
+        webbrowser.open(address)
+    try:
+        server.serve_forever()
+    finally:
+        server.server_close()
+        shutil.rmtree(root, ignore_errors=True)

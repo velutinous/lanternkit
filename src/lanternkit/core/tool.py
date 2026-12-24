@@ -1,0 +1,138 @@
+"""The contract every tool implements: inputs in, evidence-backed result and exports out."""
+from __future__ import annotations
+
+import json
+import threading
+from collections.abc import Callable
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+
+class UserError(Exception):
+    """A problem the person can fix. The message says what happened and what to do."""
+
+
+class Cancelled(Exception):
+    pass
+
+
+class Ctx:
+    """Progress and cancellation, shared by the CLI and the web UI."""
+
+    def __init__(self, on_step: Callable[[str, float], None] | None = None):
+        self._cancel = threading.Event()
+        self._on_step = on_step or (lambda message, fraction: None)
+
+    def cancel(self) -> None:
+        self._cancel.set()
+
+    def step(self, message: str, fraction: float) -> None:
+        if self._cancel.is_set():
+            raise Cancelled()
+        self._on_step(message, max(0.0, min(1.0, fraction)))
+
+
+@dataclass
+class Input:
+    key: str
+    label: str
+    accept: str
+    help: str = ""
+    multiple: bool = False
+    required: bool = True
+
+
+@dataclass
+class Option:
+    key: str
+    label: str
+    kind: str = "text"  # text | number | bool | select
+    default: Any = ""
+    choices: list[str] = field(default_factory=list)
+    help: str = ""
+
+
+@dataclass
+class Result:
+    headline: str
+    facts: list[tuple[str, str]] = field(default_factory=list)
+    uncertain: list[str] = field(default_factory=list)
+    files: list[str] = field(default_factory=list)
+    view: str = "report.html"
+    data: dict[str, Any] = field(default_factory=dict)
+
+    def save(self, out: Path) -> Result:
+        (out / "result.json").write_text(json.dumps(asdict(self), indent=2, ensure_ascii=False), "utf-8")
+        return self
+
+    @classmethod
+    def load(cls, out: Path) -> Result:
+        return cls(**json.loads((out / "result.json").read_text("utf-8")))
+
+
+Files = dict[str, list[Path]]
+
+
+class Tool:
+    slug = ""
+    name = ""
+    tagline = ""
+    sample = ""  # one sentence describing the bundled synthetic sample
+    models: tuple[str, ...] = ()
+    inputs: list[Input] = []
+    options: list[Option] = []
+    limits: list[str] = []
+
+    def fixture(self, folder: Path) -> Files:
+        """Write the synthetic sample files and return them as inputs."""
+        raise NotImplementedError
+
+    def run(self, files: Files, out: Path, opts: dict[str, Any], ctx: Ctx) -> Result:
+        raise NotImplementedError
+
+    def act(self, out: Path, action: str, payload: dict[str, Any], ctx: Ctx) -> Result:
+        """Apply a correction made in the web UI."""
+        raise UserError("This tool has no corrections to apply.")
+
+    def bench(self, work: Path, ctx: Ctx) -> dict[str, Any]:
+        """Measure on held-out examples against a non-AI baseline."""
+        raise NotImplementedError
+
+    # helpers -----------------------------------------------------------------
+    def opts(self, given: dict[str, Any] | None = None) -> dict[str, Any]:
+        merged = {o.key: o.default for o in self.options}
+        for key, value in (given or {}).items():
+            spec = next((o for o in self.options if o.key == key), None)
+            if spec is None:
+                raise UserError(f"{self.name} has no option called “{key}”.")
+            if spec.kind == "number":
+                try:
+                    value = float(value)
+                except (TypeError, ValueError):
+                    raise UserError(f"{spec.label} needs a number, not “{value}”.") from None
+            elif spec.kind == "bool":
+                value = value in (True, "true", "1", "yes", "on")
+            elif spec.kind == "select" and value not in spec.choices:
+                raise UserError(f"{spec.label} must be one of: {', '.join(spec.choices)}.")
+            merged[key] = value
+        return merged
+
+    def check(self, files: Files) -> None:
+        for spec in self.inputs:
+            given = files.get(spec.key, [])
+            if spec.required and not given:
+                raise UserError(f"Add a file for “{spec.label}”.")
+            if len(given) > 1 and not spec.multiple:
+                raise UserError(f"“{spec.label}” takes one file.")
+            allowed = [a.strip().lower() for a in spec.accept.split(",") if a.strip()]
+            for path in given:
+                if not path.exists():
+                    raise UserError(f"Can't find {path}.")
+                if allowed and path.is_file() and path.suffix.lower() not in allowed:
+                    raise UserError(f"“{spec.label}” takes {', '.join(allowed)} files, not {path.name}.")
+
+    def execute(self, files: Files, out: Path, given: dict[str, Any] | None, ctx: Ctx) -> Result:
+        self.check(files)
+        out.mkdir(parents=True, exist_ok=True)
+        return self.run(files, out, self.opts(given), ctx).save(out)

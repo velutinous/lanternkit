@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/lanternkit
+          key: models-${{ hashFiles('src/lanternkit/models/__init__.py') }}
+      - run: pip install -e . pytest ruff
+      - run: ruff check .
+      - run: lanternkit models fetch
+      - run: pytest -q
