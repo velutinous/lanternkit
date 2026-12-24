@@ -96,6 +96,8 @@ class Tool:
     tagline = ""
     sample = ""  # one sentence describing the bundled synthetic sample
     models: tuple[str, ...] = ()
+    method: tuple[str, str] = ("", "")  # what local models do, and what fixed rules do
+    untested: str = ""  # what nobody has checked yet
     inputs: list[Input] = []
     options: list[Option] = []
     actions: list[Action] = []

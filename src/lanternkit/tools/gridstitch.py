@@ -299,6 +299,8 @@ class GridStitch(Tool):
     tagline = "Join two messy spreadsheets even when the column names don't match, and check the doubtful rows side by side."
     sample = "A made-up laptop inventory and a warranty export with different column names, leading zeros and three doubtful serials."
     models = ("embed",)
+    method = ("Matches column names by meaning", "Type checks, weighted row matching, undo log")
+    untested = "Real company exports, and files over 20,000 rows"
     inputs = [Input("left", "Main list", ".csv,.tsv,.xlsx", "Every row of this file appears in the result."),
               Input("right", "List to join on", ".csv,.tsv,.xlsx", "Up to 50,000 rows each.")]
     actions = [

@@ -7,6 +7,7 @@ import pytest
 
 from lanternkit import cli, registry
 from lanternkit.core import report as r
+from lanternkit.core import sensitive
 from lanternkit.core.sensitive import by_rule, luhn
 from lanternkit.core.tool import Cancelled, Ctx, UserError
 from lanternkit.server import make_server
@@ -98,3 +99,15 @@ def test_sensitive_rules():
     assert [text[x.start:x.end] for x in by_rule(text)] == [text[5:]]  # merged, so no part is left showing
     assert kinds("Tel +47 22 55 01 99") == ["Long number"]
     assert kinds("at 2026-03-11 10:22") == []
+
+
+def test_people_after_a_phrase_and_random_looking_keys():
+    def shown(text):
+        return {(h.kind, text[h.start:h.end]) for h in sensitive.find(text)}
+
+    assert ("Name", "Paloma Okafor") in shown("Opened by Paloma Okafor")
+    assert ("Name", "Paloma Horvat") in shown("Assigned to: Paloma Horvat")
+    assert ("Access key", "EhXCuhYCwnNme5aMkxbsghUe") in shown("Bearer EhXCuhYCwnNme5aMkxbsghUe")
+    for harmless in ("Build 11.4.8846 installed on Friday.", "Error Ox80070057 when saving.", "Error 0x80070057 when saving.", "Firefox and Chrome both show it.", "Attachment: network-settings-2026-final.txt",
+                     "Assigned to the Berlin queue", "Restarted at 09:46 and again at 11:28."):
+        assert not shown(harmless), harmless

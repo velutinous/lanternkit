@@ -97,3 +97,16 @@ def test_cancel_and_bad_files(tmp_path):
     (tmp_path / "bad.mp4").write_bytes(b"nope")
     with pytest.raises(UserError, match="Couldn't read"):
         v.VeilFrame().execute({"media": [tmp_path / "bad.mp4"]}, tmp_path / "out2", {}, Ctx())
+
+
+@pytest.mark.slow
+def test_a_moving_clip_with_a_one_frame_popup(tmp_path):
+    from lanternkit.tools import veilframe_clips as clips
+
+    frames, truth = clips.make(1500, clips.MOTIONS[1500 % len(clips.MOTIONS)])
+    v.write_video(tmp_path / "clip.mp4", ((i / 12, f) for i, f in enumerate(frames)), 12)
+    result = v.VeilFrame().execute({"media": [tmp_path / "clip.mp4"]}, tmp_path / "out", {}, Ctx())
+    got = clips.score(result.data["masks"], truth, len(frames))
+    assert [g for g in got["sensitive"] if g["popup"] and g["frames"] == 1]
+    assert not [g for g in got["sensitive"] if g["wrong_frames"]]
+    assert "before you share it" in result.warning

@@ -360,6 +360,8 @@ class OutageLoom(Tool):
     tagline = "Turn logs, support notes and change records into one incident timeline, with ranked explanations and what argues against each."
     sample = "A made-up checkout outage with three logs, one clock that runs over four minutes fast, and a loud disk warning that has nothing to do with it."
     models = ("embed",)
+    method = ("Groups similar lines and links claims to events", "Clock correction, ranking, citations")
+    untested = "Real incidents, and an explanation from a trained language model"
     inputs = [Input("files", "Logs, notes and change records", ".log,.txt,.md,.jsonl,.csv",
                     "Add everything you have. Change records go in a .csv with a time column.", multiple=True)]
     options = [Option("window", "Hours to keep before the first error", "number", 6)]
