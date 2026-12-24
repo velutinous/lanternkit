@@ -466,6 +466,12 @@ def bound(value: dict[str, Any], limit: int = MAX_REPLY) -> dict[str, Any]:
     return {**value, "left_out": {k: f"{n} more, read the exports for all of them" for k, n in left_out.items()}}
 
 
+def describe_all(approvals: Approvals) -> dict[str, Any]:
+    shown = ("id", "kind", "asked_by", "asked", "state", "preview", "error", "done")
+    found = [{**{k: a[k] for k in shown if k in a}, "tool": registry.get(a["tool"]).name} for a in approvals.every()]
+    return {"waiting": [a for a in found if a["state"] == "waiting"], "answered": [a for a in found if a["state"] != "waiting"][-20:][::-1]}
+
+
 def describe(approval: dict[str, Any]) -> str:
     """Plain text for the terminal, with control characters removed so a file name can't redraw the screen."""
     text = json.dumps(approval["preview"], indent=2, ensure_ascii=False)

@@ -1,6 +1,6 @@
 Connected to lanternkit 0.1.0
 Working applications: 3 of 20 planned (VeilFrame, GridStitch, OutageLoom)
-MCP methods: 15. These are the calls a client can make, not separate applications.
+MCP methods: 19. These are the calls a client can make, not separate applications.
 
 outageloom_sample: done in 0.2 s
 Best-supported explanation: CHG-2041; orders-api; lower db pool size from 40 to 4; deploy

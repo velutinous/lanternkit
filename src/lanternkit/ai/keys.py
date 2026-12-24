@@ -52,7 +52,7 @@ def get(provider: str) -> str:
         except Exception:
             raise UserError("The system's credential store is locked or refused access. Unlock it and try again.") from None
     if not key:
-        raise UserError(f"No {provider} key is set up. Run: lanternkit connections key set {provider}")
+        raise UserError(f"No key is set up. Set {VARIABLES[provider]} in your environment, or run: lanternkit connections key set {provider}")
     return valid(key)
 
 

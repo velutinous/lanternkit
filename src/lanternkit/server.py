@@ -152,7 +152,7 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
         def get(self):
             url = urlparse(self.path)
             path = unquote(url.path)
-            if path == "/" or re.fullmatch(r"/t/[a-z]+", path):
+            if path in ("/", "/connections", "/requests") or re.fullmatch(r"/t/[a-z]+", path):
                 page = (WEB / "app.html").read_text("utf-8")
                 return self.send(200, page.encode(), "text/html; charset=utf-8", {
                     "Content-Security-Policy": PAGE_CSP,
@@ -163,6 +163,12 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
                 return self.json({"error": "Open the app from the address shown in the terminal."}, 403)
             if path == "/api/tools":
                 return self.json([describe(t) for t in registry.every()])
+            if path == "/api/connections":
+                return self.json(connections("status", {}))
+            if path == "/api/requests":
+                from .service import Approvals, Runs, describe_all
+
+                return self.json(describe_all(Approvals(Runs())))
             if match := re.fullmatch(r"/api/job/([0-9a-f]{16})", path):
                 return self.json(self.job(match[1]).view())
             if match := re.fullmatch(r"/files/([0-9a-f]{16})/(.+)", path):
@@ -194,6 +200,12 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
                 job = Job(root, match[1])
                 jobs[job.id] = job
                 return self.json(job.view())
+            if match := re.fullmatch(r"/api/connections/(check|probe|use|key|forget|remove|mcp)", url.path):
+                return self.json(connections(match[1], json.loads(self.body(20_000) or b"{}")))
+            if match := re.fullmatch(r"/api/requests/([0-9a-f]{12})", url.path):
+                from .service import Approvals, Runs
+
+                return self.json(Approvals(Runs()).answer(match[1], json.loads(self.body(1000))["yes"] is True))
             match = re.fullmatch(r"/api/job/([0-9a-f]{16})/(upload|start|sample|cancel|act)", url.path)
             if not match:
                 return self.json({"error": "Not found."}, 404)
@@ -223,6 +235,38 @@ def make_server(port: int) -> tuple[ThreadingHTTPServer, str, Path]:
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     server.daemon_threads = True
     return server, token, root
+
+
+def connections(action: str, given: dict) -> dict:
+    """The same checks as `lanternkit connections`. A typed key goes straight to the system's store and is never sent back."""
+    from .ai import check, keys, profile
+
+    provider, model = str(given.get("provider", "")), str(given.get("model", ""))
+    if action in ("check", "probe", "use", "key", "remove") and provider not in check.NAMES:
+        raise UserError("Choose a provider first.")
+    if action in ("key", "remove") and provider not in check.CLOUD:
+        raise UserError("Local models don't need a key.")
+    if action == "mcp":
+        from .mcp_test import check as check_mcp
+
+        return check_mcp()
+    if action == "check":
+        return check.local(provider) if provider in check.LOCAL else check.catalogue(provider)
+    if action == "probe":
+        if provider not in check.LOCAL:
+            raise UserError("Test questions only go to local models. Hosted models could charge you.")
+        report = check.probe(provider, model, given.get("confirmed") is True)
+        profile.note_inference(provider, model, report["passed"], report["total"], report["inference"] == "verified")
+        return report
+    if action == "use":
+        return profile.use(provider, model)
+    if action == "key":
+        keys.save(provider, str(given.get("key", "")))
+    elif action == "remove":
+        keys.remove(provider)
+    elif action == "forget":
+        profile.forget()
+    return {**profile.overview(), "can_save_keys": keys._store() is not None}
 
 
 def describe(tool) -> dict:

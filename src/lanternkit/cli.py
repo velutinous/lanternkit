@@ -56,6 +56,7 @@ def parser() -> argparse.ArgumentParser:
     mcp = sub.add_parser("mcp", help="let an AI client on this computer use these tools (MCP over stdio)")
     mcp.add_argument("--workspace", type=Path, action="append", default=[], metavar="FOLDER",
                      help="a folder the AI client may read from. Repeat for more. Without it, only the made-up samples can run")
+    mcp.add_argument("--test", action="store_true", help="check the connection with a made-up outage, then stop. No account needed")
     api = sub.add_parser("api", help="let programs on this computer use these tools over HTTP")
     api.add_argument("--port", type=int, default=8770)
     api.add_argument("--workspace", type=Path, action="append", default=[], metavar="FOLDER", help="a folder programs may read from. Repeat for more")
@@ -267,6 +268,12 @@ def main(argv: list[str] | None = None) -> int:
 
             serve(args.port, not args.no_open)
         elif args.command == "mcp":
+            if args.test:
+                from .mcp_test import check
+
+                found = check(print)
+                print("\nWorking. " + found["note"] if found["ok"] else "\nNot working yet. See the line marked FAIL.")
+                return 0 if found["ok"] else 1
             from .mcp_server import serve as serve_mcp
 
             serve_mcp(args.workspace)

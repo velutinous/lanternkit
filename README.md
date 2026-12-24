@@ -26,9 +26,15 @@ lanternkit gridstitch run --left inventory.csv --right warranty.xlsx --out joine
 
 Finished demo results are in [src/lanternkit/web/samples](src/lanternkit/web/samples/index.html). They were recorded by running the demo commands; open `index.html` in a browser.
 
+## Connect AI, if you want to
+
+- **Let your AI use these tools.** Claude Code and other MCP clients can run them with no key: [docs/connect-your-ai.md](docs/connect-your-ai.md). Check it first with `lanternkit mcp --test`.
+- **Let the tools use a language model.** Ollama and LM Studio are free of API charges. OpenAI, Anthropic and Gemini use your own key, and paid use is off until you set a limit: [docs/connections.md](docs/connections.md).
+- **Call the tools from a script.** [docs/local-api.md](docs/local-api.md) has curl, Python and TypeScript examples.
+
 ## How it treats your files
 
-- Files are read on your computer. The only network request is `lanternkit models fetch`, and it sends nothing about you or your files.
+- Files are read on your computer. By default the only network request is `lanternkit models fetch`, and it sends nothing about you or your files. If you connect a hosted model or AI client, [this page](docs/connections.md#what-leaves-your-computer) lists what is sent.
 - Originals are never changed. Results go in a new folder, and the web app deletes its working files when you stop it.
 - Text inside your files is treated as data. It is never run or followed as instructions.
 

@@ -22,7 +22,7 @@ Most clients take this in their MCP settings file:
 
 If the client can't find `lanternkit`, use the full path from `which lanternkit` (`where lanternkit` on Windows).
 
-To check it without any AI account, run `python examples/mcp_outage.py`. It's a complete client in about 40 lines.
+To check LanternKit's side without any AI account, run `lanternkit mcp --test`. It starts the server the way a client would, lists the methods and runs a made-up outage. For a complete client in about 40 lines, see `examples/mcp_outage.py`.
 
 ## What a client can and can't do
 
@@ -34,6 +34,6 @@ To check it without any AI account, run `python examples/mcp_outage.py`. It's a 
 | Attach an explanation whose cited event IDs all exist | Save an explanation with a made-up event ID |
 | Ask to save exports to your folder | Approve its own request |
 
-You answer requests with `lanternkit approvals` in your own terminal. An AI that can also type into your terminal could answer there, so don't give it that.
+You answer requests on the Requests screen (`lanternkit serve`), or with `lanternkit approvals` in your own terminal. An AI that can also type into your terminal could answer there, so don't give it that.
 
 Runs are kept in `~/.lanternkit` for 7 days.

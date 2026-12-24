@@ -11,6 +11,7 @@ export function h(tag, props = {}, ...kids) {
   node.append(...kids.flat().filter(k => k !== null && k !== undefined && k !== false));
   return node;
 }
+export { call };
 export const say = text => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 30); };
 
 async function call(path, body, raw) {
@@ -148,8 +149,13 @@ function home(tools) {
     h('ul', { className: 'tools' }, tools.map(t => h('li', {}, h('a', { href: `/t/${t.slug}` }, h('b', {}, t.name), h('span', {}, t.tagline))))));
 }
 
+// Not awaited: pages import this file, so it has to finish loading first.
+(async () => {
 try {
   const tools = await call('/api/tools'), slug = location.pathname.split('/')[2];
-  const tool = tools.find(t => t.slug === slug);
-  if (tool) await toolPage(tool); else home(tools);
+  const tool = tools.find(t => t.slug === slug), page = location.pathname.slice(1);
+  for (const link of document.querySelectorAll('.top nav a')) if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+  if (page === 'connections' || page === 'requests') await (await import(`/static/panels/${page}.js`)).show(main);
+  else if (tool) await toolPage(tool); else home(tools);
 } catch (error) { main.replaceChildren(h('h1', {}, 'LanternKit can’t load'), h('p', { className: 'error', role: 'alert' }, error.message)); }
+})();
