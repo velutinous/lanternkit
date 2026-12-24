@@ -1,0 +1,11 @@
+{
+ "title": "Ajustes",
+ "hello": "Hola, {name}.",
+ "news": "Tienes mensajes nuevos",
+ "sound": "Sonido",
+ "night": "Modo noche",
+ "backup": "Copia ahora",
+ "save": "Guardar",
+ "cancel": "Cancelar",
+ "help": "Ayuda"
+}

@@ -40,6 +40,7 @@ _TOOLS = {
     "casecompass": ("lanternkit.tools.casecompass", "CaseCompass"),
     "focustrail": ("lanternkit.tools.focustrail", "FocusTrail"),
     "chartnarrator": ("lanternkit.tools.chartnarrator", "ChartNarrator"),
+    "localewitness": ("lanternkit.tools.localewitness", "LocaleWitness"),
 }
 
 

@@ -1,0 +1,40 @@
+{
+  "headline": "3 problems in 2 languages.",
+  "facts": [
+    [
+      "Languages checked",
+      "2"
+    ],
+    [
+      "Screens compared",
+      "2"
+    ],
+    [
+      "Placeholder is wrong",
+      "1"
+    ],
+    [
+      "Text is cut off",
+      "1"
+    ],
+    [
+      "Control isn't mirrored",
+      "1"
+    ]
+  ],
+  "uncertain": [
+    "I can't read ar on a screen, so look for cut-off text there yourself."
+  ],
+  "files": [
+    "problems.md",
+    "problems.json",
+    "report.html",
+    "screen-de.png",
+    "screen-ar.png"
+  ],
+  "view": "report.html",
+  "data": {
+    "seconds": 1.1
+  },
+  "warning": ""
+}
