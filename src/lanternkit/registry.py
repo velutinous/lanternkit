@@ -33,6 +33,9 @@ _TOOLS = {
     "gridstitch": ("lanternkit.tools.gridstitch", "GridStitch"),
     "outageloom": ("lanternkit.tools.outageloom", "OutageLoom"),
     "reprocut": ("lanternkit.tools.reprocut", "ReproCut"),
+    "celltether": ("lanternkit.tools.celltether", "CellTether"),
+    "manualdiff": ("lanternkit.tools.manualdiff", "ManualDiff"),
+    "decisiontape": ("lanternkit.tools.decisiontape", "DecisionTape"),
 }
 
 

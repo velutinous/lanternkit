@@ -68,6 +68,9 @@ def test_demo_page(base, page, slug):
         demo.get_by_role("button", name="Make this change").click()
         assert tool.edit.replace in demo.locator("textarea").evaluate_all("(all) => all.map(a => a.value).join('\\n')")
     for case in (tool.cases[1], tool.cases[0] if tool.edit else tool.cases[-1]):
+        # Chromium needs a moment after a scroll, or the click goes to the report frame that was there before.
+        demo.get_by_label(case.title).scroll_into_view_if_needed()
+        page.wait_for_timeout(250)
         demo.get_by_label(case.title).check()
         demo.get_by_role("button", name="Run", exact=True).and_(page.locator(":enabled")).click()
         if case.stops:

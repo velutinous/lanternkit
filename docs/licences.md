@@ -12,7 +12,7 @@ Downloads are checked against a SHA-256 written in `src/lanternkit/models/__init
 
 ## Libraries
 
-NumPy, SciPy (BSD-3-Clause), Pillow (MIT-CMU), OpenCV (Apache-2.0), ONNX Runtime (MIT), RapidOCR (Apache-2.0), tokenizers (Apache-2.0), spaCy (MIT), python-zstandard (BSD-3-Clause), openpyxl (MIT), PyAV (BSD-3-Clause), MCP Python SDK (MIT), jsonschema (MIT), keyring (MIT).
+NumPy, SciPy (BSD-3-Clause), Pillow (MIT-CMU), OpenCV (Apache-2.0), ONNX Runtime (MIT), RapidOCR (Apache-2.0), pypdfium2 (Apache-2.0 or BSD-3-Clause, with PDFium inside), tokenizers (Apache-2.0), spaCy (MIT), python-zstandard (BSD-3-Clause), openpyxl (MIT), PyAV (BSD-3-Clause), MCP Python SDK (MIT), jsonschema (MIT), keyring (MIT).
 
 Only with `.[cloud]`: the OpenAI, Anthropic and Google Gen AI libraries (all Apache-2.0).
 

@@ -25,6 +25,7 @@ dependencies = [
   "mcp>=2.4,<3",
   "jsonschema>=4.23",
   "keyring>=25",
+  "pypdfium2>=5",
 ]
 
 [project.optional-dependencies]

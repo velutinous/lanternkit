@@ -1,0 +1,12 @@
+{
+  "what": "Ten generated manuals. Each has new page breaks, moved sections and rewording that doesn't matter, plus changed numbers, reversed instructions, and added or removed steps that do.",
+  "manualdiff": {
+    "real_changes_found": "56 of 58",
+    "false_alarms": 2
+  },
+  "baseline": {
+    "method": "Line-by-line text diff",
+    "real_changes_found": "58 of 58",
+    "false_alarms": 137
+  }
+}

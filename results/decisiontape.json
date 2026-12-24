@@ -1,0 +1,14 @@
+{
+  "what": "Four written transcripts with known answers. An item counts only if it still stands at the end of the call.",
+  "decisiontape": {
+    "standing_items_found": "13 of 13",
+    "wrongly_listed": 0,
+    "owner_right_or_rightly_blank": "9 of 9"
+  },
+  "baseline": {
+    "method": "Every line with a word such as “will”, “should” or “let's”, owned by the speaker",
+    "standing_items_found": "6 of 13",
+    "wrongly_listed": 4,
+    "owner_right_or_rightly_blank": "3 of 9"
+  }
+}

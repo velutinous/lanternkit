@@ -326,9 +326,9 @@ class VeilFrame(Tool):
     ]
 
     cases = [
-        Case("sample", "A support ticket recording", "The page scrolls and a sign-in code pops up for a third of a second. Check that the code is covered.", r"masks applied"),
-        Case("tricky", "A blurred screenshot", "The account number is too blurred to read, so VeilFrame can't tell that it's private. It should ask you to look, not stay silent.", r"hard to read|couldn't read|look closer"),
-        Case("other", "A staff list screenshot", "Different names and numbers, in a still picture.", r"masks applied"),
+        Case("sample", "A support ticket recording", "The page scrolls and a sign-in code pops up for a third of a second. Check that the code is covered.", r"masks? applied"),
+        Case("tricky", "A blurred screenshot", "The account number is too blurred to read, so VeilFrame can't tell that it's private. It should ask you to look, not stay silent.", r"hard to read|couldn't be read"),
+        Case("other", "A staff list screenshot", "Different names and numbers, in a still picture.", r"masks? applied"),
     ]
 
     # sample ------------------------------------------------------------------
@@ -480,7 +480,7 @@ class VeilFrame(Tool):
         for m in live:
             kinds[m["kind"]] = kinds.get(m["kind"], 0) + 1
         headline = "Nothing was masked. Check the file yourself before sharing it." if not live else (
-            f"{len(live)} masks applied: " + ", ".join(f"{n} {k.lower()}" for k, n in sorted(kinds.items(), key=lambda x: -x[1])))
+            f"{len(live)} mask{'s' if len(live) != 1 else ''} applied: " + ", ".join(f"{n} {k.lower()}" for k, n in sorted(kinds.items(), key=lambda x: -x[1])))
         return Result(headline, facts, doubtful, [name, "masks.json", "report.html"], data={
             k: state[k] for k in ("still", "frames", "fps", "width", "height", "frames_read", "masks")},
             warning="VeilFrame misses things. " + (f"{len(doubtful)} places need a closer look, and there may be others it didn't notice. " if doubtful else "There may be details it didn't notice. ")
