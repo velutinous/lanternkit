@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import secrets
 import sys
 import tempfile
 from pathlib import Path
@@ -43,6 +44,11 @@ def parser() -> argparse.ArgumentParser:
     gallery = sub.add_parser("gallery", help="run every demo and write an offline gallery")
     gallery.add_argument("--out", type=Path, default=Path("gallery"))
     gallery.add_argument("--only", nargs="*", help="refresh just these tools")
+    mcp = sub.add_parser("mcp", help="let an AI client on this computer use these tools (MCP over stdio)")
+    mcp.add_argument("--workspace", type=Path, action="append", default=[], metavar="FOLDER",
+                     help="a folder the AI client may read from. Repeat for more. Without it, only the made-up samples can run")
+    asked = sub.add_parser("approvals", help="review what an AI client asked to save or change")
+    asked.add_argument("--list", action="store_true", help="show the requests without answering")
     for tool in registry.every():
         page = sub.add_parser(tool.slug, help=tool.tagline, description=tool.tagline,
                               epilog="Limits: " + " ".join(tool.limits))
@@ -84,6 +90,26 @@ def run_tool(tool: Tool, args: argparse.Namespace) -> None:
     show(result, out)
 
 
+def answer_requests(only_list: bool) -> None:
+    from .service import Approvals, Runs, describe
+
+    approvals = Approvals(Runs())
+    waiting = [a for a in approvals.every() if a["state"] == "waiting"]
+    if not waiting:
+        print("Nothing is waiting for you.")
+    for a in waiting:
+        what = "copy files into your folder" if a["kind"] == "export" else "change a result"
+        print(f"\nRequest {a['id']} from {''.join(c for c in a['asked_by'] if c.isprintable())}\n{registry.get(a['tool']).name}: {what}\n{describe(a)}")
+        if only_list:
+            continue
+        if not (sys.stdin.isatty() and sys.stdout.isatty()):
+            raise UserError("Approving needs a person at a terminal. Run this yourself, or open LanternKit and choose Requests.")
+        code = f"{secrets.randbelow(9000) + 1000}"
+        given = input(f"Type {code} to approve, or press Enter to refuse: ").strip()
+        done = approvals.answer(a["id"], given == code)
+        print({"approved": "Done. " + "; ".join(done.get("done", [])), "denied": "Refused. Nothing was changed."}.get(done["state"], done.get("error", "")))
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
@@ -104,6 +130,12 @@ def main(argv: list[str] | None = None) -> int:
             from .server import serve
 
             serve(args.port, not args.no_open)
+        elif args.command == "mcp":
+            from .mcp_server import serve as serve_mcp
+
+            serve_mcp(args.workspace)
+        elif args.command == "approvals":
+            answer_requests(args.list)
         elif args.command == "gallery":
             from .gallery import build
 

@@ -22,8 +22,8 @@ def test_acceptance_order_clock_and_cause(tmp_path):
     assert max(drift) <= 1  # two errors land in the same second
     assert not result.data["unknown"] and result.data["ideas"][0]["cite"] == truth["cause"]
     noise = next(i for i in result.data["ideas"] if "disk usage" in i["text"])
-    assert any("already happening" in text for text, _ in noise["against"])
-    assert all(cite for idea in result.data["ideas"] for _, cite in idea["for"] + idea["against"])
+    assert any("already happening" in x["text"] for x in noise["against"])
+    assert all(x["cite"] and x["event"] for idea in result.data["ideas"] for x in idea["for"] + idea["against"])
 
 
 def test_says_unknown_when_the_cause_was_never_recorded(tmp_path):
@@ -36,7 +36,7 @@ def test_undo_that_did_not_help_counts_against(tmp_path):
     spec = {**o.DEMO, "notes": ["Priya: rolled back CHG-2041, orders-api db pool size is 40 again"], "fix": "Priya: still investigating"}
     result, _ = run(tmp_path, spec)
     idea = next(i for i in result.data["ideas"] if "CHG-2041" in i["text"])
-    assert any("carried on after it was undone" in text for text, _ in idea["against"])
+    assert any("carried on after it was undone" in x["text"] for x in idea["against"])
 
 
 def test_no_errors_and_no_times(tmp_path):

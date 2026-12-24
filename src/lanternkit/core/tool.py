@@ -71,6 +71,21 @@ class Result:
         return cls(**json.loads((out / "result.json").read_text("utf-8")))
 
 
+@dataclass
+class Action:
+    """Something that can be done with a finished result.
+
+    `look` only reads. `add` changes LanternKit's own copy of the result, after checks. `decide` is a judgement
+    that belongs to a person, so an AI client can only propose it.
+    """
+    key: str
+    title: str
+    description: str
+    schema: dict[str, Any] = field(default_factory=dict)  # JSON Schema properties
+    required: list[str] = field(default_factory=list)
+    kind: str = "look"  # look | add | decide
+
+
 Files = dict[str, list[Path]]
 
 
@@ -82,6 +97,7 @@ class Tool:
     models: tuple[str, ...] = ()
     inputs: list[Input] = []
     options: list[Option] = []
+    actions: list[Action] = []
     limits: list[str] = []
 
     def fixture(self, folder: Path) -> Files:
@@ -92,8 +108,16 @@ class Tool:
         raise NotImplementedError
 
     def act(self, out: Path, action: str, payload: dict[str, Any], ctx: Ctx) -> Result:
-        """Apply a correction made in the web UI."""
+        """Apply an `add` or `decide` action to LanternKit's copy of a result."""
         raise UserError("This tool has no corrections to apply.")
+
+    def look(self, out: Path, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        """Answer a `look` action. Must not write anything."""
+        raise UserError("This tool has nothing more to look up.")
+
+    def preview(self, out: Path, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        """Describe exactly what a `decide` action would change, for the person who approves it."""
+        return payload
 
     def bench(self, work: Path, ctx: Ctx) -> dict[str, Any]:
         """Measure on held-out examples against a non-AI baseline."""

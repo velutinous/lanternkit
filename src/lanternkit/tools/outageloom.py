@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import hashlib
 import io
 import json
 import math
@@ -15,8 +16,9 @@ from pathlib import Path
 from typing import Any
 
 from .. import models
+from ..core import grounding
 from ..core import report as r
-from ..core.tool import Ctx, Files, Input, Option, Result, Tool, UserError
+from ..core.tool import Action, Ctx, Files, Input, Option, Result, Tool, UserError
 
 UTC = dt.UTC
 STAMP = re.compile(
@@ -46,6 +48,12 @@ class Event:
     @property
     def cite(self) -> str:
         return f"{self.source}:{self.line}"
+
+    @property
+    def id(self) -> str:
+        """The same line in the same file always gets the same ID, and an edited line gets a new one."""
+        first = self.raw.split("\n", 1)[0]
+        return "EV-" + hashlib.sha256(f"{self.source}\0{self.line}\0{first}".encode()).hexdigest()[:12]
 
 
 # --- reading ------------------------------------------------------------------------
@@ -271,31 +279,31 @@ def explain(groups: list[dict[str, Any]]) -> dict[str, Any]:
         first = g["events"][0]
         if g["first"] > onset + dt.timedelta(seconds=5):
             points -= 4
-            against.append((f"It first appears {gap(g['first'] - onset)} after the errors began", first.cite))
+            against.append((f"It first appears {gap(g['first'] - onset)} after the errors began", first))
         else:
             lead = (onset - (near[-1].when if g["role"] == "change" else g["first"])).total_seconds()
             earlier = [e for e in g["events"] if (onset - e.when).total_seconds() > max(1800, span * 0.4)]
             if g["role"] == "log" and len(earlier) >= 2:
                 points -= 2.5
-                against.append((f"It was already happening {gap(onset - g['first'])} before the errors, {len(earlier)} times, without trouble", first.cite))
+                against.append((f"It was already happening {gap(onset - g['first'])} before the errors, {len(earlier)} times, without trouble", first))
             else:
                 points += 2 * math.exp(-lead / 2400)
                 if lead <= 3600:
-                    reasons.append((f"It came {gap(dt.timedelta(seconds=lead))} before the first error", (near[-1] if near else first).cite))
+                    reasons.append((f"It came {gap(dt.timedelta(seconds=lead))} before the first error", near[-1] if near else first))
                 else:
-                    against.append((f"It came {gap(dt.timedelta(seconds=lead))} before the first error, which is a long gap", first.cite))
+                    against.append((f"It came {gap(dt.timedelta(seconds=lead))} before the first error, which is a long gap", first))
         shared = sorted((t for t in terms(g["text"]) if t in symptom_terms), key=lambda t: (commons[t], -len(t)))
         if shared:
             points += min(2.0, 0.9 * len(shared))
             proof = next(x for x in main if shared[0] in terms(x["text"]) | terms(x["source"].rsplit(".", 1)[0]))
-            reasons.append((f"It and the errors both mention {', '.join(shared[:3])}", proof["events"][0].cite))
+            reasons.append((f"It and the errors both mention {', '.join(shared[:3])}", proof["events"][0]))
         else:
             points -= 0.75
-            against.append(("It doesn't mention anything the failing lines mention", main[0]["events"][0].cite))
+            against.append(("It doesn't mention anything the failing lines mention", main[0]["events"][0]))
         best = int(likeness[n].argmax())
         if likeness[n][best] >= 0.4:
             points += 1
-            reasons.append(("It describes something close in meaning to the error", main[best]["events"][0].cite))
+            reasons.append(("It describes something close in meaning to the error", main[best]["events"][0]))
         own = terms(g["text"])
         for u in undos:
             common = own & terms(u["text"])
@@ -307,12 +315,12 @@ def explain(groups: list[dict[str, Any]]) -> dict[str, Any]:
             watched = (finish - u["first"]).total_seconds()
             if later:
                 points -= 2.5
-                against.append((f"Errors carried on after it was undone ({len(later)} more)", u["events"][0].cite))
+                against.append((f"Errors carried on after it was undone ({len(later)} more)", u["events"][0]))
             elif watched >= 300:
                 points += 2.5
-                reasons.append((f"Errors stopped within {gap(max(end - u['first'], dt.timedelta(0)))} of it being undone", u["events"][0].cite))
+                reasons.append((f"Errors stopped within {gap(max(end - u['first'], dt.timedelta(0)))} of it being undone", u["events"][0]))
             break
-        ideas.append({"text": g["text"], "cite": first.cite, "score": round(float(points), 2), "for": reasons, "against": against, "linked": bool(shared or likeness[n][best] >= 0.4)})
+        ideas.append({"text": g["text"], "cite": first.cite, "event": first.id, "score": round(float(points), 2), "for": reasoned(reasons), "against": reasoned(against), "linked": bool(shared or likeness[n][best] >= 0.4)})
     ideas.sort(key=lambda x: -x["score"])
     top = ideas[0]
     margin = top["score"] - (ideas[1]["score"] if len(ideas) > 1 else -5)
@@ -321,6 +329,10 @@ def explain(groups: list[dict[str, Any]]) -> dict[str, Any]:
         "Two explanations fit about equally well." if top["score"] >= 3 and margin < 0.75 else
         "Nothing recorded before the errors is clearly connected to them.")
     return {"onset": onset, "end": end, "ideas": ideas[:6], "unknown": unknown, "reason": reason, "story": story[:200]}
+
+
+def reasoned(pairs: list[tuple[str, Event]]) -> list[dict[str, str]]:
+    return [{"text": text, "event": e.id, "cite": e.cite} for text, e in pairs]
 
 
 def gap(delta: dt.timedelta) -> str:
@@ -332,6 +344,15 @@ def gap(delta: dt.timedelta) -> str:
     return f"{seconds / 3600:.1f} hours"
 
 
+START, STOP = "<!--model-explanation-->", "<!--/model-explanation-->"  # file text is escaped, so it can't contain these
+SLOT = r.Html(START + STOP)
+
+
+def cited(evidence: dict[str, dict[str, str]], key: str) -> r.Html:
+    event = evidence[key]
+    return r.el("details", r.el("summary", f"{key}, {event['where']}"), r.el("pre", event["text"][:800]))
+
+
 class OutageLoom(Tool):
     slug = "outageloom"
     name = "OutageLoom"
@@ -341,6 +362,14 @@ class OutageLoom(Tool):
     inputs = [Input("files", "Logs, notes and change records", ".log,.txt,.md,.jsonl,.csv",
                     "Add everything you have. Change records go in a .csv with a time column.", multiple=True)]
     options = [Option("window", "Hours to keep before the first error", "number", 6)]
+    actions = [
+        Action("events", "Look up events", "Return the original log line, file, line number and corrected time for event IDs from this run.",
+               {"event_ids": {"type": "array", "items": {"type": "string", "pattern": "^EV-[0-9a-f]{12}$"}, "minItems": 1, "maxItems": 25}}, ["event_ids"]),
+        Action("add_explanation", "Add a cited explanation",
+               "Attach an explanation you wrote to this run's report. Every claim must cite event IDs from this run. If any ID doesn't exist, "
+               "the whole explanation is rejected and nothing is saved. If the evidence doesn't settle the cause, say so in unknowns.",
+               grounding.SCHEMA["properties"], grounding.SCHEMA["required"], "add"),
+    ]
     limits = [
         "It ranks explanations by timing, shared terms and whether undoing them helped. That's evidence, not proof of cause.",
         "Clocks are only checked when at least three request IDs appear in two logs.",
@@ -370,43 +399,78 @@ class OutageLoom(Tool):
         ctx.step("Writing the report", 0.85)
         key = [g for g in groups if g["role"] != "log" or g["level"] in ("ERROR", "WARN")]
         rows = [{"time_utc": g["first"].isoformat(timespec="seconds"), "last_utc": g["last"].isoformat(timespec="seconds"), "count": len(g["events"]),
-                 "kind": g["role"] if g["role"] != "log" else (g["level"].lower() or "log"), "what": g["text"], "citation": g["events"][0].cite} for g in key]
+                 "kind": g["role"] if g["role"] != "log" else (g["level"].lower() or "log"), "what": g["text"], "event": g["events"][0].id, "citation": g["events"][0].cite} for g in key]
         with (out / "timeline.csv").open("w", newline="", encoding="utf-8-sig") as handle:
             writer = csv.DictWriter(handle, rows[0].keys() if rows else ["time_utc"])
             writer.writeheader()
             writer.writerows(rows)
         ideas = found["ideas"]
+        needed = {x["event"] for i in ideas for x in [i, *i["for"], *i["against"]]}
+        needed |= {e.id for g in key for e in (*g["events"][:3], g["events"][-1])}
+        evidence = {e.id: {"where": e.cite, "time_utc": e.when.isoformat(timespec="seconds"), "kind": e.level.lower() or e.role, "text": e.raw[:2000]}
+                    for e in sorted(events, key=lambda e: e.when) if e.id in needed}
+        (out / "evidence.json").write_text(json.dumps(evidence, indent=1, ensure_ascii=False), "utf-8")
         fixed = [c for c in clocks if c["status"] == "corrected"]
         headline = (f"The cause is unknown from these files. {found['reason']}" if found["unknown"] else f"Best-supported explanation: {ideas[0]['text']}")
         if found["unknown"]:
             doubtful.insert(0, "Don't treat the first explanation as the cause. " + found["reason"])
         lines = ["# Incident timeline", "", f"**{headline}**", ""]
         lines += [f"- Clock in {c['source']} was {abs(c['offset']):.0f} seconds {'fast' if c['offset'] > 0 else 'slow'} (from {c['pairs']} shared request IDs)" for c in fixed]
-        lines += ["", "| Time (UTC) | What | Times seen | Where |", "|---|---|---|---|"]
-        lines += [f"| {x['time_utc'][11:19]} | {x['what'].replace('|', '/')} | {x['count']} | {x['citation']} |" for x in rows]
+        lines += ["", "| Time (UTC) | What | Times seen | Event | Where |", "|---|---|---|---|---|"]
+        lines += [f"| {x['time_utc'][11:19]} | {x['what'].replace('|', '/')} | {x['count']} | {x['event']} | {x['citation']} |" for x in rows]
         lines += ["", "## Possible explanations", ""]
         for i, idea in enumerate(ideas, 1):
-            lines += [f"{i}. {idea['text']} ({idea['cite']})"] + [f"   - For: {t} [{c}]" for t, c in idea["for"]] + [f"   - Against: {t} [{c}]" for t, c in idea["against"]]
+            lines += [f"{i}. {idea['text']} [{idea['event']}, {idea['cite']}]"]
+            lines += [f"   - {side}: {x['text']} [{x['event']}, {x['cite']}]" for side, given in (("For", idea["for"]), ("Against", idea["against"])) for x in given]
         (out / "incident.md").write_text("\n".join(lines) + "\n", "utf-8")
-        where = {e.cite: e.raw for e in events}
-        quote = lambda cite: r.el("details", r.el("summary", cite), r.el("pre", where.get(cite, "")[:800]))
-        cards = [r.el("section", r.el("h3", f"{i}. {idea['text']}"), quote(idea["cite"]),
-                      r.table(["", "Reason", "Source line"], [["For", x, quote(c)] for x, c in idea["for"]] + [["Against", x, quote(c)] for x, c in idea["against"]]))
+        quote = lambda key: cited(evidence, key)
+        cards = [r.el("section", r.el("h3", f"{i}. {idea['text']}"), quote(idea["event"]),
+                      r.table(["", "Reason", "Source line"], [["For", x["text"], quote(x["event"])] for x in idea["for"]] + [["Against", x["text"], quote(x["event"])] for x in idea["against"]]))
                  for i, idea in enumerate(ideas, 1)]
         r.write(out / "report.html", "OutageLoom result", r.el("h1", headline), r.doubts(doubtful),
-                r.el("h2", "Possible explanations, strongest first"), *(cards or [r.el("p", "None of the files record a change or an unusual warning.")]),
+                r.el("h2", "Possible explanations, strongest first"), *(cards or [r.el("p", "None of the files record a change or an unusual warning.")]), SLOT,
                 r.el("h2", "Clocks"), r.table(["Log", "Result", "Evidence"], [[c["source"], {
                     "corrected": f"{abs(c['offset']):.0f} seconds {'fast' if c['offset'] > 0 else 'slow'}, corrected", "agrees": "Agrees", "reference": "Used as the reference",
                     "unchecked": "Couldn't be checked"}[c["status"]], f"{c['pairs']} shared request IDs with {c['against']}" if c["pairs"] else ""] for c in clocks]),
                 r.el("h2", "Timeline"), chart(key, found),
                 r.table(["Time (UTC)", "What", "Seen", "Where"], [[x["time_utc"][11:19], r.join([r.el("b", x["kind"].capitalize() + ": "), x["what"]]),
-                                                                x["count"], quote(x["citation"])] for x in rows[:400]]))
+                                                                x["count"], quote(x["event"])] for x in rows[:400]]))
         (out / "timeline.json").write_text(json.dumps({"clocks": clocks, "events": rows, "explanations": ideas, "cause_known": not found["unknown"]}, indent=1, ensure_ascii=False), "utf-8")
         facts = [("First error (UTC)", found["onset"].strftime("%H:%M:%S") if found["onset"] else "None"),
                  ("Last error (UTC)", found["end"].strftime("%H:%M:%S") if found["end"] else "None"), ("Clocks corrected", str(len(fixed))),
                  ("Lines read", f"{len(events):,}"), ("Shown as", f"{len(rows)} events")]
-        return Result(headline, facts, doubtful, ["incident.md", "timeline.csv", "timeline.json", "report.html"],
+        return Result(headline, facts, doubtful, ["incident.md", "timeline.csv", "timeline.json", "report.html", "evidence.json"],
                       data={"unknown": found["unknown"], "ideas": ideas, "clocks": clocks, "events": rows})
+
+    def look(self, out: Path, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        evidence = json.loads((out / "evidence.json").read_text("utf-8"))
+        missing = [i for i in payload["event_ids"] if i not in evidence]
+        if missing:
+            raise UserError(f"These event IDs aren't in this run: {', '.join(missing)}.")
+        return {"events": {i: evidence[i] for i in payload["event_ids"]}}
+
+    def act(self, out: Path, action: str, payload: dict[str, Any], ctx: Ctx) -> Result:
+        if action != "add_explanation":
+            raise UserError(f"OutageLoom can't do “{action}”.")
+        result = Result.load(out)
+        evidence = json.loads((out / "evidence.json").read_text("utf-8"))
+        author = " ".join(str(payload.get("author") or "an AI model").split())[:80]
+        ctx.step("Checking every cited event", 0.5)
+        kept = grounding.check({k: payload.get(k) for k in ("claims", "unknowns")}, evidence, result.data["unknown"])
+        kept["author"] = author
+        result.data["explanation"] = kept
+        page, note = (out / "report.html").read_text("utf-8"), (out / "incident.md").read_text("utf-8")
+        section = r.el("section", r.el("h2", "Explanation written by a model"),
+                       r.el("p", f"Written by {author}. LanternKit checked that every cited event is in these files. It can't check that the reasoning is right."),
+                       r.table(["Claim", "What it says", "Events", "Check"], [[grounding.KINDS[c["kind"]], c["text"], r.join(cited(evidence, i) for i in c["event_ids"]),
+                                                                            " ".join(c["flags"]) or "Cited events exist"] for c in kept["claims"]]),
+                       *([r.el("h3", "What the model says is still unknown"), r.el("ul", *[r.el("li", u) for u in kept["unknowns"]])] if kept["unknowns"] else []))
+        (out / "report.html").write_text(re.sub(f"{START}.*?{STOP}", lambda _: START + section + STOP, page, count=1, flags=re.S), "utf-8")
+        lines = ["## Explanation written by a model", "", f"Written by {author}. Every cited event was checked to exist. The reasoning was not checked.", ""]
+        lines += [f"- {grounding.KINDS[c['kind']]}: {c['text']} [{', '.join(c['event_ids'])}]" + "".join(f" (Check: {f})" for f in c["flags"]) for c in kept["claims"]]
+        lines += [f"- Still unknown: {u}" for u in kept["unknowns"]]
+        (out / "incident.md").write_text(note.split("\n## Explanation written by a model", 1)[0].rstrip() + "\n\n" + "\n".join(lines) + "\n", "utf-8")
+        return result
 
     def bench(self, work: Path, ctx: Ctx) -> dict[str, Any]:
         ours, plain, detail = Counter(), Counter(), []
